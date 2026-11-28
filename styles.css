@@ -741,6 +741,8 @@ nav a.nav-cta {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
+.steps-details > summary { display: none; }
+
 .steps svg {
   width: 100%;
   max-width: 200px;
@@ -1259,6 +1261,27 @@ footer .google-links a{color:#cfe3d6;font-weight:600;text-decoration:underline}
   .steps svg { max-width: 110px; margin: 8px 0 6px; }
   .steps h3 { font-size: 0.98rem; line-height: 1.2; }
   .steps p { font-size: 0.82rem; line-height: 1.35; }
+
+  .steps-details > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card-bg);
+    color: var(--forest);
+    font-family: var(--head);
+    font-size: 1.02rem;
+    font-weight: 700;
+  }
+  .steps-details > summary::-webkit-details-marker { display: none; }
+  .steps-details > summary::after { content: "+"; font-size: 1.25rem; line-height: 1; }
+  .steps-details[open] > summary::after { content: "\2212"; }
+  .steps-details[open] > .steps { margin-top: 14px; }
 
   .why { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .why div { padding: 14px; }
