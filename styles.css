@@ -1266,22 +1266,60 @@ footer .google-links a{color:#cfe3d6;font-weight:600;text-decoration:underline}
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px;
     list-style: none;
     cursor: pointer;
+    min-height: 64px;
     padding: 14px 16px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: var(--card-bg);
+    border: 2px solid var(--sun);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fff8e1, #ffe9a3);
+    box-shadow: 0 6px 16px rgba(244, 196, 48, 0.28);
     color: var(--forest);
     font-family: var(--head);
-    font-size: 1.02rem;
-    font-weight: 700;
   }
   .steps-details > summary::-webkit-details-marker { display: none; }
-  .steps-details > summary::after { content: "+"; font-size: 1.25rem; line-height: 1; }
-  .steps-details[open] > summary::after { content: "\2212"; }
+  .steps-details > summary .st { display: block; min-width: 0; }
+  .steps-details > summary strong {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .steps-details > summary small {
+    display: block;
+    margin-top: 4px;
+    color: #6b5620;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .steps-details > summary::after {
+    content: "+";
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--sun);
+    color: #1a1a12;
+    font-family: var(--head);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    animation: stepsPulse 2s ease-in-out infinite;
+  }
+  .steps-details[open] > summary::after {
+    content: "\2212";
+    animation: none;
+  }
   .steps-details[open] > .steps { margin-top: 14px; }
+  @keyframes stepsPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18); }
+    50% { transform: scale(1.08); box-shadow: 0 3px 16px rgba(244, 196, 48, 0.55); }
+  }
 
   .why { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .why div { padding: 14px; }
@@ -1343,3 +1381,7 @@ footer .google-links a{color:#cfe3d6;font-weight:600;text-decoration:underline}
 }
 
 
+
+@media (prefers-reduced-motion: reduce) {
+  .steps-details > summary::after { animation: none !important; }
+}
