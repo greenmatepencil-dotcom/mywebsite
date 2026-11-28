@@ -328,6 +328,33 @@ nav a.nav-cta {
   margin-bottom: 0.7rem;
 }
 
+.trust-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 1.2rem;
+}
+
+.trust-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #eaf3ec;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.trust-chips span::before {
+  content: "\2713";
+  color: var(--sun);
+  font-weight: 800;
+}
+
 
 
 
@@ -472,6 +499,38 @@ nav a.nav-cta {
   height: 100%;
   object-fit: cover;
   z-index: 1;
+}
+
+/* CSS play badge on machine thumbnails */
+.mainph.has-video::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease;
+}
+
+.mainph.has-video::before {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  transform: translate(-42%, -50%);
+  border-top: 11px solid transparent;
+  border-bottom: 11px solid transparent;
+  border-left: 18px solid var(--forest);
+}
+
+.mainph.has-video:hover::after {
+  transform: translate(-50%, -50%) scale(1.06);
 }
 
 .thumbs {
