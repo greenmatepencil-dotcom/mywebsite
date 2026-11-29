@@ -1605,3 +1605,39 @@ footer {
 .spec-val {
   color: #fff8ea;
 }
+
+/* Spec label legibility + tactile WA + focus rings */
+.spec-label {
+  color: #fde68a;
+}
+.spec-val {
+  color: #f3e8d2;
+}
+
+.wa:active {
+  transform: translateY(-1px) scale(0.96);
+  box-shadow: 0 3px 12px rgba(37, 211, 102, 0.5);
+}
+
+@media (max-width: 768px) {
+  section:last-of-type {
+    padding-bottom: 88px;
+  }
+  footer {
+    padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.card, .pi, .why div, .opts div, .review-card {
+  border: 1px solid rgba(180, 83, 9, 0.16);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 3px;
+}
