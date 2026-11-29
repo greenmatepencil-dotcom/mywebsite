@@ -1658,3 +1658,70 @@ img, video, iframe {
 .spec-item {
   flex-wrap: wrap;
 }
+
+/* Mobile compactness: shorter scroll, body text stays 16px */
+@media (max-width: 600px) {
+  h1 {
+    font-size: clamp(1.9rem, 9vw, 2.45rem);
+  }
+  h2 {
+    font-size: 1.45rem;
+    margin-bottom: 0.45rem;
+  }
+  h3 {
+    font-size: 1.08rem;
+  }
+  p {
+    line-height: 1.55;
+  }
+  section {
+    padding: 22px 0;
+  }
+  section:not(.hero) > .wrap {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .hero {
+    padding-top: 22px;
+  }
+  .hero p {
+    margin: 0.7rem 0 1.05rem;
+  }
+  .pencil {
+    height: 34px;
+    margin: 22px -24px 0;
+    top: 10px;
+  }
+  .mainph {
+    aspect-ratio: 3 / 2;
+  }
+  .prod {
+    padding: 22px 0;
+    gap: 18px;
+  }
+  .card, .tx {
+    padding: 16px;
+  }
+  .steps-details > summary {
+    min-height: 56px;
+    padding: 12px 14px;
+  }
+  .steps-details > summary::after {
+    width: 34px;
+    height: 34px;
+    font-size: 1.3rem;
+  }
+  .steps li {
+    padding: 12px 8px;
+  }
+  .steps svg {
+    max-width: 90px;
+  }
+  details {
+    padding: 10px 0;
+  }
+  footer .copy {
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+}
