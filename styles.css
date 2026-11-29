@@ -1385,3 +1385,96 @@ footer .google-links a{color:#cfe3d6;font-weight:600;text-decoration:underline}
 @media (prefers-reduced-motion: reduce) {
   .steps-details > summary::after { animation: none !important; }
 }
+
+/* ===== Visual polish: uniform look and feel across pages ===== */
+
+/* Consistent section-heading accent */
+h2 { position: relative; }
+section > .wrap > h2::after,
+section > h2::after {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 3px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: var(--sun);
+}
+.lead { max-width: 70ch; }
+
+/* Uniform card behaviour across all pages */
+.card, .pi, .why div, .opts div, .review-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card:hover, .pi:hover, .why div:hover, .opts div:hover, .review-card:hover {
+  border-color: var(--leaf);
+}
+.pi:hover, .why div:hover, .opts div:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+.card:focus-within, .pi:focus-within, .why div:focus-within, .opts div:focus-within {
+  outline: 3px solid rgba(244, 196, 48, 0.55);
+  outline-offset: 3px;
+}
+
+/* Subtle image life on hover */
+.pimg img, .mainph img { transition: transform 0.35s ease; }
+.pi:hover .pimg img, .mainph:hover img { transform: scale(1.04); }
+
+/* Machinery thumbnail caption as a clean gradient chip */
+.mainph > span {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(18, 64, 44, 0.94), rgba(18, 64, 44, 0.72));
+  color: #fff;
+  font-family: var(--head);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+}
+.spec-tag {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--leaf-light);
+  color: var(--leaf-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* Hero depth without images or JS */
+.hero { position: relative; isolation: isolate; }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: auto -10% -42% 38%;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 196, 48, 0.16), transparent 66%);
+  pointer-events: none;
+  z-index: 0;
+}
+.hero .wrap { position: relative; z-index: 1; }
+
+/* Button polish, including the yellow primary CTA */
+.btn { transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease; }
+.btn:active { transform: translateY(0) scale(0.98); }
+.btn-sun { box-shadow: 0 6px 16px rgba(244, 196, 48, 0.35); }
+.btn-sun:hover { box-shadow: 0 8px 22px rgba(244, 196, 48, 0.5); }
+
+/* Footer accent */
+footer { border-top: 3px solid var(--sun); }
+
+@media (max-width: 600px) {
+  h2 { position: relative; }
+  section > .wrap > h2::after, section > h2::after { width: 38px; }
+  .mainph > span { left: 8px; right: 8px; bottom: 8px; padding: 6px 10px; font-size: 0.82rem; }
+  .btn { min-height: 44px; }
+}
