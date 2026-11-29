@@ -1,8 +1,8 @@
-s <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<script>if(location.protocol==='http:')location.replace('https://www.greenmatepencil.in'+location.pathname+location.search+location.hash);</script>
-<base href="https://www.greenmatepencil.in/">
+<script>(function(){var h=location.hostname,p=location.protocol;if(h==='localhost'||h==='127.0.0.1'||h==='[::1]'||p==='file:')return;if(h!=='www.greenmatepencil.in'||p!=='https:')location.replace('https://www.greenmatepencil.in'+location.pathname+location.search+location.hash);})();</script>
+<base href="/">
 <meta charset="utf-8">
 <link rel="icon" type="image/png" href="images/LOGO%20greenmate.png?v=13">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -17,7 +17,7 @@ s <!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=30">
+<link rel="stylesheet" href="styles.css?v=31">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"GreenMate Pencils","url":"https://www.greenmatepencil.in/","logo":"https://www.greenmatepencil.in/images/LOGO%20greenmate.png?v=13","telephone":"+91 99943 93711","email":"hi@greenmatepencil.in","address":{"@type":"PostalAddress","streetAddress":"6/7212, Meenakshi Colony 1st Street, Naranapuram Road","addressLocality":"Sivakasi","addressRegion":"Tamil Nadu","postalCode":"626189","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":9.4494854,"longitude":77.8086877},"openingHours":"Mo-Su 09:00-18:00"}
 </script>
@@ -84,6 +84,8 @@ document.addEventListener('DOMContentLoaded',function(){
 <label for="q">Quantity and details</label><textarea id="q" rows="4" placeholder="For pencils: quantity, size, logo and delivery city. For machines: daily output, power supply and floor area."></textarea>
 <div class="btns"><button class="btn btn-green" type="submit">Send on WhatsApp</button><button class="btn btn-ghost" type="button" id="emailBtn">Send by email</button></div>
 <p class="note">WhatsApp opens with your message ready to send. Email opens your mail app. We reply within one working day.</p>
+<p class="note" id="enquiryStatus" role="status" aria-live="polite"></p>
+<p class="note"><a id="enquiryFallback" href="#" hidden>Open the message manually ↗</a></p>
 </form>
 </div></section>
 </main>
@@ -107,14 +109,29 @@ function enquiryMessage(){
     '\nInterested in: '+label+
     '\nDetails: '+document.getElementById('q').value;
 }
+var enquiryStatus=document.getElementById('enquiryStatus');
+var enquiryFallback=document.getElementById('enquiryFallback');
+function showEnquiryFallback(url,label){
+  enquiryFallback.href=url;
+  enquiryFallback.textContent=label;
+  enquiryFallback.hidden=false;
+}
 document.getElementById('enquiry').addEventListener('submit',function(ev){
   ev.preventDefault();
+  var url='https://wa.me/919994393711?text='+encodeURIComponent(enquiryMessage());
   trackGM('enquiry_submit',{method:'whatsapp'});
-  window.open('https://wa.me/919994393711?text='+encodeURIComponent(enquiryMessage()),'_blank');
+  var a=document.createElement('a');
+  a.href=url; a.target='_blank'; a.rel='noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+  enquiryStatus.textContent='Opening WhatsApp… If nothing happens, use the link below.';
+  showEnquiryFallback(url,'Open WhatsApp chat ↗');
 });
 document.getElementById('emailBtn').addEventListener('click',function(){
+  var url='mailto:hi@greenmatepencil.in?subject='+encodeURIComponent('Enquiry - GreenMate Pencils')+'&body='+encodeURIComponent(enquiryMessage());
   trackGM('enquiry_submit',{method:'email'});
-  window.location.href='mailto:hi@greenmatepencil.in?subject='+encodeURIComponent('Enquiry - GreenMate Pencils')+'&body='+encodeURIComponent(enquiryMessage());
+  enquiryStatus.textContent='Opening your mail app… If nothing happens, use the link below.';
+  showEnquiryFallback(url,'Open email draft ↗');
+  window.location.href=url;
 });
 </script>
 </body>

@@ -1103,6 +1103,7 @@ footer .copy {
   .btn, .card, .wa {
     transition: none;
   }
+  .steps-details > summary::after { animation: none !important; }
 }
 
 /* INLINE MACHINE VIDEO STYLES */
@@ -1379,12 +1380,6 @@ footer .google-links a{color:#cfe3d6;font-weight:600;text-decoration:underline}
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   }
   .wa svg { width: 22px; height: 22px; }
-}
-
-
-
-@media (prefers-reduced-motion: reduce) {
-  .steps-details > summary::after { animation: none !important; }
 }
 
 /* ===== Visual polish: uniform look and feel across pages ===== */

@@ -1,0 +1,40 @@
+# Workspace status
+
+## Authoritative copy
+
+`mywebsite-current/` is the live site. This was checked against
+`https://www.greenmatepencil.in/`: the homepage markup, `styles.css?v=30` and
+`sitemap.xml` match. Treat this directory as the source of truth.
+
+## Other directories in `/root/site optimization`
+
+- `mywebsite/` — an older SEO-expanded variant. It adds
+  `seed-pencils.html`, `custom-logo-pencils.html` and
+  `paper-pencil-machine-guide.html`, an 8-URL sitemap and `SEO_SETUP.md`.
+  Those landing pages are **not deployed**: they return 404 on the live site
+  and are absent from the live sitemap. Kept as reference only.
+- `mywebsite-*-original/` — snapshots taken before each manual patch. For
+  example, `mywebsite-v29-original/` is the state before `v30.patch`.
+- `*.patch` in the parent folder — a hand-maintained change history (roughly
+  `v19` through `v30`). These are not git history.
+
+**Decision:** do not deploy the SEO variant without an explicit review. It
+would need nav/footer links on every page, sitemap entries, structured data and
+a GitHub push. Until then, edit only `mywebsite-current/`.
+
+## Placeholder images
+
+Several JPGs in `images/` are byte-identical placeholders. Replace them in
+place, keeping the filenames so HTML, structured data and Open Graph tags keep
+working:
+
+- One shared placeholder: `og-image.jpg`, `paper-pencil-1.jpg`,
+  `pencil-packaging-box-1.jpg`, `rolling-machine.jpg`, `seed-pencil-1.jpg`,
+  `sticker-pencil-1.jpg`.
+- Another shared placeholder: `paper-pen-1.jpg`, `paper-pen-machine.jpg`,
+  `seed-paper-pen-1.jpg`.
+- Another shared placeholder: `newspaper-pencil-1.jpg`,
+  `dual-end-cutting.jpg`.
+- `polishing-machine.jpg` is a separate file.
+- `images/LOGO greenmate.png` is the real logo; leave the `?v=13` query string
+  alone unless the logo itself changes.
