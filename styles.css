@@ -1641,3 +1641,20 @@ textarea:focus-visible,
   outline: 2px solid #f59e0b;
   outline-offset: 3px;
 }
+
+/* Mobile horizontal overflow guard */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+img, video, iframe {
+  max-width: 100%;
+  height: auto;
+}
+.spec-grid, .spec-item, .nav, .rail, .footer-nav, .thumbs {
+  min-width: 0;
+  max-width: 100%;
+}
+.spec-item {
+  flex-wrap: wrap;
+}
