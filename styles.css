@@ -1725,3 +1725,18 @@ img, video, iframe {
     padding-top: 12px;
   }
 }
+
+/* Subtle paper-grain background with warm gradients */
+html {
+  background-color: var(--paper);
+}
+body {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(820px 420px at 6% -10%, rgba(27, 67, 50, 0.055), transparent 70%),
+    radial-gradient(700px 380px at 100% 0%, rgba(180, 83, 9, 0.05), transparent 72%),
+    linear-gradient(90deg, rgba(27, 67, 50, 0.018) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(180, 83, 9, 0.014) 1px, transparent 1px);
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+  background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+}
