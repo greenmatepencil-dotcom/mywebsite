@@ -1593,3 +1593,15 @@ h3 {
 footer {
   border-top-color: var(--kraft);
 }
+
+/* Sunlight-readable spec pills: cream text on deep kraft amber */
+.spec-item {
+  background: #8a4b14;
+  border-color: rgba(255, 241, 214, 0.25);
+}
+.spec-label {
+  color: #fff1d6;
+}
+.spec-val {
+  color: #fff8ea;
+}
