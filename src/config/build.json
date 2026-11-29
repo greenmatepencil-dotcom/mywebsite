@@ -1,0 +1,47 @@
+{
+  "css_version": "32",
+  "defaults": {
+    "hours": "9 AM to 6 PM, except govt holidays",
+    "wa_attrs": "",
+    "footer_gap": ""
+  },
+  "pages": {
+    "index.html": {
+      "prefix": "",
+      "active": "home",
+      "cta": "contact.html#enquiry",
+      "footer_gap": "\n"
+    },
+    "products.html": {
+      "prefix": "",
+      "active": "products",
+      "cta": "contact.html#enquiry"
+    },
+    "machinery.html": {
+      "prefix": "",
+      "active": "machinery",
+      "cta": "contact.html#enquiry",
+      "hours": "9:00 AM – 6:00 PM (Mon – Sun)",
+      "wa_attrs": " target=\"_blank\" rel=\"noopener\"",
+      "footer_gap": "\n"
+    },
+    "export.html": {
+      "prefix": "",
+      "active": "export",
+      "cta": "contact.html#enquiry",
+      "footer_gap": "\n"
+    },
+    "contact.html": {
+      "prefix": "",
+      "active": "contact",
+      "cta": "#enquiry",
+      "footer_gap": "\n"
+    },
+    "404.html": {
+      "prefix": "/",
+      "active": "",
+      "cta": "contact.html#enquiry",
+      "footer_gap": "\n"
+    }
+  }
+}

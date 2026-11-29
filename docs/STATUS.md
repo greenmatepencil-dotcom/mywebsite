@@ -4,7 +4,9 @@
 
 `mywebsite-current/` is the live site. This was checked against
 `https://www.greenmatepencil.in/`: the homepage markup, `styles.css?v=30` and
-`sitemap.xml` match. Treat this directory as the source of truth.
+`sitemap.xml` match. Treat this directory as the source of truth. The six root
+HTML files are generated from `src/`; edit those sources and run
+`python3 scripts/build.py`.
 
 ## Other directories in `/root/site optimization`
 
@@ -26,7 +28,12 @@ a GitHub push. Until then, edit only `mywebsite-current/`.
 
 Several JPGs in `images/` are byte-identical placeholders. Replace them in
 place, keeping the filenames so HTML, structured data and Open Graph tags keep
-working:
+working. Because the filenames stay the same, browsers and the CDN may serve
+the old cached copies: add `?v=2` (or a new suffix) to the changed image URLs,
+or rename the files and update every reference in `src/pages/`, JSON-LD and
+`og:image`. Then run `python3 scripts/build.py` and redeploy.
+
+Placeholder groups:
 
 - One shared placeholder: `og-image.jpg`, `paper-pencil-1.jpg`,
   `pencil-packaging-box-1.jpg`, `rolling-machine.jpg`, `seed-pencil-1.jpg`,

@@ -6,6 +6,7 @@ Run from the site root with: python3 scripts/check_consistency.py
 
 from pathlib import Path
 import re
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -84,6 +85,13 @@ for page in PUBLIC_PAGES:
 check("sitemap.xml", sitemap.count("<url>") == len(PUBLIC_PAGES),
       f"expected {len(PUBLIC_PAGES)} URLs, "
       f"found {sitemap.count('<url>')}")
+
+build_check = subprocess.run(
+    [sys.executable, str(ROOT / "scripts" / "build.py"), "--check"],
+    cwd=ROOT, capture_output=True, text=True,
+)
+if build_check.returncode != 0:
+    errors.append("generated HTML is out of date; run: python3 scripts/build.py")
 
 if errors:
     print("FAIL")
