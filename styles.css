@@ -1,15 +1,16 @@
 :root {
-  --forest: #12402c;
+  --forest: #1b4332;
   --leaf: #2e7d4f;
   --leaf-light: #e8f5ed;
   --leaf-dark: #1b5334;
   --sun: #f4c430;
-  --paper: #f8faf7;
+  --kraft: #b45309;
+  --paper: #f7f5f0;
   --ink: #14201a;
-  --soft: #56625a;
-  --line: #d9ded6;
+  --soft: #5f665d;
+  --line: #e2ddd2;
   --white: #ffffff;
-  --card-bg: #ffffff;
+  --card-bg: #fffdf9;
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
   --shadow-md: 0 10px 25px -4px rgba(18, 64, 44, 0.12);
   --head: 'Poppins', system-ui, -apple-system, sans-serif;
@@ -307,7 +308,7 @@ nav a.nav-cta {
 
 /* HERO SECTION */
 .hero {
-  background: linear-gradient(175deg, var(--forest) 0%, #0d2e1f 100%);
+  background: linear-gradient(175deg, var(--forest) 0%, #123528 100%);
   color: #fff;
   padding: 56px 0 0;
   overflow: hidden;
@@ -1509,4 +1510,86 @@ footer { border-top: 3px solid var(--sun); }
   font-weight: 700;
   text-decoration: none;
   box-shadow: var(--shadow-md);
+}
+
+/* ---------------------------------------------------------------
+   Warm Kraft & Workshop Slate — brand-fit visual polish
+   --------------------------------------------------------------- */
+section:not(.hero) {
+  border-top: 1px solid rgba(27, 67, 50, 0.09);
+}
+section:not(.hero) > .wrap {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+section > .wrap > h2::after,
+section > h2::after {
+  background: var(--kraft);
+}
+
+.mainph > span {
+  background: linear-gradient(90deg, rgba(27, 67, 50, 0.95), rgba(180, 83, 9, 0.82));
+}
+
+.card, .pi, .review-card {
+  border-color: rgba(180, 83, 9, 0.16);
+}
+
+.prod {
+  border-top-color: rgba(27, 67, 50, 0.12);
+}
+.prod > .mainph {
+  border-color: rgba(180, 83, 9, 0.22);
+}
+
+.spec-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 1.2rem 0 1.4rem;
+}
+.spec-item {
+  flex: 0 0 auto;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(244, 196, 48, 0.12);
+  border-color: rgba(180, 83, 9, 0.28);
+}
+.spec-label {
+  margin-bottom: 0;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  color: var(--kraft);
+}
+.spec-val {
+  font-size: 0.9rem;
+}
+
+.spec-tag {
+  background: rgba(180, 83, 9, 0.12);
+  color: var(--kraft);
+  border: 1px solid rgba(180, 83, 9, 0.22);
+}
+
+p {
+  max-width: 70ch;
+  line-height: 1.68;
+}
+h2, h3 {
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-weight: 700;
+}
+
+.btn-line {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+footer {
+  border-top-color: var(--kraft);
 }
