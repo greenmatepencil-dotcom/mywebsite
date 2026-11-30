@@ -61,7 +61,9 @@ Placeholder groups:
   play triangle stays on the image, and clicking/tapping it replaces the image
   with the YouTube embed in the same container. The "Paper Pencil Rolling
   Machine" title is now a caption below the image/iframe, so it stays visible
-  during playback (CSS `v36`). The other three machines keep their separate `.machine-video-box`
+  during playback (CSS `v37`). That rolling machine block stacks the spec pill,
+  title, description and spec grid above the media figure; the other three
+  machines keep their two-column layout and separate `.machine-video-box`
   video buttons until their own real photos are uploaded.
 - One shared placeholder: `og-image.jpg`.
 - Real photos now: `paper-pen-1.jpg` (main), `paper-pen-2.jpg` and

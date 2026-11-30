@@ -565,6 +565,18 @@ nav a.nav-cta {
   text-align: center;
 }
 
+.prod.media-first {
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.prod.media-first .pt,
+.prod.media-first .media-fig {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
 .prod > .media-fig .mainph {
   border-color: rgba(180, 83, 9, 0.22);
 }
