@@ -45,8 +45,11 @@ Placeholder groups:
 - Real photos now: `seed-pencil-1.jpg` (main), `seed-pencil-2.jpg` and
   `seed-pencil-3.jpg` (extra gallery thumbnails on `products.html`). All three
   are 4:3 crops; the first two load with `?v=2`, the rotated third with `?v=3`.
+- Real photos now: `sticker-pencil-1.jpg` (main) and `sticker-pencil-2.jpg`
+  (extra gallery thumbnail on `products.html`), both 4:3 crops loaded with
+  `?v=2`. Two pixel-identical uploads were reduced to one photo.
 - One shared placeholder: `og-image.jpg`, `pencil-packaging-box-1.jpg`,
-  `rolling-machine.jpg`, `sticker-pencil-1.jpg`.
+  `rolling-machine.jpg`.
 - Another shared placeholder: `paper-pen-1.jpg`, `paper-pen-machine.jpg`,
   `seed-paper-pen-1.jpg`.
 - Another shared placeholder: `dual-end-cutting.jpg`.
