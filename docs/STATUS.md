@@ -78,8 +78,9 @@ Placeholder groups:
 - Real photo now: `dual-end-cutting.jpg` loaded with `?v=2` using the zoom-out
   padded style. The JSON-LD machine image was updated too; the page `og:image`
   stays on the rolling machine photo.
-- Real photo now: `polishing-machine.jpg` loaded with `?v=2` using the zoom-out
-  padded style. The JSON-LD machine image was updated too; the page `og:image`
+- Real photo now: `polishing-machine.jpg` loaded with `?v=3` using the zoom-out
+  padded style. The first upload was the wrong image and was replaced at the
+  same path; the JSON-LD machine image was updated too. The page `og:image`
   stays on the rolling machine photo.
 - `images/LOGO greenmate.png` is the real logo; leave the `?v=13` query string
   alone unless the logo itself changes.
