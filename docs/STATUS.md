@@ -54,7 +54,10 @@ Placeholder groups:
   thumbnails on `products.html`), all 4:3 crops using the zoom-out padded style;
   the first two load with `?v=3` after a 90° left rotation, the third with `?v=2`.
   Two lower-detail uploads were dropped.
-- One shared placeholder: `og-image.jpg`, `rolling-machine.jpg`.
+- Real photo now: `rolling-machine.jpg` loaded with `?v=2` using the zoom-out
+  padded style. It is also the `og:image` on `machinery.html`, so that page's
+  social preview changed.
+- One shared placeholder: `og-image.jpg`.
 - Real photos now: `paper-pen-1.jpg` (main), `paper-pen-2.jpg` and
   `paper-pen-3.jpg` (extra gallery thumbnails on `products.html`), all 4:3
   crops loaded with `?v=3` after zooming out with a padded border background.
