@@ -42,6 +42,13 @@ Placeholder groups:
   headings and descriptions are kept as `sr-only` text and in each image's
   `alt`, so the SEO/accessibility content is preserved while the cards show
   images (CSS `v41`).
+- "How the order works" on `export.html` now shows four 4:3 step images loaded
+  with `?v=2`: `how-order-enquiry.jpg`, `how-order-proposal.jpg`,
+  `how-order-sample-factory-test.jpg` and `how-order-packing-dispatch.jpg`. The
+  upload order matches the visible step numbers 1–4. Original step headings and
+  descriptions are kept as `sr-only` text and each image has an SEO-optimised
+  `alt` beginning with its step number (CSS `v42`). Title, description,
+  canonical, OG and FAQ JSON-LD are unchanged.
 - Real photos now: `newspaper-pencil-1.jpg` (main), `newspaper-pencil-2.jpg` and
   `newspaper-pencil-3.jpg` (extra gallery thumbnails on `products.html`). All
   three are 4:3 crops loaded with `?v=2` to bypass cached placeholders. They
