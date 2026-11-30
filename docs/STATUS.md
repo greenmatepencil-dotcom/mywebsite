@@ -57,14 +57,15 @@ Placeholder groups:
 - Real photo now: `rolling-machine.jpg` loaded with `?v=2` using the zoom-out
   padded style. It is also the `og:image` on `machinery.html`, so that page's
   social preview changed.
-- The rolling machine image is its video thumbnail: white circle with a black
-  play triangle stays on the image, and clicking/tapping it replaces the image
-  with the YouTube embed in the same container. The "Paper Pencil Rolling
-  Machine" title is now a caption below the image/iframe, so it stays visible
-  during playback (CSS `v37`). That rolling machine block stacks the spec pill,
-  title, description and spec grid above the media figure; the other three
-  machines keep their two-column layout and separate `.machine-video-box`
-  video buttons until their own real photos are uploaded.
+- The rolling and dual end cutting machine images are video thumbnails: white
+  circle with a black play triangle stays on the image, and clicking/tapping it
+  replaces the image with the YouTube embed in the same container. Their titles
+  ("Paper Pencil Rolling Machine" and "Dual End Cutting Machine") are captions
+  below the image/iframe, so they stay visible during playback (CSS `v38`).
+  Both blocks stack the spec pill, title, description and spec grid above the
+  media figure; polishing and paper pen keep their two-column layout and
+  separate `.machine-video-box` video buttons until their own real photos are
+  uploaded.
 - One shared placeholder: `og-image.jpg`.
 - Real photos now: `paper-pen-1.jpg` (main), `paper-pen-2.jpg` and
   `paper-pen-3.jpg` (extra gallery thumbnails on `products.html`), all 4:3

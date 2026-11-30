@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=37">
+<link rel="stylesheet" href="styles.css?v=38">
 <!-- Google Rich Snippets Structured Data -->
 <script type="application/ld+json">
 {
@@ -144,23 +144,11 @@ document.addEventListener('DOMContentLoaded',function(){
     </div>
 
     <!-- 2. Dual End Cutting Machine -->
-    <div class="prod" id="cutting-machine">
-      <div class="mainph has-video">
-        <img src="images/dual-end-cutting.jpg?v=2" alt="Dual End Pencil Cutting Machine" width="480" height="360" loading="lazy" onerror="this.style.display='none'">
-        <span>Dual End Cutting Machine</span>
-      </div>
+    <div class="prod media-first" id="cutting-machine">
       <div class="pt">
         <span class="spec-tag">Automatic Model Also Available</span>
         <h3>Dual End Cutting Machine</h3>
         <p>Simultaneously trims both pencil ends to millimeter perfection. Delivers identical pencil lengths, clean right-angle cuts, and leaves barrels prepared for seamless polishing.</p>
-
-        <!-- Inline Video Player -->
-        <div class="machine-video-box">
-          <button class="video inline-video" data-yt="32MafYbFaVk" aria-label="Play dual end cutting machine video">
-            <span class="play"></span>
-            <small>Watch Machine Demo</small>
-          </button>
-        </div>
 
         <div class="spec-grid">
           <div class="spec-item">
@@ -181,6 +169,12 @@ document.addEventListener('DOMContentLoaded',function(){
           </div>
         </div>
       </div>
+      <figure class="media-fig">
+        <div class="mainph has-video inline-video play-black" role="button" tabindex="0" data-yt="32MafYbFaVk" aria-label="Play dual end cutting machine video">
+          <img src="images/dual-end-cutting.jpg?v=2" alt="Dual End Pencil Cutting Machine" width="480" height="360" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <figcaption>Dual End Cutting Machine</figcaption>
+      </figure>
     </div>
 
     <!-- 3. Polishing Machine -->
