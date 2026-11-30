@@ -56,7 +56,8 @@ Placeholder groups:
   crops loaded with `?v=3` after zooming out with a padded border background.
 - Real photos now: `seed-paper-pen-1.jpg` (main), `seed-paper-pen-2.jpg` and
   `seed-paper-pen-3.jpg` (extra gallery thumbnails on `products.html`), all 4:3
-  crops loaded with `?v=2` using the zoom-out padded style.
+  crops using the zoom-out padded style; the first two load with `?v=2`, the
+  rotated third with `?v=3`.
 - Another shared placeholder: `paper-pen-machine.jpg`.
 - Another shared placeholder: `dual-end-cutting.jpg`.
 - `polishing-machine.jpg` is a separate file.
