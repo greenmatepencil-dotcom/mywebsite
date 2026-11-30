@@ -35,6 +35,13 @@ or rename the files and update every reference in `src/pages/`, JSON-LD and
 
 Placeholder groups:
 
+- "How we make a paper pencil" on `index.html` has eight steps that are being
+  replaced one at a time. Step 1 now uses `step-1-cut-paper.jpg` loaded with
+  `?v=2`: full source fitted with padding into 4:3 so the printed number and
+  any text stay visible. The original title and description are kept as
+  `sr-only` text and the `alt` is SEO-optimised. The CSS number badge is hidden
+  only on `li.step-image`; the remaining SVG steps keep their counters (CSS
+  `v43`). Title, description, canonical, OG and structured data are unchanged.
 - Why choose GreenMate on `index.html` now shows four 4:3 photos loaded with
   `?v=3` after a further zoom-out: the full square source is fitted with padding
   so no text is cropped. Files: `why-wood-free.jpg`, `why-safe-for-children.jpg`,

@@ -798,6 +798,23 @@ nav a.nav-cta {
   margin: 12px 0 10px;
 }
 
+.steps li.step-image {
+  padding: 12px 12px 18px;
+}
+
+.steps li.step-image::before {
+  display: none;
+}
+
+.steps img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
 .steps p {
   color: var(--soft);
   font-size: 0.95rem;
