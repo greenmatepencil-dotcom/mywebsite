@@ -36,10 +36,11 @@ or rename the files and update every reference in `src/pages/`, JSON-LD and
 Placeholder groups:
 
 - "How we make a paper pencil" on `index.html` has eight steps that are being
-  replaced one at a time. Steps 1–4 now use `step-1-cut-paper.jpg?v=3`,
-  `step-2-apply-glue.jpg?v=2`, `step-3-feed-machine.jpg?v=2` and
-  `step-4-dry-in-sun.jpg?v=2`: each full square source is fitted into a square
-  card with no baked-in padding, so the photo fills the container and the
+  replaced one at a time. Steps 1–5 now use `step-1-cut-paper.jpg?v=3`,
+  `step-2-apply-glue.jpg?v=2`, `step-3-feed-machine.jpg?v=2`,
+  `step-4-dry-in-sun.jpg?v=2` and `step-5-polish.jpg?v=2`: each full square source
+  is fitted into a square card with no baked-in padding, so the photo fills the
+  container and the
   printed number stays fully visible. The original titles and descriptions are
   kept as `sr-only` text and each `alt` is SEO-optimised. The CSS number badge is
   hidden only on `li.step-image`, and `align-self: start` keeps each dashed card
