@@ -40,8 +40,10 @@ Placeholder groups:
   `?v=3`: the full square source is fitted into a square card with no baked-in
   padding, so the photo fills the container and the printed number stays fully
   visible. The original title and description are kept as `sr-only` text and the
-  `alt` is SEO-optimised. The CSS number badge is hidden only on `li.step-image`;
-  the remaining SVG steps keep their counters (CSS `v44`). Title, description,
+  `alt` is SEO-optimised. The CSS number badge is hidden only on `li.step-image`,
+  and `align-self: start` keeps the dashed card tightly fitted to the square
+  photo instead of stretching to the height of neighbouring SVG cards. The
+  remaining SVG steps keep their counters (CSS `v45`). Title, description,
   canonical, OG and structured data are unchanged.
 - Why choose GreenMate on `index.html` now shows four 4:3 photos loaded with
   `?v=3` after a further zoom-out: the full square source is fitted with padding

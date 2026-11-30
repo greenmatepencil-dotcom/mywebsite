@@ -801,6 +801,7 @@ nav a.nav-cta {
 .steps li.step-image {
   padding: 0;
   overflow: hidden;
+  align-self: start;
 }
 
 .steps li.step-image::before {
