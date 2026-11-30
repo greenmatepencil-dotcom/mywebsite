@@ -36,7 +36,8 @@ or rename the files and update every reference in `src/pages/`, JSON-LD and
 Placeholder groups:
 
 - Why choose GreenMate on `index.html` now shows four 4:3 photos loaded with
-  `?v=2`: `why-wood-free.jpg`, `why-safe-for-children.jpg`,
+  `?v=3` after a further zoom-out: the full square source is fitted with padding
+  so no text is cropped. Files: `why-wood-free.jpg`, `why-safe-for-children.jpg`,
   `why-own-machines-glue.jpg` and `why-made-in-sivakasi.jpg`. The original four
   headings and descriptions are kept as `sr-only` text and in each image's
   `alt`, so the SEO/accessibility content is preserved while the cards show
