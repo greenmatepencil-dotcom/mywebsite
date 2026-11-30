@@ -534,11 +534,15 @@ nav a.nav-cta {
   transform: translate(-50%, -50%) scale(1.06);
 }
 
-.mainph.has-video {
+.mainph.has-video.play-black::before {
+  border-left-color: #1a1a12;
+}
+
+.mainph.has-video[data-yt] {
   cursor: pointer;
 }
 
-.mainph.has-video iframe {
+.mainph.has-video[data-yt] iframe {
   position: absolute;
   inset: 0;
   width: 100%;

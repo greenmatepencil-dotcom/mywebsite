@@ -76,7 +76,7 @@
 
     <!-- 1. Rolling Machine -->
     <div class="prod" id="rolling-machine">
-      <div class="mainph has-video inline-video" role="button" tabindex="0" data-yt="ubLkr7IJlE0" aria-label="Play rolling machine video">
+      <div class="mainph has-video inline-video play-black" role="button" tabindex="0" data-yt="ubLkr7IJlE0" aria-label="Play rolling machine video">
         <img src="images/rolling-machine.jpg?v=2" alt="GreenMate Paper Pencil Rolling Machine" width="480" height="360" loading="lazy" onerror="this.style.display='none'">
         <span>Paper Pencil Rolling Machine</span>
       </div>
@@ -107,7 +107,7 @@
 
     <!-- 2. Dual End Cutting Machine -->
     <div class="prod" id="cutting-machine">
-      <div class="mainph has-video inline-video" role="button" tabindex="0" data-yt="32MafYbFaVk" aria-label="Play dual end cutting machine video">
+      <div class="mainph has-video">
         <img src="images/dual-end-cutting.jpg" alt="Dual End Pencil Cutting Machine" width="480" height="360" loading="lazy" onerror="this.style.display='none'">
         <span>Dual End Cutting Machine</span>
       </div>
@@ -115,6 +115,15 @@
         <span class="spec-tag">Automatic Model Also Available</span>
         <h3>Dual End Cutting Machine</h3>
         <p>Simultaneously trims both pencil ends to millimeter perfection. Delivers identical pencil lengths, clean right-angle cuts, and leaves barrels prepared for seamless polishing.</p>
+
+        <!-- Inline Video Player -->
+        <div class="machine-video-box">
+          <button class="video inline-video" data-yt="32MafYbFaVk" aria-label="Play dual end cutting machine video">
+            <span class="play"></span>
+            <small>Watch Machine Demo</small>
+          </button>
+        </div>
+
         <div class="spec-grid">
           <div class="spec-item">
             <span class="spec-label">Power Supply</span>
@@ -138,7 +147,7 @@
 
     <!-- 3. Polishing Machine -->
     <div class="prod" id="polishing-machine">
-      <div class="mainph has-video inline-video" role="button" tabindex="0" data-yt="WXgvqcEzmwI" aria-label="Play polishing machine video">
+      <div class="mainph has-video">
         <img src="images/polishing-machine.jpg" alt="Pencil Polishing Machine" width="480" height="360" loading="lazy" onerror="this.style.display='none'">
         <span>Pencil Polishing Machine</span>
       </div>
@@ -146,6 +155,15 @@
         <span class="spec-tag">Automatic Model Also Available</span>
         <h3>Pencil Polishing Machine</h3>
         <p>High-efficiency surface sanding and finishing unit. Produces smooth cylindrical barrels with uniform diameters, removing paper seam lines prior to painting or stamping.</p>
+
+        <!-- Inline Video Player -->
+        <div class="machine-video-box">
+          <button class="video inline-video" data-yt="WXgvqcEzmwI" aria-label="Play polishing machine video">
+            <span class="play"></span>
+            <small>Watch Machine Demo</small>
+          </button>
+        </div>
+
         <div class="spec-grid">
           <div class="spec-item">
             <span class="spec-label">Power Supply</span>
@@ -169,7 +187,7 @@
 
     <!-- 4. Paper Pen Making Machine -->
     <div class="prod" id="paper-pen-machine">
-      <div class="mainph has-video inline-video" role="button" tabindex="0" data-yt="-SBYG18pyxY" aria-label="Play paper pen making machine video">
+      <div class="mainph has-video">
         <img src="images/paper-pen-machine.jpg" alt="Paper Pen Making Machine" width="480" height="360" loading="lazy" onerror="this.style.display='none'">
         <span>Paper Pen Making Machine</span>
       </div>
@@ -177,6 +195,15 @@
         <span class="spec-tag">Heavy Duty Gearbox • Speed Adjustable</span>
         <h3>Paper Pen Making Machine</h3>
         <p>High-yield automatic paper pen rolling machine. Consumes low electricity while delivering continuous output with low-maintenance industrial parts and smooth cap fitment.</p>
+
+        <!-- Inline Video Player (YouTube Shorts ID: -SBYG18pyxY) -->
+        <div class="machine-video-box">
+          <button class="video inline-video" data-yt="-SBYG18pyxY" aria-label="Play paper pen making machine video">
+            <span class="play"></span>
+            <small>Watch Machine Demo</small>
+          </button>
+        </div>
+
         <div class="spec-grid">
           <div class="spec-item">
             <span class="spec-label">Power Supply</span>
@@ -301,7 +328,18 @@
 {{FOOTER}}
 
 <script>
-document.querySelectorAll('.mainph.has-video').forEach(function(v){
+document.querySelectorAll('.video').forEach(function(v){
+  var id = v.dataset.yt;
+  if(id && id.indexOf('YOUTUBE_ID') !== 0){
+    v.style.backgroundImage = 'url(https://img.youtube.com/vi/' + id + '/hqdefault.jpg)';
+    v.querySelector('small').textContent = 'Watch Video Demo';
+  }
+  v.addEventListener('click', function(){
+    if(!id || id.indexOf('YOUTUBE_ID') === 0) return;
+    v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1" title="GreenMate Machine Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  });
+});
+document.querySelectorAll('.mainph.has-video[data-yt]').forEach(function(v){
   var id = v.dataset.yt;
   if(!id || id.indexOf('YOUTUBE_ID') === 0) return;
   function play(){
