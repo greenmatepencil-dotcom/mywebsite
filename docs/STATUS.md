@@ -35,6 +35,12 @@ or rename the files and update every reference in `src/pages/`, JSON-LD and
 
 Placeholder groups:
 
+- Why choose GreenMate on `index.html` now shows four 4:3 photos loaded with
+  `?v=2`: `why-wood-free.jpg`, `why-safe-for-children.jpg`,
+  `why-own-machines-glue.jpg` and `why-made-in-sivakasi.jpg`. The original four
+  headings and descriptions are kept as `sr-only` text and in each image's
+  `alt`, so the SEO/accessibility content is preserved while the cards show
+  images (CSS `v41`).
 - Real photos now: `newspaper-pencil-1.jpg` (main), `newspaper-pencil-2.jpg` and
   `newspaper-pencil-3.jpg` (extra gallery thumbnails on `products.html`). All
   three are 4:3 crops loaded with `?v=2` to bypass cached placeholders. They
