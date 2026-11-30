@@ -49,8 +49,11 @@ Placeholder groups:
   (extra gallery thumbnail on `products.html`), both 4:3 crops loaded with
   `?v=3` after a 90° left rotation. Two pixel-identical uploads were reduced
   to one photo.
-- One shared placeholder: `og-image.jpg`, `pencil-packaging-box-1.jpg`,
-  `rolling-machine.jpg`.
+- Real photos now: `pencil-packaging-box-1.jpg` (main),
+  `pencil-packaging-box-2.jpg` and `pencil-packaging-box-3.jpg` (extra gallery
+  thumbnails on `products.html`), all 4:3 crops loaded with `?v=2` using the
+  zoom-out padded style. Two lower-detail uploads were dropped.
+- One shared placeholder: `og-image.jpg`, `rolling-machine.jpg`.
 - Real photos now: `paper-pen-1.jpg` (main), `paper-pen-2.jpg` and
   `paper-pen-3.jpg` (extra gallery thumbnails on `products.html`), all 4:3
   crops loaded with `?v=3` after zooming out with a padded border background.
