@@ -35,19 +35,18 @@ or rename the files and update every reference in `src/pages/`, JSON-LD and
 
 Placeholder groups:
 
-- "How we make a paper pencil" on `index.html` has eight steps that are being
-  replaced one at a time. Steps 1–7 now use `step-1-cut-paper.jpg?v=3`,
-  `step-2-apply-glue.jpg?v=2`, `step-3-feed-machine.jpg?v=2`,
-  `step-4-dry-in-sun.jpg?v=2`, `step-5-polish.jpg?v=2`,
-  `step-6-add-colour.jpg?v=2` and `step-7-seed-capsule.jpg?v=2`: each full
-  square source is fitted into a square card with no baked-in padding, so the
-  photo fills the container and the
-  printed number stays fully visible. The original titles and descriptions are
-  kept as `sr-only` text and each `alt` is SEO-optimised. The CSS number badge is
-  hidden only on `li.step-image`, and `align-self: start` keeps each dashed card
-  tightly fitted to its square photo instead of stretching to the height of
-  neighbouring SVG cards. The remaining SVG steps keep their counters (CSS
-  `v45`). Title, description, canonical, OG and structured data are unchanged.
+- "How we make a paper pencil" on `index.html` now uses eight square photos for
+  all steps: `step-1-cut-paper.jpg?v=3`, `step-2-apply-glue.jpg?v=2`,
+  `step-3-feed-machine.jpg?v=2`, `step-4-dry-in-sun.jpg?v=2`,
+  `step-5-polish.jpg?v=2`, `step-6-add-colour.jpg?v=2`,
+  `step-7-seed-capsule.jpg?v=2` and `step-8-pack-send.jpg?v=2`. Each full square
+  source is fitted into a square card with no baked-in padding, so the photo
+  fills the container and the printed number stays fully visible. The original
+  titles and descriptions are kept as `sr-only` text and each `alt` is
+  SEO-optimised. The CSS number badge is hidden on every `li.step-image`, and
+  `align-self: start` keeps each dashed card tightly fitted to its square photo.
+  No SVG step illustrations remain (CSS `v45`). Title, description, canonical,
+  OG and structured data are unchanged.
 - Why choose GreenMate on `index.html` now shows four 4:3 photos loaded with
   `?v=3` after a further zoom-out: the full square source is fitted with padding
   so no text is cropped. Files: `why-wood-free.jpg`, `why-safe-for-children.jpg`,
