@@ -551,6 +551,24 @@ nav a.nav-cta {
   z-index: 5;
 }
 
+.media-fig {
+  margin: 0;
+  min-width: 0;
+}
+
+.media-fig figcaption {
+  margin-top: 10px;
+  color: var(--forest);
+  font-family: var(--head);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.prod > .media-fig .mainph {
+  border-color: rgba(180, 83, 9, 0.22);
+}
+
 .thumbs {
   display: flex;
   gap: 10px;
