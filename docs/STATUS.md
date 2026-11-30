@@ -74,7 +74,9 @@ Placeholder groups:
   crops using the zoom-out padded style; the first two load with `?v=2`, the
   rotated third with `?v=3`.
 - Another shared placeholder: `paper-pen-machine.jpg`.
-- Another shared placeholder: `dual-end-cutting.jpg`.
+- Real photo now: `dual-end-cutting.jpg` loaded with `?v=2` using the zoom-out
+  padded style. The JSON-LD machine image was updated too; the page `og:image`
+  stays on the rolling machine photo.
 - `polishing-machine.jpg` is a separate file.
 - `images/LOGO greenmate.png` is the real logo; leave the `?v=13` query string
   alone unless the logo itself changes.
