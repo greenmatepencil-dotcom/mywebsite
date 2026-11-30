@@ -534,6 +534,19 @@ nav a.nav-cta {
   transform: translate(-50%, -50%) scale(1.06);
 }
 
+.mainph.has-video {
+  cursor: pointer;
+}
+
+.mainph.has-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  z-index: 5;
+}
+
 .thumbs {
   display: flex;
   gap: 10px;

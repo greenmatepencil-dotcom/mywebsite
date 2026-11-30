@@ -57,6 +57,9 @@ Placeholder groups:
 - Real photo now: `rolling-machine.jpg` loaded with `?v=2` using the zoom-out
   padded style. It is also the `og:image` on `machinery.html`, so that page's
   social preview changed.
+- Machine images are now the video thumbnails: the existing play badge stays on
+  the image and clicking/tapping it plays the YouTube embed in place. The
+  separate `.machine-video-box` containers were removed (CSS `v33`).
 - One shared placeholder: `og-image.jpg`.
 - Real photos now: `paper-pen-1.jpg` (main), `paper-pen-2.jpg` and
   `paper-pen-3.jpg` (extra gallery thumbnails on `products.html`), all 4:3

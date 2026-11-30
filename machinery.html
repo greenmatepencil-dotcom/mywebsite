@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=32">
+<link rel="stylesheet" href="styles.css?v=33">
 <!-- Google Rich Snippets Structured Data -->
 <script type="application/ld+json">
 {
@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
     <!-- 1. Rolling Machine -->
     <div class="prod" id="rolling-machine">
-      <div class="mainph has-video">
+      <div class="mainph has-video inline-video" role="button" tabindex="0" data-yt="ubLkr7IJlE0" aria-label="Play rolling machine video">
         <img src="images/rolling-machine.jpg?v=2" alt="GreenMate Paper Pencil Rolling Machine" width="480" height="360" loading="lazy" onerror="this.style.display='none'">
         <span>Paper Pencil Rolling Machine</span>
       </div>
@@ -120,15 +120,6 @@ document.addEventListener('DOMContentLoaded',function(){
         <span class="spec-tag">Adjustable Speed • Easy Operation</span>
         <h3>Paper Pencil Rolling Machine</h3>
         <p>Engineered for tight, bubble-free rolling of upcycled newsprint or kraft paper around graphite cores. Variable speed control ensures precision bonding without core slippage.</p>
-
-        <!-- Inline Video Player -->
-        <div class="machine-video-box">
-          <button class="video inline-video" data-yt="ubLkr7IJlE0" aria-label="Play pencil rolling machine video">
-            <span class="play"></span>
-            <small>Watch Machine Demo</small>
-          </button>
-        </div>
-
         <div class="spec-grid">
           <div class="spec-item">
             <span class="spec-label">Power Supply</span>
@@ -152,7 +143,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
     <!-- 2. Dual End Cutting Machine -->
     <div class="prod" id="cutting-machine">
-      <div class="mainph has-video">
+      <div class="mainph has-video inline-video" role="button" tabindex="0" data-yt="32MafYbFaVk" aria-label="Play dual end cutting machine video">
         <img src="images/dual-end-cutting.jpg" alt="Dual End Pencil Cutting Machine" width="480" height="360" loading="lazy" onerror="this.style.display='none'">
         <span>Dual End Cutting Machine</span>
       </div>
@@ -160,15 +151,6 @@ document.addEventListener('DOMContentLoaded',function(){
         <span class="spec-tag">Automatic Model Also Available</span>
         <h3>Dual End Cutting Machine</h3>
         <p>Simultaneously trims both pencil ends to millimeter perfection. Delivers identical pencil lengths, clean right-angle cuts, and leaves barrels prepared for seamless polishing.</p>
-
-        <!-- Inline Video Player -->
-        <div class="machine-video-box">
-          <button class="video inline-video" data-yt="32MafYbFaVk" aria-label="Play dual end cutting machine video">
-            <span class="play"></span>
-            <small>Watch Machine Demo</small>
-          </button>
-        </div>
-
         <div class="spec-grid">
           <div class="spec-item">
             <span class="spec-label">Power Supply</span>
@@ -192,7 +174,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
     <!-- 3. Polishing Machine -->
     <div class="prod" id="polishing-machine">
-      <div class="mainph has-video">
+      <div class="mainph has-video inline-video" role="button" tabindex="0" data-yt="WXgvqcEzmwI" aria-label="Play polishing machine video">
         <img src="images/polishing-machine.jpg" alt="Pencil Polishing Machine" width="480" height="360" loading="lazy" onerror="this.style.display='none'">
         <span>Pencil Polishing Machine</span>
       </div>
@@ -200,15 +182,6 @@ document.addEventListener('DOMContentLoaded',function(){
         <span class="spec-tag">Automatic Model Also Available</span>
         <h3>Pencil Polishing Machine</h3>
         <p>High-efficiency surface sanding and finishing unit. Produces smooth cylindrical barrels with uniform diameters, removing paper seam lines prior to painting or stamping.</p>
-
-        <!-- Inline Video Player -->
-        <div class="machine-video-box">
-          <button class="video inline-video" data-yt="WXgvqcEzmwI" aria-label="Play polishing machine video">
-            <span class="play"></span>
-            <small>Watch Machine Demo</small>
-          </button>
-        </div>
-
         <div class="spec-grid">
           <div class="spec-item">
             <span class="spec-label">Power Supply</span>
@@ -232,7 +205,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
     <!-- 4. Paper Pen Making Machine -->
     <div class="prod" id="paper-pen-machine">
-      <div class="mainph has-video">
+      <div class="mainph has-video inline-video" role="button" tabindex="0" data-yt="-SBYG18pyxY" aria-label="Play paper pen making machine video">
         <img src="images/paper-pen-machine.jpg" alt="Paper Pen Making Machine" width="480" height="360" loading="lazy" onerror="this.style.display='none'">
         <span>Paper Pen Making Machine</span>
       </div>
@@ -240,15 +213,6 @@ document.addEventListener('DOMContentLoaded',function(){
         <span class="spec-tag">Heavy Duty Gearbox • Speed Adjustable</span>
         <h3>Paper Pen Making Machine</h3>
         <p>High-yield automatic paper pen rolling machine. Consumes low electricity while delivering continuous output with low-maintenance industrial parts and smooth cap fitment.</p>
-
-        <!-- Inline Video Player (YouTube Shorts ID: -SBYG18pyxY) -->
-        <div class="machine-video-box">
-          <button class="video inline-video" data-yt="-SBYG18pyxY" aria-label="Play paper pen making machine video">
-            <span class="play"></span>
-            <small>Watch Machine Demo</small>
-          </button>
-        </div>
-
         <div class="spec-grid">
           <div class="spec-item">
             <span class="spec-label">Power Supply</span>
@@ -379,15 +343,16 @@ document.addEventListener('DOMContentLoaded',function(){
 <a class="wa" href="https://wa.me/919994393711" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M12.04 2C6.5 2 2 6.5 2 12.04c0 1.77.46 3.5 1.34 5.02L2 22l5.1-1.34a9.98 9.98 0 0 0 4.94 1.38c5.54 0 10-4.46 10-10S17.58 2 12.04 2zm0 18.2c-1.5 0-2.96-.4-4.25-1.17l-.3-.18-3.04.8.82-2.97-.2-.31A8.16 8.16 0 0 1 3.9 12.04c0-4.5 3.66-8.15 8.14-8.15 2.18 0 4.22.85 5.76 2.39a8.1 8.1 0 0 1 2.39 5.76c0 4.49-3.65 8.16-8.15 8.16zm4.48-6.1c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.48-.4-.42-.54-.42h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.1.16 1.52.1.46-.07 1.44-.59 1.64-1.16.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.46-.28z"/></svg></a>
 
 <script>
-document.querySelectorAll('.video').forEach(function(v){
+document.querySelectorAll('.mainph.has-video').forEach(function(v){
   var id = v.dataset.yt;
-  if(id && id.indexOf('YOUTUBE_ID') !== 0){
-    v.style.backgroundImage = 'url(https://img.youtube.com/vi/' + id + '/hqdefault.jpg)';
-    v.querySelector('small').textContent = 'Watch Video Demo';
-  }
-  v.addEventListener('click', function(){
-    if(!id || id.indexOf('YOUTUBE_ID') === 0) return;
+  if(!id || id.indexOf('YOUTUBE_ID') === 0) return;
+  function play(){
+    if(v.querySelector('iframe')) return;
     v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1" title="GreenMate Machine Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  }
+  v.addEventListener('click', play);
+  v.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); play(); }
   });
 });
 </script>
