@@ -39,9 +39,11 @@ Placeholder groups:
   `newspaper-pencil-3.jpg` (extra gallery thumbnails on `products.html`). All
   three are 4:3 crops loaded with `?v=2` to bypass cached placeholders. They
   are also used as the `og:image` on the public pages.
-- One shared placeholder: `og-image.jpg`, `paper-pencil-1.jpg`,
-  `pencil-packaging-box-1.jpg`, `rolling-machine.jpg`, `seed-pencil-1.jpg`,
-  `sticker-pencil-1.jpg`.
+- Real photos now: `paper-pencil-1.jpg` (main), `paper-pencil-2.jpg` and
+  `paper-pencil-3.jpg` (extra gallery thumbnails on `products.html`). All three
+  are 4:3 crops loaded with `?v=3`.
+- One shared placeholder: `og-image.jpg`, `pencil-packaging-box-1.jpg`,
+  `rolling-machine.jpg`, `seed-pencil-1.jpg`, `sticker-pencil-1.jpg`.
 - Another shared placeholder: `paper-pen-1.jpg`, `paper-pen-machine.jpg`,
   `seed-paper-pen-1.jpg`.
 - Another shared placeholder: `dual-end-cutting.jpg`.
