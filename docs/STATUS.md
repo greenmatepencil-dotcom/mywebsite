@@ -53,7 +53,7 @@ Placeholder groups:
   `rolling-machine.jpg`.
 - Real photos now: `paper-pen-1.jpg` (main), `paper-pen-2.jpg` and
   `paper-pen-3.jpg` (extra gallery thumbnails on `products.html`), all 4:3
-  crops loaded with `?v=2`.
+  crops loaded with `?v=3` after zooming out with a padded border background.
 - Another shared placeholder: `paper-pen-machine.jpg`, `seed-paper-pen-1.jpg`.
 - Another shared placeholder: `dual-end-cutting.jpg`.
 - `polishing-machine.jpg` is a separate file.
