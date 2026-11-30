@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=39">
+<link rel="stylesheet" href="styles.css?v=40">
 <!-- Google Rich Snippets Structured Data -->
 <script type="application/ld+json">
 {
@@ -55,7 +55,7 @@
       "@type": "Thing",
       "name": "Paper Pen Making Machine",
       "description": "Automatic eco-friendly paper pen rolling machine with heavy duty gearbox, adjustable speed, and single-phase low electricity consumption.",
-      "image": "https://www.greenmatepencil.in/images/paper-pen-machine.jpg",
+      "image": "https://www.greenmatepencil.in/images/paper-pen-machine.jpg?v=2",
       "brand": { "@type": "Brand", "name": "GreenMate Pencils" },
       "category": "Industrial Machinery"
     }
@@ -212,23 +212,11 @@ document.addEventListener('DOMContentLoaded',function(){
     </div>
 
     <!-- 4. Paper Pen Making Machine -->
-    <div class="prod" id="paper-pen-machine">
-      <div class="mainph has-video">
-        <img src="images/paper-pen-machine.jpg" alt="Paper Pen Making Machine" width="480" height="360" loading="lazy" onerror="this.style.display='none'">
-        <span>Paper Pen Making Machine</span>
-      </div>
+    <div class="prod media-first" id="paper-pen-machine">
       <div class="pt">
         <span class="spec-tag">Heavy Duty Gearbox • Speed Adjustable</span>
         <h3>Paper Pen Making Machine</h3>
         <p>High-yield automatic paper pen rolling machine. Consumes low electricity while delivering continuous output with low-maintenance industrial parts and smooth cap fitment.</p>
-
-        <!-- Inline Video Player (YouTube Shorts ID: -SBYG18pyxY) -->
-        <div class="machine-video-box">
-          <button class="video inline-video" data-yt="-SBYG18pyxY" aria-label="Play paper pen making machine video">
-            <span class="play"></span>
-            <small>Watch Machine Demo</small>
-          </button>
-        </div>
 
         <div class="spec-grid">
           <div class="spec-item">
@@ -249,6 +237,12 @@ document.addEventListener('DOMContentLoaded',function(){
           </div>
         </div>
       </div>
+      <figure class="media-fig">
+        <div class="mainph has-video inline-video play-black" role="button" tabindex="0" data-yt="-SBYG18pyxY" aria-label="Play paper pen making machine video">
+          <img src="images/paper-pen-machine.jpg?v=2" alt="Paper Pen Making Machine" width="480" height="360" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <figcaption>Paper Pen Making Machine</figcaption>
+      </figure>
     </div>
   </section>
 

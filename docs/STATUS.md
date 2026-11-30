@@ -57,15 +57,14 @@ Placeholder groups:
 - Real photo now: `rolling-machine.jpg` loaded with `?v=2` using the zoom-out
   padded style. It is also the `og:image` on `machinery.html`, so that page's
   social preview changed.
-- The rolling, dual end cutting and polishing machine images are video
-  thumbnails: white circle with a black play triangle stays on the image, and
-  clicking/tapping it replaces the image with the YouTube embed in the same
-  container. Their titles ("Paper Pencil Rolling Machine", "Dual End Cutting
-  Machine" and "Pencil Polishing Machine") are captions below the image/iframe,
-  so they stay visible during playback (CSS `v39`). Those three blocks stack the
-  spec pill, title, description and spec grid above the media figure; paper pen
-  keeps its two-column layout and separate `.machine-video-box` video button
-  until its own real photo is uploaded.
+- All four machine images are video thumbnails: white circle with a black play
+  triangle stays on the image, and clicking/tapping it replaces the image with
+  the YouTube embed in the same container. Their titles ("Paper Pencil Rolling
+  Machine", "Dual End Cutting Machine", "Pencil Polishing Machine" and "Paper
+  Pen Making Machine") are captions below the image/iframe, so they stay visible
+  during playback (CSS `v40`). Every machine block stacks the spec pill, title,
+  description and spec grid above the media figure; no separate
+  `.machine-video-box` buttons remain.
 - One shared placeholder: `og-image.jpg`.
 - Real photos now: `paper-pen-1.jpg` (main), `paper-pen-2.jpg` and
   `paper-pen-3.jpg` (extra gallery thumbnails on `products.html`), all 4:3
@@ -74,7 +73,9 @@ Placeholder groups:
   `seed-paper-pen-3.jpg` (extra gallery thumbnails on `products.html`), all 4:3
   crops using the zoom-out padded style; the first two load with `?v=2`, the
   rotated third with `?v=3`.
-- Another shared placeholder: `paper-pen-machine.jpg`.
+- Real photo now: `paper-pen-machine.jpg` loaded with `?v=2` using the zoom-out
+  padded style. The JSON-LD machine image was updated too; the page `og:image`
+  stays on the rolling machine photo.
 - Real photo now: `dual-end-cutting.jpg` loaded with `?v=2` using the zoom-out
   padded style. The JSON-LD machine image was updated too; the page `og:image`
   stays on the rolling machine photo.
