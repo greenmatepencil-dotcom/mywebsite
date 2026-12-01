@@ -11,7 +11,8 @@ generated from `src/`; commit both the sources and the generated output.
 - `products.html` — product catalogue with price/MOQ cards, grouped sections,
   a native quick view for every product and a floating bulk order form.
 - `products/<slug>.html` — seven product detail pages with gallery, prices,
-  specifications, FAQs, related products and `Product` structured data.
+  specifications, FAQs, related products, `Product` structured data and the same
+  floating bulk order form.
 - `machinery.html` — machines, specs and inline YouTube demos.
 - `export.html` — export information and buyer FAQ.
 - `contact.html` — enquiry form; opens WhatsApp or the visitor's mail app.
@@ -74,8 +75,9 @@ no GST; packaging has 18% GST. All listed prices exclude GST, and every order
 page shows `* Packaging and courier charges extra.` Products without a confirmed
 variant price use an `Ask us` row instead of inventing a number.
 
-The `products.html` floating **Bulk order** form is generated from the same
-file. Every product gets a checkbox; quantity starts empty and disabled until
+The floating **Bulk order** form is generated from the same file and appears on
+the catalogue and on every product detail page. Every product gets a checkbox;
+quantity starts empty and disabled until
 the product is ticked. `seed-pencil` and `seed-paper-pen` use their
 `seed_options` list, so each seed gets its own checkbox and quantity. The
 packaging product uses `bulk_options`, so single-colour box, multi-colour box,

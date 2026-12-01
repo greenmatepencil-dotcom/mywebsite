@@ -629,6 +629,7 @@ def product_tokens(product):
         "PRODUCT_ORDER_NOTE": esc(ORDER_NOTE),
         "PRODUCT_PRICE_UNIT": esc(product["from_unit"]),
         "PRODUCT_IMAGE_ALT": esc(main["alt"]),
+        "BULK_ORDER": render_bulk_order(),
     }
 
 

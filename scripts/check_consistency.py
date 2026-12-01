@@ -492,10 +492,28 @@ if catalogue_path.exists():
 
     for page in PRODUCT_PAGES:
         product_html = (ROOT / page).read_text(encoding="utf-8")
-        check(page, 'id="bulk-order"' not in product_html,
-              "bulk order form should stay on products.html only")
-        check(page, 'class="bulk-fab"' not in product_html,
-              "bulk order button should stay on products.html only")
+        check(page, product_html.count('id="bulk-order"') == 1,
+              "bulk order dialog should appear exactly once on product pages")
+        check(page, product_html.count('class="bulk-fab"') == 1,
+              "bulk order button should appear exactly once on product pages")
+        check(page, 'id="bulk-order-form"' in product_html,
+              "bulk order form is missing on the product page")
+        detail_slugs = re.findall(r'data-bulk-product="([^"]+)"', product_html)
+        check(page, detail_slugs == [product["slug"] for product in PRODUCTS],
+              "product page bulk form should list every product once, in catalogue order")
+        check(page, 'encodeURIComponent(result.text)' in product_html,
+              "product page bulk order message should be URL-encoded")
+        check(page, len(re.findall(r'<input[^>]*data-bulk-qty', product_html)) == expected_qty_inputs,
+              "product page bulk form should have one quantity input per product or option")
+
+    for page in PAGES:
+        if page == "products.html" or page in PRODUCT_PAGES:
+            continue
+        page_html = (ROOT / page).read_text(encoding="utf-8")
+        check(page, 'id="bulk-order"' not in page_html,
+              "bulk order form should only appear on the catalogue and product pages")
+        check(page, 'class="bulk-fab"' not in page_html,
+              "bulk order button should only appear on the catalogue and product pages")
 
 # ---------------------------------------------------------------------------
 # Generated output

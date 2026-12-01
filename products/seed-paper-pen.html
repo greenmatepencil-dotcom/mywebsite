@@ -152,6 +152,182 @@ document.addEventListener('DOMContentLoaded',function(){
 <div class="btns" style="justify-content:center"><a class="btn btn-sun" href="https://wa.me/919994393711?text=Hello%20GreenMate%20Pencils%2C%20I%20want%20to%20order%3A%20Seed%20paper%20pen.%0APlease%20share%20the%20details.">Ask on WhatsApp</a><a class="btn btn-line" href="/contact.html#enquiry">Send an enquiry</a><a class="btn btn-line" href="/penandpencil.pdf" target="_blank" rel="noopener">Get catalog</a></div>
 </div></section>
 </main>
+<button class="bulk-fab" type="button" id="bulk-order-open" aria-haspopup="dialog" aria-controls="bulk-order" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2 3 6.5v11L12 22l9-4.5v-11L12 2Zm0 2.2 6.6 3.3L12 10.8 5.4 7.5 12 4.2ZM5 9.2l6 3v7.4l-6-3V9.2Zm8 10.4v-7.4l6-3v7.4l-6 3Z"/></svg><span>Bulk order</span></button><dialog class="bulk-order" id="bulk-order" aria-labelledby="bulk-order-title"><div class="bulk-head"><div><p class="product-kicker">Trade enquiry</p><h2 id="bulk-order-title">Bulk order</h2><p class="bulk-intro">Select products and enter quantity. MOQ 150 pcs per design.</p></div><button class="qv-close" type="button" data-bulk-close aria-label="Close bulk order">&times;</button></div><form class="bulk-form" id="bulk-order-form" novalidate><div class="bulk-list"><div class="bulk-item" data-bulk-product="paper-pencil" data-bulk-name="Paper pencil"><div class="bulk-item-head"><label class="bulk-check"><input type="checkbox" data-bulk-product-toggle><span class="bulk-name">Paper pencil<small>Pencils</small></span></label><label class="bulk-qty"><input id="bulk-qty-paper-pencil" type="number" min="1" step="1" inputmode="numeric" placeholder="Qty" data-bulk-qty aria-label="Quantity for Paper pencil" disabled><span>pcs</span></label></div></div><div class="bulk-item" data-bulk-product="newspaper-pencil" data-bulk-name="Newspaper pencil"><div class="bulk-item-head"><label class="bulk-check"><input type="checkbox" data-bulk-product-toggle><span class="bulk-name">Newspaper pencil<small>Pencils</small></span></label><label class="bulk-qty"><input id="bulk-qty-newspaper-pencil" type="number" min="1" step="1" inputmode="numeric" placeholder="Qty" data-bulk-qty aria-label="Quantity for Newspaper pencil" disabled><span>pcs</span></label></div></div><div class="bulk-item" data-bulk-product="seed-pencil" data-bulk-name="Seed pencil" data-bulk-kind="seed"><div class="bulk-item-head"><label class="bulk-check"><input type="checkbox" data-bulk-product-toggle aria-controls="bulk-options-seed-pencil"><span class="bulk-name">Seed pencil<small>Pencils &middot; choose seeds</small></span></label></div><div class="bulk-options" data-bulk-options id="bulk-options-seed-pencil" hidden><p class="bulk-option-title">Choose seeds and quantity</p><div class="bulk-option-row" data-bulk-option="chilli" data-bulk-option-name="Chilli"><label class="bulk-check"><input type="checkbox" data-bulk-option-toggle aria-controls="bulk-qty-seed-pencil-chilli"><span>Chilli</span></label><label class="bulk-qty"><input id="bulk-qty-seed-pencil-chilli" type="number" min="1" step="1" inputmode="numeric" placeholder="Qty" data-bulk-qty aria-label="Quantity for Seed pencil - Chilli" disabled><span>pcs</span></label></div><div class="bulk-option-row" data-bulk-option="tomato" data-bulk-option-name="Tomato"><label class="bulk-check"><input type="checkbox" data-bulk-option-toggle aria-controls="bulk-qty-seed-pencil-tomato"><span>Tomato</span></label><label class="bulk-qty"><input id="bulk-qty-seed-pencil-tomato" type="number" min="1" step="1" inputmode="numeric" placeholder="Qty" data-bulk-qty aria-label="Quantity for Seed pencil - Tomato" disabled><span>pcs</span></label></div><div class="bulk-option-row" data-bulk-option="brinjal" data-bulk-option-name="Brinjal"><label class="bulk-check"><input type="checkbox" data-bulk-option-toggle aria-controls="bulk-qty-seed-pencil-brinjal"><span>Brinjal</span></label><label class="bulk-qty"><input id="bulk-qty-seed-pencil-brinjal" type="number" min="1" step="1" inputmode="numeric" placeholder="Qty" data-bulk-qty aria-label="Quantity for Seed pencil - Brinjal" disabled><span>pcs</span></label></div><div class="bulk-option-row" data-bulk-option="spinach" data-bulk-option-name="Spinach"><label class="bulk-check"><input type="checkbox" data-bulk-option-toggle aria-controls="bulk-qty-seed-pencil-spinach"><span>Spinach</span></label><label class="bulk-qty"><input id="bulk-qty-seed-pencil-spinach" type="number" min="1" step="1" inputmode="numeric" placeholder="Qty" data-bulk-qty aria-label="Quantity for Seed pencil - Spinach" disabled><span>pcs</span></label></div><div class="bulk-option-row" data-bulk-option="tulsi" data-bulk-option-name="Tulsi"><label class="bulk-check"><input type="checkbox" data-bulk-option-toggle aria-controls="bulk-qty-seed-pencil-tulsi"><span>Tulsi</span></label><label class="bulk-qty"><input id="bulk-qty-seed-pencil-tulsi" type="number" min="1" step="1" inputmode="numeric" placeholder="Qty" data-bulk-qty aria-label="Quantity for Seed pencil - Tulsi" disabled><span>pcs</span></label></div><p class="bulk-option-hint">Other seeds? Mention them on WhatsApp.</p></div></div><div class="bulk-item" data-bulk-product="sticker-pencil" data-bulk-name="Sticker pencil"><div class="bulk-item-head"><label class="bulk-check"><input type="checkbox" data-bulk-product-toggle><span class="bulk-name">Sticker pencil<small>Pencils</small></span></label><label class="bulk-qty"><input id="bulk-qty-sticker-pencil" type="number" min="1" step="1" inputmode="numeric" placeholder="Qty" data-bulk-qty aria-label="Quantity for Sticker pencil" disabled><span>pcs</span></label></div></div><div class="bulk-item" data-bulk-product="paper-pen" data-bulk-name="Paper pen"><div class="bulk-item-head"><label class="bulk-check"><input type="checkbox" data-bulk-product-toggle><span class="bulk-name">Paper pen<small>Pens</small></span></label><label class="bulk-qty"><input id="bulk-qty-paper-pen" type="number" min="1" step="1" inputmode="numeric" placeholder="Qty" data-bulk-qty aria-label="Quantity for Paper pen" disabled><span>pcs</span></label></div></div><div class="bulk-item" data-bulk-product="seed-paper-pen" data-bulk-name="Seed paper pen" data-bulk-kind="seed"><div class="bulk-item-head"><label class="bulk-check"><input type="checkbox" data-bulk-product-toggle aria-controls="bulk-options-seed-paper-pen"><span class="bulk-name">Seed paper pen<small>Pens &middot; choose seeds</small></span></label></div><div class="bulk-options" data-bulk-options id="bulk-options-seed-paper-pen" hidden><p class="bulk-option-title">Choose seeds and quantity</p><div class="bulk-option-row" data-bulk-option="chilli" data-bulk-option-name="Chilli"><label class="bulk-check"><input type="checkbox" data-bulk-option-toggle aria-controls="bulk-qty-seed-paper-pen-chilli"><span>Chilli</span></label><label class="bulk-qty"><input id="bulk-qty-seed-paper-pen-chilli" type="number" min="1" step="1" inputmode="numeric" placeholder="Qty" data-bulk-qty aria-label="Quantity for Seed paper pen - Chilli" disabled><span>pcs</span></label></div><div class="bulk-option-row" data-bulk-option="tomato" data-bulk-option-name="Tomato"><label class="bulk-check"><input type="checkbox" data-bulk-option-toggle aria-controls="bulk-qty-seed-paper-pen-tomato"><span>Tomato</span></label><label class="bulk-qty"><input id="bulk-qty-seed-paper-pen-tomato" type="number" min="1" step="1" inputmode="numeric" placeholder="Qty" data-bulk-qty aria-label="Quantity for Seed paper pen - Tomato" disabled><span>pcs</span></label></div><div class="bulk-option-row" data-bulk-option="brinjal" data-bulk-option-name="Brinjal"><label class="bulk-check"><input type="checkbox" data-bulk-option-toggle aria-controls="bulk-qty-seed-paper-pen-brinjal"><span>Brinjal</span></label><label class="bulk-qty"><input id="bulk-qty-seed-paper-pen-brinjal" type="number" min="1" step="1" inputmode="numeric" placeholder="Qty" data-bulk-qty aria-label="Quantity for Seed paper pen - Brinjal" disabled><span>pcs</span></label></div><div class="bulk-option-row" data-bulk-option="spinach" data-bulk-option-name="Spinach"><label class="bulk-check"><input type="checkbox" data-bulk-option-toggle aria-controls="bulk-qty-seed-paper-pen-spinach"><span>Spinach</span></label><label class="bulk-qty"><input id="bulk-qty-seed-paper-pen-spinach" type="number" min="1" step="1" inputmode="numeric" placeholder="Qty" data-bulk-qty aria-label="Quantity for Seed paper pen - Spinach" disabled><span>pcs</span></label></div><div class="bulk-option-row" data-bulk-option="tulsi" data-bulk-option-name="Tulsi"><label class="bulk-check"><input type="checkbox" data-bulk-option-toggle aria-controls="bulk-qty-seed-paper-pen-tulsi"><span>Tulsi</span></label><label class="bulk-qty"><input id="bulk-qty-seed-paper-pen-tulsi" type="number" min="1" step="1" inputmode="numeric" placeholder="Qty" data-bulk-qty aria-label="Quantity for Seed paper pen - Tulsi" disabled><span>pcs</span></label></div><p class="bulk-option-hint">Other seeds? Mention them on WhatsApp.</p></div></div><div class="bulk-item" data-bulk-product="pencil-packaging-box" data-bulk-name="Pencil packaging box" data-bulk-kind="packaging"><div class="bulk-item-head"><label class="bulk-check"><input type="checkbox" data-bulk-product-toggle aria-controls="bulk-options-pencil-packaging-box"><span class="bulk-name">Pencil packaging box<small>Packaging &middot; choose packaging</small></span></label></div><div class="bulk-options" data-bulk-options id="bulk-options-pencil-packaging-box" hidden><p class="bulk-option-title">Choose packaging and quantity</p><div class="bulk-option-row" data-bulk-option="single-colour-box" data-bulk-option-name="Single colour box"><label class="bulk-check"><input type="checkbox" data-bulk-option-toggle aria-controls="bulk-qty-pencil-packaging-box-single-colour-box"><span>Single colour box</span></label><label class="bulk-qty"><input id="bulk-qty-pencil-packaging-box-single-colour-box" type="number" min="1" step="1" inputmode="numeric" placeholder="Qty" data-bulk-qty aria-label="Quantity for Pencil packaging box - Single colour box" disabled><span>pcs</span></label></div><div class="bulk-option-row" data-bulk-option="multi-colour-box" data-bulk-option-name="Multi colour box"><label class="bulk-check"><input type="checkbox" data-bulk-option-toggle aria-controls="bulk-qty-pencil-packaging-box-multi-colour-box"><span>Multi colour box</span></label><label class="bulk-qty"><input id="bulk-qty-pencil-packaging-box-multi-colour-box" type="number" min="1" step="1" inputmode="numeric" placeholder="Qty" data-bulk-qty aria-label="Quantity for Pencil packaging box - Multi colour box" disabled><span>pcs</span></label></div><div class="bulk-option-row" data-bulk-option="single-piece-packaging-single-colour" data-bulk-option-name="Single-piece packaging, single colour"><label class="bulk-check"><input type="checkbox" data-bulk-option-toggle aria-controls="bulk-qty-pencil-packaging-box-single-piece-packaging-single-colour"><span>Single-piece packaging, single colour</span></label><label class="bulk-qty"><input id="bulk-qty-pencil-packaging-box-single-piece-packaging-single-colour" type="number" min="1" step="1" inputmode="numeric" placeholder="Qty" data-bulk-qty aria-label="Quantity for Pencil packaging box - Single-piece packaging, single colour" disabled><span>pcs</span></label></div><div class="bulk-option-row" data-bulk-option="2-piece-packaging-multi-colour" data-bulk-option-name="2-piece packaging, multi colour"><label class="bulk-check"><input type="checkbox" data-bulk-option-toggle aria-controls="bulk-qty-pencil-packaging-box-2-piece-packaging-multi-colour"><span>2-piece packaging, multi colour</span></label><label class="bulk-qty"><input id="bulk-qty-pencil-packaging-box-2-piece-packaging-multi-colour" type="number" min="1" step="1" inputmode="numeric" placeholder="Qty" data-bulk-qty aria-label="Quantity for Pencil packaging box - 2-piece packaging, multi colour" disabled><span>pcs</span></label></div><p class="bulk-option-hint">Other packaging? Mention it on WhatsApp.</p></div></div></div><p class="bulk-error" id="bulk-error" role="alert" hidden></p><div class="bulk-foot"><p class="bulk-note">* Packaging and courier charges extra. All prices exclude GST.</p><a class="btn btn-green" id="bulk-confirm" href="https://wa.me/919994393711">Confirm on WhatsApp</a></div></form></dialog>
+<script>
+(function(){
+  var dialog=document.getElementById('bulk-order');
+  var open=document.getElementById('bulk-order-open');
+  var form=document.getElementById('bulk-order-form');
+  var confirm=document.getElementById('bulk-confirm');
+  var error=document.getElementById('bulk-error');
+  if(!dialog||!open||!form||!confirm||!error){return;}
+  var wa=confirm.getAttribute('href');
+
+  function setError(message,field){
+    if(!message){error.hidden=true;error.textContent='';return;}
+    error.textContent=message;
+    error.hidden=false;
+    if(field&&field.focus){field.focus();}
+  }
+
+  function qtyOf(row){return row.querySelector('[data-bulk-qty]');}
+
+  function validQty(input){
+    return input&&/^\d+$/.test(input.value)&&Number(input.value)>0;
+  }
+
+  function collect(){
+    var lines=[];
+    var count=0;
+    var message='';
+    var field=null;
+    dialog.querySelectorAll('[data-bulk-product]').forEach(function(item){
+      if(message){return;}
+      var toggle=item.querySelector('[data-bulk-product-toggle]');
+      if(!toggle.checked){return;}
+      var name=item.getAttribute('data-bulk-name');
+      var kind=item.getAttribute('data-bulk-kind');
+      var optionRows=item.querySelectorAll('[data-bulk-option]');
+      if(optionRows.length){
+        var chosen=[];
+        optionRows.forEach(function(optionRow){
+          if(message){return;}
+          var optionToggle=optionRow.querySelector('[data-bulk-option-toggle]');
+          if(!optionToggle.checked){return;}
+          var qty=qtyOf(optionRow);
+          var optionName=optionRow.getAttribute('data-bulk-option-name');
+          if(!validQty(qty)){
+            message='Enter quantity for '+name+' - '+optionName+'.';
+            field=qty;
+            return;
+          }
+          chosen.push({name:optionName,qty:Number(qty.value)});
+        });
+        if(message){return;}
+        if(!chosen.length){
+          message='Choose at least one '+(kind==='seed'?'seed':'packaging option')+' for '+name+'.';
+          field=item.querySelector('[data-bulk-option-toggle]');
+          return;
+        }
+        count++;
+        lines.push(count+'. '+name+':');
+        chosen.forEach(function(option){
+          lines.push('   \u2022 '+option.name+' \u2014 '+option.qty+' pcs');
+        });
+      }else{
+        var qty=qtyOf(item);
+        if(!validQty(qty)){
+          message='Enter quantity for '+name+'.';
+          field=qty;
+          return;
+        }
+        count++;
+        lines.push(count+'. '+name+' \u2014 '+Number(qty.value)+' pcs');
+      }
+    });
+    if(message){return {ok:false,message:message,field:field};}
+    if(!count){
+      return {
+        ok:false,
+        message:'Select at least one product.',
+        field:dialog.querySelector('[data-bulk-product-toggle]')
+      };
+    }
+    lines.unshift('Hello GreenMate Pencils, I want a bulk order:');
+    lines.push('','Please confirm price, GST, packaging and courier.');
+    return {ok:true,text:lines.join('\n')};
+  }
+
+  function updateHref(){
+    var result=collect();
+    confirm.href=wa+(result.ok?'?text='+encodeURIComponent(result.text):'');
+    return result;
+  }
+
+  function confirmOrder(event){
+    var result=updateHref();
+    if(!result.ok){
+      event.preventDefault();
+      setError(result.message,result.field);
+      return;
+    }
+    setError('');
+  }
+
+  open.addEventListener('click',function(){
+    if(typeof dialog.showModal==='function'){dialog.showModal();}
+    else{dialog.setAttribute('open','');}
+    open.setAttribute('aria-expanded','true');
+  });
+
+  dialog.addEventListener('close',function(){
+    open.setAttribute('aria-expanded','false');
+  });
+
+  dialog.addEventListener('click',function(event){
+    if(event.target===dialog){dialog.close();}
+  });
+
+  dialog.querySelectorAll('[data-bulk-close]').forEach(function(button){
+    button.addEventListener('click',function(){dialog.close();});
+  });
+
+  dialog.querySelectorAll('[data-bulk-product-toggle]').forEach(function(toggle){
+    toggle.addEventListener('change',function(){
+      var item=toggle.closest('[data-bulk-product]');
+      var options=item.querySelector('[data-bulk-options]');
+      if(options){
+        options.hidden=!toggle.checked;
+        item.querySelectorAll('[data-bulk-option]').forEach(function(optionRow){
+          var optionToggle=optionRow.querySelector('[data-bulk-option-toggle]');
+          var qty=qtyOf(optionRow);
+          if(!toggle.checked){
+            optionToggle.checked=false;
+            qty.value='';
+          }
+          qty.disabled=!toggle.checked||!optionToggle.checked;
+        });
+        if(toggle.checked){
+          var firstOption=item.querySelector('[data-bulk-option-toggle]');
+          if(firstOption){firstOption.focus();}
+        }
+      }else{
+        var qty=qtyOf(item);
+        qty.disabled=!toggle.checked;
+        if(!toggle.checked){qty.value='';}
+        if(toggle.checked){qty.focus();}
+      }
+      setError('');
+      updateHref();
+    });
+  });
+
+  dialog.querySelectorAll('[data-bulk-option-toggle]').forEach(function(toggle){
+    toggle.addEventListener('change',function(){
+      var row=toggle.closest('[data-bulk-option]');
+      var qty=qtyOf(row);
+      qty.disabled=!toggle.checked;
+      if(toggle.checked){qty.focus();}
+      else{qty.value='';}
+      setError('');
+      updateHref();
+    });
+  });
+
+  confirm.addEventListener('click',confirmOrder);
+  form.addEventListener('submit',function(event){
+    event.preventDefault();
+    var result=updateHref();
+    if(!result.ok){setError(result.message,result.field);}
+    else{window.location.href=confirm.href;}
+  });
+  form.addEventListener('input',function(){
+    setError('');
+    updateHref();
+  });
+})();
+</script>
+
 <footer><div class="wrap">
 <div><a class="footer-logo" href="/index.html"><img src="/images/LOGO%20greenmate.png?v=13" alt="GreenMate Pencils Sivakasi logo - Paper pencils and machinery manufacturer" width="28" height="28"></a><strong>GreenMate Pencils</strong><br>Paper pencils, seed pencils, paper pens and machinery.<br>6/7212, Meenakshi Colony 1st Street,<br>Naranapuram Road, Sivakasi,<br>Tamil Nadu 626189</div>
 <div><strong>Contact</strong><br>Phone / WhatsApp: <a href="tel:+919994393711">+91 99943 93711</a><br>Email: <a href="mailto:hi@greenmatepencil.in">hi@greenmatepencil.in</a><br>9 AM to 6 PM, except govt holidays</div>
