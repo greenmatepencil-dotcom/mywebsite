@@ -62,14 +62,15 @@ Placeholder groups:
   `alt` beginning with its step number (CSS `v42`). Title, description,
   canonical, OG and FAQ JSON-LD are unchanged.
 - "What we can supply" on `export.html` is being converted to square card images
-  one at a time. Paper pencils & pens and pencil making machines now use
-  `supply-paper-pencils-pens.jpg?v=2` and
-  `supply-pencil-making-machines.jpg?v=2` as full square images with no padding;
-  each image already carries the number, title and description, so the original
+  one at a time. Paper pencils & pens, pencil making machines and paper pen
+  making machines now use `supply-paper-pencils-pens.jpg?v=2`,
+  `supply-pencil-making-machines.jpg?v=2` and
+  `supply-paper-pen-machines.jpg?v=2` as full square images with no padding; each
+  image already carries the number, title and description, so the original
   heading and paragraph are kept as `sr-only` text and the link stays below the
   photo. The cards use `.supply-grid` / `.supply-card` with a `1 / 1` image
-  ratio, no gaps and start-aligned cards (CSS `v46`). The other two cards keep
-  their text until their photos arrive. Title, description,
+  ratio, no gaps and start-aligned cards (CSS `v46`). The last card keeps its
+  text until its photo arrives. Title, description,
   canonical, OG and JSON-LD are unchanged.
 - Real photos now: `newspaper-pencil-1.jpg` (main), `newspaper-pencil-2.jpg` and
   `newspaper-pencil-3.jpg` (extra gallery thumbnails on `products.html`). All
