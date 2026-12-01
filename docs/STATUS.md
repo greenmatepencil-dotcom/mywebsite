@@ -72,6 +72,14 @@ Placeholder groups:
   `1 / 1` image ratio, no gaps and start-aligned cards (CSS `v46`). No text-only
   supply cards remain. Title, description, canonical, OG and JSON-LD are
   unchanged.
+- Product, machine and logo images now use buyer-intent, keyword-rich `alt` text:
+  paper pencil, newspaper pencil, seed pencil, sticker pencil, paper pen, seed
+  paper pen, packaging box, rolling/polishing/dual-end cutting/paper pen making
+  machines, and the nav/footer logo. Gallery thumbnails repeat the same product
+  alt because each button already has an `aria-label`. The brand printing
+  machine alt was skipped because no such image exists yet. Image URLs, `?v=`
+  values, title, description, canonical, OG, JSON-LD and CSS `v46` are
+  unchanged.
 - Real photos now: `newspaper-pencil-1.jpg` (main), `newspaper-pencil-2.jpg` and
   `newspaper-pencil-3.jpg` (extra gallery thumbnails on `products.html`). All
   three are 4:3 crops loaded with `?v=2` to bypass cached placeholders. They
