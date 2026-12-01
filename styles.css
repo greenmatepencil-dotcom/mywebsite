@@ -419,6 +419,28 @@ nav a.nav-cta {
   gap: 26px;
 }
 
+.grid.supply-grid {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-items: start;
+}
+
+.card.supply-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.supply-card > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.supply-card .supply-link {
+  padding: 14px 18px;
+  border-top: 1px solid var(--line);
+}
+
 .card {
   background: var(--card-bg);
   border: 1px solid var(--line);

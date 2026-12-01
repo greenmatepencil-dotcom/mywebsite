@@ -61,6 +61,15 @@ Placeholder groups:
   descriptions are kept as `sr-only` text and each image has an SEO-optimised
   `alt` beginning with its step number (CSS `v42`). Title, description,
   canonical, OG and FAQ JSON-LD are unchanged.
+- "What we can supply" on `export.html` is being converted to square card images
+  one at a time. Paper pencils & pens now uses
+  `supply-paper-pencils-pens.jpg?v=2` as a full square image with no padding; the
+  image already carries the number, title and description, so the original
+  heading and paragraph are kept as `sr-only` text and the “See products” link
+  stays below the photo. The cards use `.supply-grid` / `.supply-card` with a
+  `1 / 1` image ratio, no gaps and start-aligned cards (CSS `v46`). The other
+  three cards keep their text until their photos arrive. Title, description,
+  canonical, OG and JSON-LD are unchanged.
 - Real photos now: `newspaper-pencil-1.jpg` (main), `newspaper-pencil-2.jpg` and
   `newspaper-pencil-3.jpg` (extra gallery thumbnails on `products.html`). All
   three are 4:3 crops loaded with `?v=2` to bypass cached placeholders. They
