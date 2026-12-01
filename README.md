@@ -8,8 +8,8 @@ generated from `src/`; commit both the sources and the generated output.
 ## Pages
 
 - `index.html` — home: hero, product rail, making process, reviews modal, FAQ.
-- `products.html` — product catalogue with price/MOQ cards, grouped sections
-  and a native quick view for every product.
+- `products.html` — product catalogue with price/MOQ cards, grouped sections,
+  a native quick view for every product and a floating bulk order form.
 - `products/<slug>.html` — seven product detail pages with gallery, prices,
   specifications, FAQs, related products and `Product` structured data.
 - `machinery.html` — machines, specs and inline YouTube demos.
@@ -34,7 +34,7 @@ The old catalogue anchors still work: `products.html#paper-pencil`,
 
 - `styles.css` — the single shared stylesheet. Every page loads it as
   `styles.css?v=N`; bump `N` once in `src/config/build.json` when CSS changes,
-  then regenerate (currently `48`).
+  then regenerate (currently `49`).
 - `images/` — shared product and machine photos. Keep the filenames stable;
   several are still placeholders (see `docs/STATUS.md`).
 - `penandpencil.pdf` — catalogue linked from the products pages.
@@ -47,12 +47,13 @@ The old catalogue anchors still work: `products.html#paper-pencil`,
   slug and small per-page footer overrides. Every product page points at the
   shared product template.
 - `src/config/products.json` — the single source of truth for product names,
-  slugs, prices, MOQ, GST, images, summaries, specifications, details, FAQs and
-  related products.
+  slugs, prices, MOQ, GST, images, summaries, specifications, details, FAQs,
+  related products and the bulk-order seed options.
 - `scripts/build.py` — regenerates the 13 HTML files from `src/` and
-  `products.json`, including text, cards, quick views and JSON-LD.
+  `products.json`, including text, cards, quick views, bulk order rows and
+  JSON-LD.
 - `scripts/check_consistency.py` — verifies shared blocks, canonicals, sitemap,
-  product data, visible prices and JSON-LD agree.
+  product data, visible prices, the bulk order form and JSON-LD agree.
 - `docs/STATUS.md` — which copy of the site is live and how the surrounding
   workspace is organised.
 
@@ -71,9 +72,18 @@ packaging has 18% GST. All listed prices exclude GST, and every order page
 shows `* Packaging and courier charges extra.` Products without a confirmed
 variant price use an `Ask us` row instead of inventing a number.
 
+The `products.html` floating **Bulk order** form is generated from the same
+file. Every product gets a checkbox; quantity starts empty and disabled until
+the product is ticked. `seed-pencil` and `seed-paper-pen` use their
+`seed_options` list, so each seed gets its own checkbox and quantity. Any
+positive whole number is accepted; the form only displays the 150 pcs MOQ as
+guidance. Confirming opens WhatsApp with the selected products and quantities;
+the visitor still has to tap Send in WhatsApp.
+
 To add a product, add one object to `products.json`, add its build entry in
 `src/config/build.json`, and add the URL to `sitemap.xml`; the shared template
-and consistency check cover the rest.
+and consistency check cover the rest. The bulk form picks up the new product
+automatically. Add `seed_options` only if the product has seed choices.
 
 ## Working on the site
 

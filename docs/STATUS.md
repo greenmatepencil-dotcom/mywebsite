@@ -58,10 +58,19 @@ a GitHub push. Until then, edit only `mywebsite-current/`.
   and tulsi; other seeds are "ask us". Unconfirmed colours, cap colours, sticker
   sizes, window/hang-hole options and plain 2-piece cards are intentionally
   marked "ask us" rather than invented.
-- `styles.css` moved to `v48` for the catalogue cards, price tables, product
-  detail layout, related products and quick-view dialog. The sitemap now lists
-  12 public URLs. `scripts/check_consistency.py` checks all 13 generated pages,
-  the 7 product records, visible prices and their JSON-LD.
+- `products.html` now has a floating **Bulk order** form generated from
+  `products.json`. It lists all seven products as checkboxes, starts empty, and
+  keeps each quantity disabled and blank until its product is ticked. Seed
+  pencil and seed paper pen reveal their five seed options; each chosen seed has
+  its own quantity. Any positive whole number is accepted, with `MOQ 150 pcs
+  per design` shown as guidance. Confirming opens a prefilled WhatsApp message;
+  the visitor still has to tap Send. The form is only on `products.html`, not on
+  the product detail pages.
+- `styles.css` moved to `v49` for the catalogue cards, price tables, product
+  detail layout, related products, quick-view dialog and bulk order form. The
+  sitemap now lists 12 public URLs. `scripts/check_consistency.py` checks all 13
+  generated pages, the 7 product records, visible prices, the bulk order form
+  and their JSON-LD.
 
 ## Placeholder images
 

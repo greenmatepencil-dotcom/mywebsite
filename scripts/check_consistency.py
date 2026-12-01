@@ -26,6 +26,7 @@ PRODUCT_PAGES = {
     for page, page_cfg in cfg["pages"].items()
     if page_cfg.get("product")
 }
+SEED_PRODUCTS = {"seed-pencil", "seed-paper-pen"}
 MOQ = catalogue["moq"]
 ORDER_NOTE = catalogue["order_note"]
 CURRENCY = catalogue["currency"]
@@ -157,6 +158,19 @@ for product in PRODUCTS:
     check(where, len(related_set) == len(product["related"]),
           "related products must not repeat")
     check(where, len(product["faq"]) >= 3, "at least three FAQs are required")
+    seeds = product.get("seed_options", [])
+    if slug in SEED_PRODUCTS:
+        check(where, len(seeds) == 5, "seed products should list five seed options")
+        check(where, len(set(seeds)) == len(seeds), "seed options must not repeat")
+        for seed in seeds:
+            check(where, isinstance(seed, str) and bool(seed.strip()),
+                  "every seed option needs a name")
+    else:
+        check(where, not seeds, "only the seed products should define seed_options")
+
+for slug in SEED_PRODUCTS:
+    check("products.json", slug in PRODUCT_BY_SLUG,
+          f"seed product {slug} is missing from products.json")
 
 # The home rail must link to every product detail page.
 home = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -353,6 +367,77 @@ if catalogue_path.exists():
               f"catalogue from-price is wrong for {slug}")
     check("products.html", f"* {ORDER_NOTE}" in html,
           "catalogue packaging and courier note is missing")
+
+    check("products.html", html.count('id="bulk-order"') == 1,
+          "bulk order dialog should appear exactly once")
+    check("products.html", html.count('class="bulk-fab"') == 1,
+          "bulk order floating button should appear exactly once")
+    check("products.html", f'id="bulk-confirm"' in html and
+          f'href="https://wa.me/{catalogue["whatsapp"]}"' in html,
+          "bulk order WhatsApp confirm link is missing")
+    check("products.html", "encodeURIComponent(result.text)" in html,
+          "bulk order message should be URL-encoded")
+    check("products.html", "Please confirm price, GST, packaging and courier." in html,
+          "bulk order message should ask for price, GST, packing and courier")
+
+    bulk_slugs = re.findall(r'data-bulk-product="([^"]+)"', html)
+    check("products.html", bulk_slugs == [product["slug"] for product in PRODUCTS],
+          "bulk form should list every product once, in catalogue order")
+    for product in PRODUCTS:
+        slug = product["slug"]
+        check("products.html", f'data-bulk-product="{slug}"' in html,
+              f"bulk form is missing {slug}")
+        check("products.html", f'data-bulk-name="{product["name"]}"' in html,
+              f"bulk form name is wrong for {slug}")
+        seeds = product.get("seed_options", [])
+        if seeds:
+            check("products.html", f'aria-controls="bulk-seeds-{slug}"' in html,
+                  f"bulk form seed toggle is missing for {slug}")
+            check("products.html", f'id="bulk-seeds-{slug}"' in html,
+                  f"bulk form seed panel is missing for {slug}")
+            check("products.html",
+                  re.search(
+                      rf'<div[^>]*class="bulk-seeds"[^>]*data-bulk-seeds[^>]*id="bulk-seeds-{re.escape(slug)}"',
+                      html,
+                  ) is not None,
+                  f"bulk form seed panel needs its data hook for {slug}")
+            for seed in seeds:
+                seed_slug = re.sub(r"[^a-z0-9]+", "-", seed.lower()).strip("-")
+                check("products.html", f'data-bulk-seed="{seed_slug}"' in html,
+                      f"bulk form is missing {seed} for {slug}")
+                check("products.html", f'data-bulk-seed-name="{seed}"' in html,
+                      f"bulk form seed name is wrong for {slug}: {seed}")
+
+    expected_seed_rows = sum(len(product.get("seed_options", [])) for product in PRODUCTS)
+    check("products.html", len(re.findall(r'data-bulk-seed="', html)) == expected_seed_rows,
+          "bulk form should render one row per seed option")
+    expected_qty_inputs = (
+        len([product for product in PRODUCTS if not product.get("seed_options")])
+        + expected_seed_rows
+    )
+    qty_tags = re.findall(r'<input[^>]*data-bulk-qty[^>]*>', html)
+    check("products.html", len(qty_tags) == expected_qty_inputs,
+          f"expected {expected_qty_inputs} bulk quantity inputs, found {len(qty_tags)}")
+    for tag in qty_tags:
+        check("products.html", 'type="number"' in tag,
+              "bulk quantity input should be numeric")
+        check("products.html", 'min="1"' in tag,
+              "bulk quantity input should allow any positive number")
+        check("products.html", 'min="150"' not in tag,
+              "bulk quantity input must not enforce the MOQ")
+        check("products.html", 'placeholder="Qty"' in tag,
+              "bulk quantity input should prompt the user")
+        check("products.html", "disabled" in tag,
+              "bulk quantity input should start disabled")
+        check("products.html", "value=" not in tag,
+              "bulk quantity input should start empty")
+
+    for page in PRODUCT_PAGES:
+        product_html = (ROOT / page).read_text(encoding="utf-8")
+        check(page, 'id="bulk-order"' not in product_html,
+              "bulk order form should stay on products.html only")
+        check(page, 'class="bulk-fab"' not in product_html,
+              "bulk order button should stay on products.html only")
 
 # ---------------------------------------------------------------------------
 # Generated output

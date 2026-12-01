@@ -211,6 +211,7 @@
       "summary": "A paper or newspaper pencil with a seed cover fixed at the back. The seeds are inside the cover.",
       "description": "Plantable seed pencil with a seed cover fixed at the back containing chilli, tomato, brinjal, spinach, tulsi or other seeds on request, with custom logo printing.",
       "from_unit": "per pencil",
+      "seed_options": ["Chilli", "Tomato", "Brinjal", "Spinach", "Tulsi"],
       "images": [
         {
           "src": "images/seed-pencil-1.jpg?v=2",
@@ -481,6 +482,7 @@
       "summary": "A paper pen with a seed option, made for plantable corporate gifting and brand promotions.",
       "description": "Plantable seed paper pen with a paper body and paper cap, available with chilli, tomato, brinjal, spinach, tulsi or other seeds on request, and custom logo printing.",
       "from_unit": "per pen",
+      "seed_options": ["Chilli", "Tomato", "Brinjal", "Spinach", "Tulsi"],
       "images": [
         {
           "src": "images/seed-paper-pen-1.jpg?v=2",

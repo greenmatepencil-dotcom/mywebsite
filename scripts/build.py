@@ -11,6 +11,7 @@ from html import escape
 from urllib.parse import quote
 import difflib
 import json
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -252,6 +253,276 @@ def render_product_grid(group_id):
     return f'<div class="product-grid">{"".join(cards)}</div>'
 
 
+def slugify(value):
+    return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
+
+
+def bulk_qty_input(product_name, seed_name=None, input_id=None):
+    label = f"Quantity for {product_name}"
+    if seed_name:
+        label += " - " + seed_name
+    id_attr = f' id="{esc(input_id)}"' if input_id else ""
+    return (
+        '<label class="bulk-qty">'
+        f'<input{id_attr} type="number" min="1" step="1" inputmode="numeric" placeholder="Qty" '
+        f'data-bulk-qty aria-label="{esc(label)}" disabled>'
+        '<span>pcs</span>'
+        '</label>'
+    )
+
+
+def render_bulk_item(product):
+    name = product["name"]
+    slug = product["slug"]
+    seeds = product.get("seed_options") or []
+    if seeds:
+        head = (
+            '<div class="bulk-item-head">'
+            '<label class="bulk-check">'
+            f'<input type="checkbox" data-bulk-product-toggle aria-controls="bulk-seeds-{esc(slug)}">'
+            f'<span class="bulk-name">{esc(name)}<small>{esc(product["category"])} &middot; choose seeds</small></span>'
+            '</label></div>'
+        )
+        rows = []
+        for seed in seeds:
+            seed_slug = slugify(seed)
+            qty_id = f"bulk-qty-{slug}-{seed_slug}"
+            rows.append(
+                f'<div class="bulk-seed-row" data-bulk-seed="{esc(seed_slug)}" data-bulk-seed-name="{esc(seed)}">'
+                '<label class="bulk-check">'
+                f'<input type="checkbox" data-bulk-seed-toggle aria-controls="{esc(qty_id)}">'
+                f'<span>{esc(seed)}</span></label>'
+                f'{bulk_qty_input(name, seed, qty_id)}'
+                '</div>'
+            )
+        body = (
+            f'<div class="bulk-seeds" data-bulk-seeds id="bulk-seeds-{esc(slug)}" hidden>'
+            '<p class="bulk-seed-title">Choose seeds and quantity</p>'
+            + "".join(rows)
+            + '<p class="bulk-seed-hint">Other seeds? Mention them on WhatsApp.</p>'
+            '</div>'
+        )
+    else:
+        head = (
+            '<div class="bulk-item-head">'
+            '<label class="bulk-check">'
+            '<input type="checkbox" data-bulk-product-toggle>'
+            f'<span class="bulk-name">{esc(name)}<small>{esc(product["category"])}</small></span>'
+            '</label>'
+            f'{bulk_qty_input(name, input_id=f"bulk-qty-{slug}")}'
+            '</div>'
+        )
+        body = ""
+    return (
+        f'<div class="bulk-item" data-bulk-product="{esc(slug)}" data-bulk-name="{esc(name)}">'
+        f'{head}{body}</div>'
+    )
+
+
+BULK_SCRIPT = """
+<script>
+(function(){
+  var dialog=document.getElementById('bulk-order');
+  var open=document.getElementById('bulk-order-open');
+  var form=document.getElementById('bulk-order-form');
+  var confirm=document.getElementById('bulk-confirm');
+  var error=document.getElementById('bulk-error');
+  if(!dialog||!open||!form||!confirm||!error){return;}
+  var wa=confirm.getAttribute('href');
+
+  function setError(message,field){
+    if(!message){error.hidden=true;error.textContent='';return;}
+    error.textContent=message;
+    error.hidden=false;
+    if(field&&field.focus){field.focus();}
+  }
+
+  function qtyOf(row){return row.querySelector('[data-bulk-qty]');}
+
+  function validQty(input){
+    return input&&/^\\d+$/.test(input.value)&&Number(input.value)>0;
+  }
+
+  function collect(){
+    var lines=[];
+    var count=0;
+    var message='';
+    var field=null;
+    dialog.querySelectorAll('[data-bulk-product]').forEach(function(item){
+      if(message){return;}
+      var toggle=item.querySelector('[data-bulk-product-toggle]');
+      if(!toggle.checked){return;}
+      var name=item.getAttribute('data-bulk-name');
+      var seedRows=item.querySelectorAll('[data-bulk-seed]');
+      if(seedRows.length){
+        var chosen=[];
+        seedRows.forEach(function(seedRow){
+          if(message){return;}
+          var seedToggle=seedRow.querySelector('[data-bulk-seed-toggle]');
+          if(!seedToggle.checked){return;}
+          var qty=qtyOf(seedRow);
+          var seedName=seedRow.getAttribute('data-bulk-seed-name');
+          if(!validQty(qty)){
+            message='Enter quantity for '+name+' - '+seedName+'.';
+            field=qty;
+            return;
+          }
+          chosen.push({name:seedName,qty:Number(qty.value)});
+        });
+        if(message){return;}
+        if(!chosen.length){
+          message='Choose at least one seed for '+name+'.';
+          field=item.querySelector('[data-bulk-seed-toggle]');
+          return;
+        }
+        count++;
+        lines.push(count+'. '+name+':');
+        chosen.forEach(function(seed){
+          lines.push('   \\u2022 '+seed.name+' \\u2014 '+seed.qty+' pcs');
+        });
+      }else{
+        var qty=qtyOf(item);
+        if(!validQty(qty)){
+          message='Enter quantity for '+name+'.';
+          field=qty;
+          return;
+        }
+        count++;
+        lines.push(count+'. '+name+' \\u2014 '+Number(qty.value)+' pcs');
+      }
+    });
+    if(message){return {ok:false,message:message,field:field};}
+    if(!count){
+      return {
+        ok:false,
+        message:'Select at least one product.',
+        field:dialog.querySelector('[data-bulk-product-toggle]')
+      };
+    }
+    lines.unshift('Hello GreenMate Pencils, I want a bulk order:');
+    lines.push('','Please confirm price, GST, packaging and courier.');
+    return {ok:true,text:lines.join('\\n')};
+  }
+
+  function updateHref(){
+    var result=collect();
+    confirm.href=wa+(result.ok?'?text='+encodeURIComponent(result.text):'');
+    return result;
+  }
+
+  function confirmOrder(event){
+    var result=updateHref();
+    if(!result.ok){
+      event.preventDefault();
+      setError(result.message,result.field);
+      return;
+    }
+    setError('');
+  }
+
+  open.addEventListener('click',function(){
+    if(typeof dialog.showModal==='function'){dialog.showModal();}
+    else{dialog.setAttribute('open','');}
+    open.setAttribute('aria-expanded','true');
+  });
+
+  dialog.addEventListener('close',function(){
+    open.setAttribute('aria-expanded','false');
+  });
+
+  dialog.addEventListener('click',function(event){
+    if(event.target===dialog){dialog.close();}
+  });
+
+  dialog.querySelectorAll('[data-bulk-close]').forEach(function(button){
+    button.addEventListener('click',function(){dialog.close();});
+  });
+
+  dialog.querySelectorAll('[data-bulk-product-toggle]').forEach(function(toggle){
+    toggle.addEventListener('change',function(){
+      var item=toggle.closest('[data-bulk-product]');
+      var seeds=item.querySelector('[data-bulk-seeds]');
+      if(seeds){
+        seeds.hidden=!toggle.checked;
+        item.querySelectorAll('[data-bulk-seed]').forEach(function(seedRow){
+          var seedToggle=seedRow.querySelector('[data-bulk-seed-toggle]');
+          var qty=qtyOf(seedRow);
+          if(!toggle.checked){
+            seedToggle.checked=false;
+            qty.value='';
+          }
+          qty.disabled=!toggle.checked||!seedToggle.checked;
+        });
+        if(toggle.checked){
+          var firstSeed=item.querySelector('[data-bulk-seed-toggle]');
+          if(firstSeed){firstSeed.focus();}
+        }
+      }else{
+        var qty=qtyOf(item);
+        qty.disabled=!toggle.checked;
+        if(!toggle.checked){qty.value='';}
+        if(toggle.checked){qty.focus();}
+      }
+      setError('');
+      updateHref();
+    });
+  });
+
+  dialog.querySelectorAll('[data-bulk-seed-toggle]').forEach(function(toggle){
+    toggle.addEventListener('change',function(){
+      var row=toggle.closest('[data-bulk-seed]');
+      var qty=qtyOf(row);
+      qty.disabled=!toggle.checked;
+      if(toggle.checked){qty.focus();}
+      else{qty.value='';}
+      setError('');
+      updateHref();
+    });
+  });
+
+  confirm.addEventListener('click',confirmOrder);
+  form.addEventListener('submit',function(event){
+    event.preventDefault();
+    var result=updateHref();
+    if(!result.ok){setError(result.message,result.field);}
+    else{window.location.href=confirm.href;}
+  });
+  form.addEventListener('input',function(){
+    setError('');
+    updateHref();
+  });
+})();
+</script>
+"""
+
+
+def render_bulk_order():
+    items = "".join(render_bulk_item(product) for product in PRODUCTS)
+    return (
+        '<button class="bulk-fab" type="button" id="bulk-order-open" '
+        'aria-haspopup="dialog" aria-controls="bulk-order" aria-expanded="false">'
+        '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">'
+        '<path fill="currentColor" d="M12 2 3 6.5v11L12 22l9-4.5v-11L12 2Zm0 2.2 6.6 3.3L12 10.8 5.4 7.5 12 4.2ZM5 9.2l6 3v7.4l-6-3V9.2Zm8 10.4v-7.4l6-3v7.4l-6 3Z"/>'
+        '</svg><span>Bulk order</span></button>'
+        '<dialog class="bulk-order" id="bulk-order" aria-labelledby="bulk-order-title">'
+        '<div class="bulk-head">'
+        '<div><p class="product-kicker">Trade enquiry</p>'
+        '<h2 id="bulk-order-title">Bulk order</h2>'
+        f'<p class="bulk-intro">Select products and enter quantity. MOQ {MOQ} pcs per design.</p>'
+        '</div>'
+        '<button class="qv-close" type="button" data-bulk-close aria-label="Close bulk order">&times;</button>'
+        '</div>'
+        '<form class="bulk-form" id="bulk-order-form" novalidate>'
+        f'<div class="bulk-list">{items}</div>'
+        '<p class="bulk-error" id="bulk-error" role="alert" hidden></p>'
+        '<div class="bulk-foot">'
+        f'<p class="bulk-note">* {esc(ORDER_NOTE)} All prices exclude GST.</p>'
+        f'<a class="btn btn-green" id="bulk-confirm" href="https://wa.me/{catalogue["whatsapp"]}">Confirm on WhatsApp</a>'
+        '</div></form></dialog>'
+        + BULK_SCRIPT
+    )
+
+
 def render_item_list_jsonld():
     items = []
     for position, product in enumerate(PRODUCTS, 1):
@@ -347,6 +618,7 @@ def catalogue_tokens():
         "PRODUCT_GRID_PENS": render_product_grid("pens"),
         "PRODUCT_GRID_PACKAGING": render_product_grid("packaging"),
         "PRODUCT_DIALOGS": '<div class="quickviews">' + "".join(render_quickview(product) for product in PRODUCTS) + "</div>",
+        "BULK_ORDER": render_bulk_order(),
     }
 
 
