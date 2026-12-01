@@ -72,6 +72,14 @@ Placeholder groups:
   `1 / 1` image ratio, no gaps and start-aligned cards (CSS `v46`). No text-only
   supply cards remain. Title, description, canonical, OG and JSON-LD are
   unchanged.
+- The home-page JSON-LD graph was updated in place instead of adding the pasted
+  duplicate: `LocalBusiness` now has `@id`, `Manufacturer`, `legalName`,
+  `foundingDate` and `openingHoursSpecification`, and `FAQPage` now has `@id`
+  and all seven questions visible on the page. The authoritative `www` URLs,
+  real image paths, existing social `sameAs` links and coordinates were kept;
+  the non-existent `/assets/` paths and the invalid second pasted JSON block
+  were not used. Breadcrumb, product, contact and machinery schema are
+  unchanged, as are title, description, canonical, OG and CSS `v46`.
 - Product, machine and logo images now use buyer-intent, keyword-rich `alt` text:
   paper pencil, newspaper pencil, seed pencil, sticker pencil, paper pen, seed
   paper pen, packaging box, rolling/polishing/dual-end cutting/paper pen making
