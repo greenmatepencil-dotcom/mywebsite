@@ -62,7 +62,7 @@
 
 <main id="main">
   <!-- Hero Section -->
-  <section class="hero" style="padding-bottom:64px">
+  <section class="hero">
     <div class="wrap">
       <h1>Paper Pencil &amp; Pen Making Machines from Sivakasi</h1>
       <p>Custom-engineered by actual paper pencil manufacturers. Built with rugged industrial drives, low energy consumption, and high hourly output for sustainable business units.</p>
@@ -101,7 +101,7 @@
       </div>
       <figure class="media-fig">
         <div class="mainph has-video inline-video play-black" role="button" tabindex="0" data-yt="ubLkr7IJlE0" aria-label="Play rolling machine video">
-          <img src="images/rolling-machine.jpg?v=2" alt="Semi-automatic recycled paper pencil rolling machine GreenMate" width="480" height="360" loading="lazy" onerror="this.style.display='none'">
+          <img src="images/rolling-machine.jpg?v=2" alt="Semi-automatic recycled paper pencil rolling machine GreenMate" width="480" height="360" loading="lazy">
         </div>
         <figcaption>Paper Pencil Rolling Machine</figcaption>
       </figure>
@@ -135,7 +135,7 @@
       </div>
       <figure class="media-fig">
         <div class="mainph has-video inline-video play-black" role="button" tabindex="0" data-yt="32MafYbFaVk" aria-label="Play dual end cutting machine video">
-          <img src="images/dual-end-cutting.jpg?v=2" alt="Dual-end paper pencil cutting and sizing machine" width="480" height="360" loading="lazy" onerror="this.style.display='none'">
+          <img src="images/dual-end-cutting.jpg?v=2" alt="Dual-end paper pencil cutting and sizing machine" width="480" height="360" loading="lazy">
         </div>
         <figcaption>Dual End Cutting Machine</figcaption>
       </figure>
@@ -169,7 +169,7 @@
       </div>
       <figure class="media-fig">
         <div class="mainph has-video inline-video play-black" role="button" tabindex="0" data-yt="WXgvqcEzmwI" aria-label="Play polishing machine video">
-          <img src="images/polishing-machine.jpg?v=3" alt="Industrial paper pencil surface polishing machine Sivakasi" width="480" height="360" loading="lazy" onerror="this.style.display='none'">
+          <img src="images/polishing-machine.jpg?v=3" alt="Industrial paper pencil surface polishing machine Sivakasi" width="480" height="360" loading="lazy">
         </div>
         <figcaption>Pencil Polishing Machine</figcaption>
       </figure>
@@ -203,7 +203,7 @@
       </div>
       <figure class="media-fig">
         <div class="mainph has-video inline-video play-black" role="button" tabindex="0" data-yt="-SBYG18pyxY" aria-label="Play paper pen making machine video">
-          <img src="images/paper-pen-machine.jpg?v=2" alt="Semi-automatic recycled paper pen making machine GreenMate Sivakasi" width="480" height="360" loading="lazy" onerror="this.style.display='none'">
+          <img src="images/paper-pen-machine.jpg?v=2" alt="Semi-automatic recycled paper pen making machine GreenMate Sivakasi" width="480" height="360" loading="lazy">
         </div>
         <figcaption>Paper Pen Making Machine</figcaption>
       </figure>
@@ -306,23 +306,12 @@
       </ol>
     </div>
   </section>
-<section><div class="wrap" style="text-align:center;padding-bottom:48px"><a class="btn btn-sun" href="contact.html?type=machine#enquiry">Get Machine Quote</a></div></section>
+<section><div class="wrap" style="text-align:center"><a class="btn btn-sun" href="contact.html?type=machine#enquiry">Get Machine Quote</a></div></section>
 </main>
 
 {{FOOTER}}
 
 <script>
-document.querySelectorAll('.video').forEach(function(v){
-  var id = v.dataset.yt;
-  if(id && id.indexOf('YOUTUBE_ID') !== 0){
-    v.style.backgroundImage = 'url(https://img.youtube.com/vi/' + id + '/hqdefault.jpg)';
-    v.querySelector('small').textContent = 'Watch Video Demo';
-  }
-  v.addEventListener('click', function(){
-    if(!id || id.indexOf('YOUTUBE_ID') === 0) return;
-    v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1" title="GreenMate Machine Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-  });
-});
 document.querySelectorAll('.mainph.has-video[data-yt]').forEach(function(v){
   var id = v.dataset.yt;
   if(!id || id.indexOf('YOUTUBE_ID') === 0) return;

@@ -29,7 +29,6 @@ BLOCKS = [
     "ANALYTICS",
     "BODY_OPEN",
     "NAV",
-    "SVG_DEFS",
     "FOOTER",
 ]
 

@@ -72,6 +72,16 @@ Placeholder groups:
   `1 / 1` image ratio, no gaps and start-aligned cards (CSS `v46`). No text-only
   supply cards remain. Title, description, canonical, OG and JSON-LD are
   unchanged.
+- Full cleanup pass: all internal links and local assets resolve (62 live URLs
+  checked), metadata/canonicals/OG/JSON-LD remain stable and every image has a
+  descriptive alt. No image container has empty padding — all photos fill their
+  boxes with `object-fit: cover`. Step photos are true squares, so their
+  declared dimensions are now 480×480. Removed unused SVG defs, the dead legacy
+  `.video` handler, unused `.machine-video-box`, `.video`/`.play` and
+  `footer .google-links` CSS, inline `onerror` handlers, inline
+  `padding-bottom` spacing hacks and the duplicated `.wrap` section padding.
+  The 404 page now loads GA4 with the unchanged `G-D2NVKRMKTW` ID. Sitemap dates
+  refreshed to 2026-12-01. CSS cache-buster bumped `v46` → `v47`.
 - The home-page JSON-LD graph was updated in place instead of adding the pasted
   duplicate: `LocalBusiness` now has `@id`, `Manufacturer`, `legalName`,
   `foundingDate` and `openingHoursSpecification`, and `FAQPage` now has `@id`
