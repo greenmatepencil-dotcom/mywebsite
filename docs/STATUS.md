@@ -44,12 +44,14 @@ a GitHub push. Until then, edit only `mywebsite-current/`.
   prices, MOQ, GST, badges and related products. The overview cards, quick
   views, detail pages and `ItemList`/`Product` schema all come from it. Change a
   price there and run `python3 scripts/build.py`.
-- Confirmed prices: paper pencil from ₹3.10; newspaper pencil ₹3.10; seed
-  pencil ₹3.80 plain and ₹3.90 with logo; sticker pencil ₹4.50 plain and ₹5.50
-  with seed; paper pen ₹3.80 plain and ₹3.90 with logo; seed paper pen ₹4.75
-  plain, ₹4.85 with logo and ₹6.85 with sticker + seed; 10-pencil box ₹2.95;
-  10-seed-pencil box ₹3.00; single-pencil card ₹1.20 plain or ₹3.00 with
-  multi-colour print; 2-piece card ₹4.00 with multi-colour print.
+- Prices were raised by 25% on 2026-12-01 and round to two decimals. Current
+  prices: paper pencil from ₹3.88; newspaper pencil ₹3.88; seed pencil ₹4.75
+  plain and ₹4.88 with logo; sticker pencil ₹5.63 plain and ₹6.88 with seed;
+  paper pen ₹4.75 plain and ₹4.88 with logo; seed paper pen ₹5.94 plain, ₹6.06
+  with logo and ₹8.56 with sticker + seed; 10-pencil box ₹3.69;
+  10-seed-pencil box ₹3.75; single-pencil card ₹1.50 plain or ₹3.75 with
+  multi-colour print; 2-piece card ₹5.00 with multi-colour print. Headline
+  prices read `From ₹x onwards`; the price table keeps the exact variant price.
 - Pencils and pens have no GST; packaging has 18% GST. All listed prices exclude
   GST. Every product page and the overview show
   `* Packaging and courier charges extra.` The schema uses
@@ -62,11 +64,14 @@ a GitHub push. Until then, edit only `mywebsite-current/`.
   `products.json`. It lists all seven products as checkboxes, starts empty, and
   keeps each quantity disabled and blank until its product is ticked. Seed
   pencil and seed paper pen reveal their five seed options; each chosen seed has
-  its own quantity. Any positive whole number is accepted, with `MOQ 150 pcs
+  its own quantity. The packaging product reveals single-colour box,
+  multi-colour box, single-piece single-colour packaging and 2-piece
+  multi-colour packaging, each with its own quantity. Any positive whole number
+  is accepted, with `MOQ 150 pcs
   per design` shown as guidance. Confirming opens a prefilled WhatsApp message;
   the visitor still has to tap Send. The form is only on `products.html`, not on
   the product detail pages.
-- `styles.css` moved to `v49` for the catalogue cards, price tables, product
+- `styles.css` moved to `v50` for the catalogue cards, price tables, product
   detail layout, related products, quick-view dialog and bulk order form. The
   sitemap now lists 12 public URLs. `scripts/check_consistency.py` checks all 13
   generated pages, the 7 product records, visible prices, the bulk order form

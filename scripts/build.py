@@ -65,6 +65,14 @@ def from_price(product):
     return min(values)
 
 
+def price_heading(product):
+    return (
+        f'From <strong>{money(from_price(product))}</strong> '
+        '<span class="price-onwards">onwards</span> '
+        f'<span class="price-unit-label">{esc(product["from_unit"])}</span>'
+    )
+
+
 def product_path(product):
     return f"products/{product['slug']}.html"
 
@@ -142,7 +150,7 @@ def render_price_panel(product):
     return (
         f'<div class="price-panel" data-product-price="{schema_money(price)}" '
         f'data-product-moq="{MOQ}" data-product-gst="{product["tax"]["rate"]}">'
-        f'<p class="product-price">From <strong>{money(price)}</strong> <span>{esc(product["from_unit"])}</span></p>'
+        f'<p class="product-price">{price_heading(product)}</p>'
         f'<p class="product-moq">{moq_line()} · {esc(product["tax"]["label"])}</p>'
         f'<p class="tax-note">{esc(product["tax"]["note"])}</p>'
         f'<p class="order-note">* {esc(ORDER_NOTE)}</p>'
@@ -196,7 +204,7 @@ def render_related(product):
         cards.append(
             f'<a class="related-card" href="{esc(product_path(related))}">'
             f'<img src="{esc(related["images"][0]["src"])}" alt="{esc(related["images"][0]["alt"])}" width="160" height="120" loading="lazy">'
-            f'<span><strong>{esc(related["name"])}</strong><small>From {money(from_price(related))} {esc(related["from_unit"])}</small></span>'
+            f'<span><strong>{esc(related["name"])}</strong><small>From {money(from_price(related))} <span class="price-onwards">onwards</span> {esc(related["from_unit"])}</small></span>'
             '</a>'
         )
     return f'<div class="related-grid">{"".join(cards)}</div>'
@@ -216,7 +224,7 @@ def render_product_card(product):
         f'<p class="product-kicker">{esc(product["category"])}</p>'
         f'<h3><a href="{esc(product_path(product))}">{esc(product["name"])}</a></h3>'
         f'<p class="product-summary">{esc(product["summary"])}</p>'
-        f'<p class="product-price">From <strong>{money(price)}</strong> <span>{esc(product["from_unit"])}</span></p>'
+        f'<p class="product-price">{price_heading(product)}</p>'
         f'<p class="product-moq">{moq_line()} · {esc(product["tax"]["label"])}</p>'
         '<div class="product-card-actions">'
         f'<a class="btn btn-green btn-sm" href="{esc(product_path(product))}">View details</a>'
@@ -226,7 +234,6 @@ def render_product_card(product):
 
 
 def render_quickview(product):
-    price = from_price(product)
     image = product["images"][0]
     return (
         f'<dialog class="quickview" id="qv-{esc(product["slug"])}" aria-labelledby="qv-{esc(product["slug"])}-title">'
@@ -237,7 +244,7 @@ def render_quickview(product):
         '<div class="qv-body">'
         f'<div class="qv-media"><img src="{esc(image["src"])}" alt="{esc(image["alt"])}" width="480" height="360"></div>'
         '<div class="qv-info">'
-        f'<p class="product-price">From <strong>{money(price)}</strong> <span>{esc(product["from_unit"])}</span></p>'
+        f'<p class="product-price">{price_heading(product)}</p>'
         f'<p class="product-moq">{moq_line()} · {esc(product["tax"]["label"])}</p>'
         f'{render_specs(product, limit=4)}'
         f'<p class="order-note">* {esc(ORDER_NOTE)}</p>'
@@ -257,10 +264,10 @@ def slugify(value):
     return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
 
 
-def bulk_qty_input(product_name, seed_name=None, input_id=None):
+def bulk_qty_input(product_name, option_name=None, input_id=None):
     label = f"Quantity for {product_name}"
-    if seed_name:
-        label += " - " + seed_name
+    if option_name:
+        label += " - " + option_name
     id_attr = f' id="{esc(input_id)}"' if input_id else ""
     return (
         '<label class="bulk-qty">'
@@ -275,34 +282,46 @@ def render_bulk_item(product):
     name = product["name"]
     slug = product["slug"]
     seeds = product.get("seed_options") or []
-    if seeds:
+    packaging = product.get("bulk_options") or []
+    options = seeds or packaging
+    if options:
+        is_seed = bool(seeds)
+        kind = "seed" if is_seed else "packaging"
+        summary = "choose seeds" if is_seed else "choose packaging"
+        panel_title = "Choose seeds and quantity" if is_seed else "Choose packaging and quantity"
+        hint = (
+            "Other seeds? Mention them on WhatsApp."
+            if is_seed
+            else "Other packaging? Mention it on WhatsApp."
+        )
         head = (
             '<div class="bulk-item-head">'
             '<label class="bulk-check">'
-            f'<input type="checkbox" data-bulk-product-toggle aria-controls="bulk-seeds-{esc(slug)}">'
-            f'<span class="bulk-name">{esc(name)}<small>{esc(product["category"])} &middot; choose seeds</small></span>'
+            f'<input type="checkbox" data-bulk-product-toggle aria-controls="bulk-options-{esc(slug)}">'
+            f'<span class="bulk-name">{esc(name)}<small>{esc(product["category"])} &middot; {summary}</small></span>'
             '</label></div>'
         )
         rows = []
-        for seed in seeds:
-            seed_slug = slugify(seed)
-            qty_id = f"bulk-qty-{slug}-{seed_slug}"
+        for option in options:
+            option_slug = slugify(option)
+            qty_id = f"bulk-qty-{slug}-{option_slug}"
             rows.append(
-                f'<div class="bulk-seed-row" data-bulk-seed="{esc(seed_slug)}" data-bulk-seed-name="{esc(seed)}">'
+                f'<div class="bulk-option-row" data-bulk-option="{esc(option_slug)}" data-bulk-option-name="{esc(option)}">'
                 '<label class="bulk-check">'
-                f'<input type="checkbox" data-bulk-seed-toggle aria-controls="{esc(qty_id)}">'
-                f'<span>{esc(seed)}</span></label>'
-                f'{bulk_qty_input(name, seed, qty_id)}'
+                f'<input type="checkbox" data-bulk-option-toggle aria-controls="{esc(qty_id)}">'
+                f'<span>{esc(option)}</span></label>'
+                f'{bulk_qty_input(name, option, qty_id)}'
                 '</div>'
             )
         body = (
-            f'<div class="bulk-seeds" data-bulk-seeds id="bulk-seeds-{esc(slug)}" hidden>'
-            '<p class="bulk-seed-title">Choose seeds and quantity</p>'
+            f'<div class="bulk-options" data-bulk-options id="bulk-options-{esc(slug)}" hidden>'
+            f'<p class="bulk-option-title">{panel_title}</p>'
             + "".join(rows)
-            + '<p class="bulk-seed-hint">Other seeds? Mention them on WhatsApp.</p>'
+            + f'<p class="bulk-option-hint">{hint}</p>'
             '</div>'
         )
     else:
+        kind = ""
         head = (
             '<div class="bulk-item-head">'
             '<label class="bulk-check">'
@@ -313,8 +332,9 @@ def render_bulk_item(product):
             '</div>'
         )
         body = ""
+    kind_attr = f' data-bulk-kind="{kind}"' if kind else ""
     return (
-        f'<div class="bulk-item" data-bulk-product="{esc(slug)}" data-bulk-name="{esc(name)}">'
+        f'<div class="bulk-item" data-bulk-product="{esc(slug)}" data-bulk-name="{esc(name)}"{kind_attr}>'
         f'{head}{body}</div>'
     )
 
@@ -353,32 +373,33 @@ BULK_SCRIPT = """
       var toggle=item.querySelector('[data-bulk-product-toggle]');
       if(!toggle.checked){return;}
       var name=item.getAttribute('data-bulk-name');
-      var seedRows=item.querySelectorAll('[data-bulk-seed]');
-      if(seedRows.length){
+      var kind=item.getAttribute('data-bulk-kind');
+      var optionRows=item.querySelectorAll('[data-bulk-option]');
+      if(optionRows.length){
         var chosen=[];
-        seedRows.forEach(function(seedRow){
+        optionRows.forEach(function(optionRow){
           if(message){return;}
-          var seedToggle=seedRow.querySelector('[data-bulk-seed-toggle]');
-          if(!seedToggle.checked){return;}
-          var qty=qtyOf(seedRow);
-          var seedName=seedRow.getAttribute('data-bulk-seed-name');
+          var optionToggle=optionRow.querySelector('[data-bulk-option-toggle]');
+          if(!optionToggle.checked){return;}
+          var qty=qtyOf(optionRow);
+          var optionName=optionRow.getAttribute('data-bulk-option-name');
           if(!validQty(qty)){
-            message='Enter quantity for '+name+' - '+seedName+'.';
+            message='Enter quantity for '+name+' - '+optionName+'.';
             field=qty;
             return;
           }
-          chosen.push({name:seedName,qty:Number(qty.value)});
+          chosen.push({name:optionName,qty:Number(qty.value)});
         });
         if(message){return;}
         if(!chosen.length){
-          message='Choose at least one seed for '+name+'.';
-          field=item.querySelector('[data-bulk-seed-toggle]');
+          message='Choose at least one '+(kind==='seed'?'seed':'packaging option')+' for '+name+'.';
+          field=item.querySelector('[data-bulk-option-toggle]');
           return;
         }
         count++;
         lines.push(count+'. '+name+':');
-        chosen.forEach(function(seed){
-          lines.push('   \\u2022 '+seed.name+' \\u2014 '+seed.qty+' pcs');
+        chosen.forEach(function(option){
+          lines.push('   \\u2022 '+option.name+' \\u2014 '+option.qty+' pcs');
         });
       }else{
         var qty=qtyOf(item);
@@ -441,21 +462,21 @@ BULK_SCRIPT = """
   dialog.querySelectorAll('[data-bulk-product-toggle]').forEach(function(toggle){
     toggle.addEventListener('change',function(){
       var item=toggle.closest('[data-bulk-product]');
-      var seeds=item.querySelector('[data-bulk-seeds]');
-      if(seeds){
-        seeds.hidden=!toggle.checked;
-        item.querySelectorAll('[data-bulk-seed]').forEach(function(seedRow){
-          var seedToggle=seedRow.querySelector('[data-bulk-seed-toggle]');
-          var qty=qtyOf(seedRow);
+      var options=item.querySelector('[data-bulk-options]');
+      if(options){
+        options.hidden=!toggle.checked;
+        item.querySelectorAll('[data-bulk-option]').forEach(function(optionRow){
+          var optionToggle=optionRow.querySelector('[data-bulk-option-toggle]');
+          var qty=qtyOf(optionRow);
           if(!toggle.checked){
-            seedToggle.checked=false;
+            optionToggle.checked=false;
             qty.value='';
           }
-          qty.disabled=!toggle.checked||!seedToggle.checked;
+          qty.disabled=!toggle.checked||!optionToggle.checked;
         });
         if(toggle.checked){
-          var firstSeed=item.querySelector('[data-bulk-seed-toggle]');
-          if(firstSeed){firstSeed.focus();}
+          var firstOption=item.querySelector('[data-bulk-option-toggle]');
+          if(firstOption){firstOption.focus();}
         }
       }else{
         var qty=qtyOf(item);
@@ -468,9 +489,9 @@ BULK_SCRIPT = """
     });
   });
 
-  dialog.querySelectorAll('[data-bulk-seed-toggle]').forEach(function(toggle){
+  dialog.querySelectorAll('[data-bulk-option-toggle]').forEach(function(toggle){
     toggle.addEventListener('change',function(){
-      var row=toggle.closest('[data-bulk-seed]');
+      var row=toggle.closest('[data-bulk-option]');
       var qty=qtyOf(row);
       qty.disabled=!toggle.checked;
       if(toggle.checked){qty.focus();}

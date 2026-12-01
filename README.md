@@ -34,7 +34,7 @@ The old catalogue anchors still work: `products.html#paper-pencil`,
 
 - `styles.css` — the single shared stylesheet. Every page loads it as
   `styles.css?v=N`; bump `N` once in `src/config/build.json` when CSS changes,
-  then regenerate (currently `49`).
+  then regenerate (currently `50`).
 - `images/` — shared product and machine photos. Keep the filenames stable;
   several are still placeholders (see `docs/STATUS.md`).
 - `penandpencil.pdf` — catalogue linked from the products pages.
@@ -48,7 +48,7 @@ The old catalogue anchors still work: `products.html#paper-pencil`,
   shared product template.
 - `src/config/products.json` — the single source of truth for product names,
   slugs, prices, MOQ, GST, images, summaries, specifications, details, FAQs,
-  related products and the bulk-order seed options.
+  related products, the bulk-order seed options and the bulk packaging options.
 - `scripts/build.py` — regenerates the 13 HTML files from `src/` and
   `products.json`, including text, cards, quick views, bulk order rows and
   JSON-LD.
@@ -67,23 +67,28 @@ so changing a number is a one-line edit followed by:
 python3 scripts/build.py
 ```
 
-All products use `MOQ 150 pcs per design`. Pencils and pens have no GST;
-packaging has 18% GST. All listed prices exclude GST, and every order page
-shows `* Packaging and courier charges extra.` Products without a confirmed
+Headline prices read `From ₹x onwards per …`; the small `onwards` label is
+display-only. The price table on each product page keeps the exact price for
+that variant. All products use `MOQ 150 pcs per design`. Pencils and pens have
+no GST; packaging has 18% GST. All listed prices exclude GST, and every order
+page shows `* Packaging and courier charges extra.` Products without a confirmed
 variant price use an `Ask us` row instead of inventing a number.
 
 The `products.html` floating **Bulk order** form is generated from the same
 file. Every product gets a checkbox; quantity starts empty and disabled until
 the product is ticked. `seed-pencil` and `seed-paper-pen` use their
-`seed_options` list, so each seed gets its own checkbox and quantity. Any
-positive whole number is accepted; the form only displays the 150 pcs MOQ as
-guidance. Confirming opens WhatsApp with the selected products and quantities;
-the visitor still has to tap Send in WhatsApp.
+`seed_options` list, so each seed gets its own checkbox and quantity. The
+packaging product uses `bulk_options`, so single-colour box, multi-colour box,
+single-piece single-colour packaging and 2-piece multi-colour packaging each get
+their own quantity. Any positive whole number is accepted; the form only
+displays the 150 pcs MOQ as guidance. Confirming opens WhatsApp with the
+selected products and quantities; the visitor still has to tap Send in WhatsApp.
 
 To add a product, add one object to `products.json`, add its build entry in
 `src/config/build.json`, and add the URL to `sitemap.xml`; the shared template
 and consistency check cover the rest. The bulk form picks up the new product
-automatically. Add `seed_options` only if the product has seed choices.
+automatically. Add `seed_options` for seed choices, or `bulk_options` for
+selectable packaging variants.
 
 ## Working on the site
 

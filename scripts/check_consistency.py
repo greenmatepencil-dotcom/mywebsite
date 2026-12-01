@@ -63,6 +63,25 @@ def priced_values(product):
     return [row["price"] for row in product["price_rows"] if row["price"] is not None]
 
 
+def from_price(product):
+    return min(priced_values(product))
+
+
+def price_heading(product):
+    return (
+        f'From <strong>{money(from_price(product))}</strong> '
+        '<span class="price-onwards">onwards</span> '
+        f'<span class="price-unit-label">{escape(product["from_unit"], quote=True)}</span>'
+    )
+
+
+def copy_texts(product):
+    texts = [product["meta_description"], product["summary"], product["description"]]
+    texts += [item["body"] for item in product["details"]]
+    texts += [item["a"] for item in product["faq"]]
+    return texts
+
+
 def jsonld_blocks(html):
     return [
         json.loads(block)
@@ -168,9 +187,38 @@ for product in PRODUCTS:
     else:
         check(where, not seeds, "only the seed products should define seed_options")
 
+    packaging_options = product.get("bulk_options", [])
+    if product["group"] == "packaging":
+        check(where, len(packaging_options) == 4,
+              "packaging should list four bulk packaging options")
+        check(where, len(set(packaging_options)) == len(packaging_options),
+              "bulk packaging options must not repeat")
+        for option in packaging_options:
+            check(where, isinstance(option, str) and bool(option.strip()),
+                  "every bulk packaging option needs a name")
+    else:
+        check(where, not packaging_options,
+              "only packaging should define bulk_options")
+
 for slug in SEED_PRODUCTS:
     check("products.json", slug in PRODUCT_BY_SLUG,
           f"seed product {slug} is missing from products.json")
+
+# Copy must never keep an old price after a price_rows edit.
+known_prices = {
+    money(row["price"])
+    for product in PRODUCTS
+    for row in product["price_rows"]
+    if row["price"] is not None
+}
+for product in PRODUCTS:
+    where = "products.json:" + product["slug"]
+    check(where, money(from_price(product)) in product["meta_description"],
+          "meta description should mention the current from-price")
+    for text in copy_texts(product):
+        for amount in re.findall(r"₹[\d,]+(?:\.\d{1,2})?", text):
+            check(where, amount in known_prices,
+                  f"copy mentions a stale or unknown price: {amount}")
 
 # The home rail must link to every product detail page.
 home = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -255,8 +303,13 @@ for page, slug in PRODUCT_PAGES.items():
           "product pages should use og:type product")
     check(page, f'data-product-slug="{slug}"' in html,
           "product page is missing its data-product-slug")
-    check(page, f"From <strong>{money(low)}</strong>" in html,
-          f"visible from-price should be {money(low)}")
+    check(page, price_heading(product) in html,
+          f"visible from-price should be {money(low)} onwards {product['from_unit']}")
+    price_table = re.search(r'<div class="price-table-wrap">.*?</table>', html, re.S)
+    check(page, price_table is not None, "price table is missing")
+    if price_table is not None:
+        check(page, "price-onwards" not in price_table.group(0),
+              "price table rows should show the exact price without 'onwards'")
     check(page, f"MOQ {MOQ} pcs per design" in html,
           f"visible MOQ should be {MOQ} pcs per design")
     check(page, f"* {ORDER_NOTE}" in html,
@@ -363,7 +416,7 @@ if catalogue_path.exists():
               f"quick view dialog is missing for {slug}")
         check("products.html", f'data-quickview="qv-{slug}"' in html,
               f"quick view button is missing for {slug}")
-        check("products.html", f"From <strong>{money(min(values))}</strong>" in html,
+        check("products.html", price_heading(product) in html,
               f"catalogue from-price is wrong for {slug}")
     check("products.html", f"* {ORDER_NOTE}" in html,
           "catalogue packaging and courier note is missing")
@@ -383,37 +436,42 @@ if catalogue_path.exists():
     bulk_slugs = re.findall(r'data-bulk-product="([^"]+)"', html)
     check("products.html", bulk_slugs == [product["slug"] for product in PRODUCTS],
           "bulk form should list every product once, in catalogue order")
+    expected_option_rows = 0
     for product in PRODUCTS:
         slug = product["slug"]
         check("products.html", f'data-bulk-product="{slug}"' in html,
               f"bulk form is missing {slug}")
         check("products.html", f'data-bulk-name="{product["name"]}"' in html,
               f"bulk form name is wrong for {slug}")
-        seeds = product.get("seed_options", [])
-        if seeds:
-            check("products.html", f'aria-controls="bulk-seeds-{slug}"' in html,
-                  f"bulk form seed toggle is missing for {slug}")
-            check("products.html", f'id="bulk-seeds-{slug}"' in html,
-                  f"bulk form seed panel is missing for {slug}")
+        options = product.get("seed_options") or product.get("bulk_options") or []
+        if options:
+            kind = "seed" if product.get("seed_options") else "packaging"
+            check("products.html", f'data-bulk-kind="{kind}"' in html,
+                  f"bulk form option kind is missing for {slug}")
+            check("products.html", f'aria-controls="bulk-options-{slug}"' in html,
+                  f"bulk form option toggle is missing for {slug}")
+            check("products.html", f'id="bulk-options-{slug}"' in html,
+                  f"bulk form option panel is missing for {slug}")
             check("products.html",
                   re.search(
-                      rf'<div[^>]*class="bulk-seeds"[^>]*data-bulk-seeds[^>]*id="bulk-seeds-{re.escape(slug)}"',
+                      rf'<div[^>]*class="bulk-options"[^>]*data-bulk-options[^>]*id="bulk-options-{re.escape(slug)}"',
                       html,
                   ) is not None,
-                  f"bulk form seed panel needs its data hook for {slug}")
-            for seed in seeds:
-                seed_slug = re.sub(r"[^a-z0-9]+", "-", seed.lower()).strip("-")
-                check("products.html", f'data-bulk-seed="{seed_slug}"' in html,
-                      f"bulk form is missing {seed} for {slug}")
-                check("products.html", f'data-bulk-seed-name="{seed}"' in html,
-                      f"bulk form seed name is wrong for {slug}: {seed}")
+                  f"bulk form option panel needs its data hook for {slug}")
+            for option in options:
+                option_slug = re.sub(r"[^a-z0-9]+", "-", option.lower()).strip("-")
+                check("products.html", f'data-bulk-option="{option_slug}"' in html,
+                      f"bulk form is missing {option} for {slug}")
+                check("products.html", f'data-bulk-option-name="{option}"' in html,
+                      f"bulk form option name is wrong for {slug}: {option}")
+            expected_option_rows += len(options)
 
-    expected_seed_rows = sum(len(product.get("seed_options", [])) for product in PRODUCTS)
-    check("products.html", len(re.findall(r'data-bulk-seed="', html)) == expected_seed_rows,
-          "bulk form should render one row per seed option")
+    check("products.html", len(re.findall(r'data-bulk-option="', html)) == expected_option_rows,
+          "bulk form should render one row per seed or packaging option")
     expected_qty_inputs = (
-        len([product for product in PRODUCTS if not product.get("seed_options")])
-        + expected_seed_rows
+        len([product for product in PRODUCTS
+             if not (product.get("seed_options") or product.get("bulk_options"))])
+        + expected_option_rows
     )
     qty_tags = re.findall(r'<input[^>]*data-bulk-qty[^>]*>', html)
     check("products.html", len(qty_tags) == expected_qty_inputs,
