@@ -2,11 +2,16 @@
 
 ## Authoritative copy
 
-`mywebsite-current/` is the live site. This was checked against
-`https://www.greenmatepencil.in/`: the homepage markup, `styles.css?v=30` and
-`sitemap.xml` match. Treat this directory as the source of truth. The six root
-HTML files are generated from `src/`; edit those sources and run
-`python3 scripts/build.py`.
+`mywebsite-current/` is the live site baseline. It was checked against
+`https://www.greenmatepencil.in/` before the current product-catalogue work:
+the homepage markup and `sitemap.xml` matched the live deployment. Treat this
+directory as the source of truth. The 13 root HTML files are generated from
+`src/`; edit those sources and run `python3 scripts/build.py`.
+
+The last known live deployment before this work is commit
+`48493c269d39fede4127a74e39c5d58f27bc0f89`, tagged
+`live-site-before-update` on GitHub. The product pages and catalogue changes in
+this working tree are not deployed yet.
 
 ## Other directories in `/root/site optimization`
 
@@ -23,6 +28,39 @@ HTML files are generated from `src/`; edit those sources and run
 **Decision:** do not deploy the SEO variant without an explicit review. It
 would need nav/footer links on every page, sitemap entries, structured data and
 a GitHub push. Until then, edit only `mywebsite-current/`.
+
+## Product catalogue expansion (not deployed yet)
+
+- `products.html` is now a grouped card catalogue: pencils, paper pens and
+  packaging. Every card shows its "From" price, `MOQ 150 pcs per design`, GST
+  status and a native quick view. The old card ids are unchanged, so anchors
+  such as `products.html#seed-pencil` still work.
+- Seven detail pages were added under `products/`: paper pencil, newspaper
+  pencil, seed pencil, sticker pencil, paper pen, seed paper pen and pencil
+  packaging box. Each has a gallery, price table, specifications, expandable
+  details, FAQs, related products and `Product` + `BreadcrumbList` JSON-LD.
+- `src/config/products.json` is the single source for product copy, images,
+  prices, MOQ, GST, badges and related products. The overview cards, quick
+  views, detail pages and `ItemList`/`Product` schema all come from it. Change a
+  price there and run `python3 scripts/build.py`.
+- Confirmed prices: paper pencil from ₹3.10; newspaper pencil ₹3.10; seed
+  pencil ₹3.80 plain and ₹3.90 with logo; sticker pencil ₹4.50 plain and ₹5.50
+  with seed; paper pen ₹3.80 plain and ₹3.90 with logo; seed paper pen ₹4.75
+  plain, ₹4.85 with logo and ₹6.85 with sticker + seed; 10-pencil box ₹2.95;
+  10-seed-pencil box ₹3.00; single-pencil card ₹1.20 plain or ₹3.00 with
+  multi-colour print; 2-piece card ₹4.00 with multi-colour print.
+- Pencils and pens have no GST; packaging has 18% GST. All listed prices exclude
+  GST. Every product page and the overview show
+  `* Packaging and courier charges extra.` The schema uses
+  `valueAddedTaxIncluded: false` and `eligibleQuantity.minValue: 150`.
+- Seed pencil and seed paper pen options are chilli, tomato, brinjal, spinach
+  and tulsi; other seeds are "ask us". Unconfirmed colours, cap colours, sticker
+  sizes, window/hang-hole options and plain 2-piece cards are intentionally
+  marked "ask us" rather than invented.
+- `styles.css` moved to `v48` for the catalogue cards, price tables, product
+  detail layout, related products and quick-view dialog. The sitemap now lists
+  12 public URLs. `scripts/check_consistency.py` checks all 13 generated pages,
+  the 7 product records, visible prices and their JSON-LD.
 
 ## Placeholder images
 

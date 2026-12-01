@@ -1,25 +1,34 @@
 #!/usr/bin/env python3
-"""Check that repeated blocks across the six static pages have not drifted.
+"""Check generated pages, shared blocks, product data and structured data agree.
 
 Run from the site root with: python3 scripts/check_consistency.py
 """
 
 from pathlib import Path
+from urllib.parse import quote
+from html import escape
+import json
 import re
 import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = [
-    "index.html",
-    "products.html",
-    "machinery.html",
-    "export.html",
-    "contact.html",
-    "404.html",
-]
-PUBLIC_PAGES = PAGES[:-1]
 SITE = "https://www.greenmatepencil.in"
+
+cfg = json.loads((ROOT / "src/config/build.json").read_text(encoding="utf-8"))
+catalogue = json.loads((ROOT / "src/config/products.json").read_text(encoding="utf-8"))
+PAGES = list(cfg["pages"])
+PUBLIC_PAGES = [page for page in PAGES if page != "404.html"]
+PRODUCTS = catalogue["products"]
+PRODUCT_BY_SLUG = {product["slug"]: product for product in PRODUCTS}
+PRODUCT_PAGES = {
+    page: page_cfg["product"]
+    for page, page_cfg in cfg["pages"].items()
+    if page_cfg.get("product")
+}
+MOQ = catalogue["moq"]
+ORDER_NOTE = catalogue["order_note"]
+CURRENCY = catalogue["currency"]
 
 REDIRECT = (
     "(function(){var h=location.hostname,p=location.protocol;"
@@ -37,6 +46,128 @@ def check(where, condition, message):
         errors.append(f"{where}: {message}")
 
 
+def page_url(page):
+    return SITE + ("/" if page == "index.html" else "/" + page)
+
+
+def money(value):
+    return f"₹{value:,.2f}"
+
+
+def schema_money(value):
+    return f"{value:.2f}"
+
+
+def priced_values(product):
+    return [row["price"] for row in product["price_rows"] if row["price"] is not None]
+
+
+def jsonld_blocks(html):
+    return [
+        json.loads(block)
+        for block in re.findall(
+            r'<script type="application/ld\+json">\s*(.*?)\s*</script>', html, re.S
+        )
+    ]
+
+
+def find_type(blocks, wanted):
+    for block in blocks:
+        if block.get("@type") == wanted:
+            return block
+        for node in block.get("@graph", []):
+            if node.get("@type") == wanted:
+                return node
+    return None
+
+
+def wa_message(product):
+    return (
+        f"Hello GreenMate Pencils, I want to order: {product['name']}.\n"
+        "Please share the details."
+    )
+
+
+# ---------------------------------------------------------------------------
+# Product data source
+# ---------------------------------------------------------------------------
+check("products.json", MOQ == 150, f"MOQ should be 150, found {MOQ}")
+check("products.json", catalogue.get("site") == SITE, "site URL should match the canonical host")
+check("products.json", CURRENCY == "INR", "currency should be INR")
+check("products.json", ORDER_NOTE == "Packaging and courier charges extra.",
+      "order note should say packaging and courier charges are extra")
+check("products.json", len(PRODUCTS) == len(PRODUCT_BY_SLUG),
+      "product slugs must be unique")
+check("products.json", len(PRODUCTS) == 7, f"expected 7 products, found {len(PRODUCTS)}")
+check("products.json", len(PRODUCT_PAGES) == len(PRODUCTS),
+      "build.json must configure exactly one page for every product")
+check("build.json", set(PRODUCT_PAGES.values()) == set(PRODUCT_BY_SLUG),
+      "every product needs exactly one configured page and no unknown slugs")
+for page, slug in PRODUCT_PAGES.items():
+    check("build.json", page == f"products/{slug}.html",
+          f"product page path should be products/{slug}.html")
+
+groups = {group["id"] for group in catalogue.get("groups", [])}
+required = {
+    "slug", "name", "h1", "category", "group", "badge", "meta_title",
+    "meta_description", "summary", "description", "from_unit", "images",
+    "price_rows", "specs", "details", "faq", "tax", "related",
+}
+
+for product in PRODUCTS:
+    where = "products.json:" + product.get("slug", "?")
+    missing = sorted(required - set(product))
+    check(where, not missing, f"missing fields: {', '.join(missing)}")
+    if missing:
+        continue
+    slug = product["slug"]
+    check(where, slug.islower() and re.fullmatch(r"[a-z0-9-]+", slug) is not None,
+          "slug should be lowercase letters, digits and hyphens")
+    check(where, product["group"] in groups, f"unknown group {product['group']}")
+    check(where, bool(product["images"]), "at least one image is required")
+    for image in product["images"]:
+        check(where, bool(image.get("src")) and bool(image.get("alt")),
+              "every image needs src and alt")
+        check(where, (ROOT / image.get("src", "").split("?", 1)[0]).exists(),
+              f"image is missing: {image.get('src')}")
+    values = priced_values(product)
+    check(where, bool(values), "at least one numeric price row is required")
+    for row in product["price_rows"]:
+        label = row.get("label", "?")
+        if row.get("price") is None:
+            check(where, bool(row.get("note")), f"price row '{label}' needs an ask-us note")
+        else:
+            check(where, isinstance(row["price"], (int, float)) and row["price"] > 0,
+                  f"price row '{label}' needs a positive price")
+            check(where, bool(row.get("unit")), f"price row '{label}' needs a unit")
+    tax = product["tax"]
+    check(where, tax.get("rate") in (0, 18), "tax rate should be 0 or 18")
+    if product["group"] == "packaging":
+        check(where, tax.get("rate") == 18, "packaging must show 18% GST")
+    else:
+        check(where, tax.get("rate") == 0, "pencils and pens must have no GST")
+    check(where, product["group"] != "packaging" or "18% GST" in tax.get("label", ""),
+          "packaging tax label should mention 18% GST")
+    check(where, product["group"] == "packaging" or "No GST" in tax.get("label", ""),
+          "pencils and pens should say no GST")
+    for related in product["related"]:
+        check(where, related in PRODUCT_BY_SLUG, f"unknown related product {related}")
+        check(where, related != slug, "a product cannot relate to itself")
+    related_set = set(product["related"])
+    check(where, len(related_set) == len(product["related"]),
+          "related products must not repeat")
+    check(where, len(product["faq"]) >= 3, "at least three FAQs are required")
+
+# The home rail must link to every product detail page.
+home = (ROOT / "index.html").read_text(encoding="utf-8")
+for product in PRODUCTS:
+    href = f'products/{product["slug"]}.html'
+    check("index.html", f'href="{href}"' in home,
+          f"home product rail is missing {href}")
+
+# ---------------------------------------------------------------------------
+# Every generated page
+# ---------------------------------------------------------------------------
 versions = set()
 
 for page in PAGES:
@@ -66,7 +197,7 @@ for page in PAGES:
         check(page, 'rel="canonical"' not in html,
               "404 page should not declare a canonical URL")
     else:
-        expected = SITE + ("/" if page == "index.html" else "/" + page)
+        expected = page_url(page)
         check(page, f'<link rel="canonical" href="{expected}">' in html,
               f"canonical URL should be {expected}")
         check(page, f'<meta property="og:url" content="{expected}">' in html,
@@ -77,15 +208,155 @@ check("styles.css", len(versions) == 1,
 if len(versions) == 1:
     check("styles.css", (ROOT / "styles.css").exists(), "styles.css is missing")
 
+# ---------------------------------------------------------------------------
+# Sitemap
+# ---------------------------------------------------------------------------
 sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+sitemap_urls = set(re.findall(r"<loc>(.*?)</loc>", sitemap))
 for page in PUBLIC_PAGES:
-    url = SITE + ("/" if page == "index.html" else "/" + page)
-    check("sitemap.xml", f"<loc>{url}</loc>" in sitemap,
-          f"missing URL {url}")
+    url = page_url(page)
+    check("sitemap.xml", url in sitemap_urls, f"missing URL {url}")
+check("sitemap.xml", len(sitemap_urls) == len(PUBLIC_PAGES),
+      f"expected {len(PUBLIC_PAGES)} unique URLs, found {len(sitemap_urls)}")
 check("sitemap.xml", sitemap.count("<url>") == len(PUBLIC_PAGES),
-      f"expected {len(PUBLIC_PAGES)} URLs, "
-      f"found {sitemap.count('<url>')}")
+      f"expected {len(PUBLIC_PAGES)} <url> entries, found {sitemap.count('<url>')}")
 
+# ---------------------------------------------------------------------------
+# Product pages and their structured data
+# ---------------------------------------------------------------------------
+for page, slug in PRODUCT_PAGES.items():
+    where = "products.json:" + slug
+    check(where, slug in PRODUCT_BY_SLUG, f"unknown product slug for {page}")
+    if slug not in PRODUCT_BY_SLUG:
+        continue
+    product = PRODUCT_BY_SLUG[slug]
+    path = ROOT / page
+    if not path.exists():
+        continue
+    html = path.read_text(encoding="utf-8")
+    values = priced_values(product)
+    low, high = min(values), max(values)
+
+    check(page, f'<meta property="og:type" content="product">' in html,
+          "product pages should use og:type product")
+    check(page, f'data-product-slug="{slug}"' in html,
+          "product page is missing its data-product-slug")
+    check(page, f"From <strong>{money(low)}</strong>" in html,
+          f"visible from-price should be {money(low)}")
+    check(page, f"MOQ {MOQ} pcs per design" in html,
+          f"visible MOQ should be {MOQ} pcs per design")
+    check(page, f"* {ORDER_NOTE}" in html,
+          "visible packaging and courier note is missing")
+    check(page, product["tax"]["label"] in html,
+          "visible GST label is missing")
+    check(page, product["tax"]["note"] in html,
+          "visible GST note is missing")
+    check(page, f'href="{escape("https://wa.me/" + catalogue["whatsapp"] + "?text=" + quote(wa_message(product), safe=""), quote=True)}"' in html,
+          "product WhatsApp link is missing or has the wrong message")
+
+    for row in product["price_rows"]:
+        check(page, escape(row["label"], quote=True) in html,
+              f"price row label is missing: {row['label']}")
+        if row["price"] is None:
+            check(page, row.get("note", "Ask us") in html,
+                  f"ask-us note is missing for {row['label']}")
+        else:
+            check(page, money(row["price"]) in html,
+                  f"price is missing for {row['label']}: {money(row['price'])}")
+
+    blocks = jsonld_blocks(html)
+    product_ld = find_type(blocks, "Product")
+    check(page, product_ld is not None, "Product JSON-LD is missing")
+    if product_ld is not None:
+        check(page, product_ld.get("name") == product["name"],
+              "Product JSON-LD name does not match the product data")
+        check(page, product_ld.get("description") == product["description"],
+              "Product JSON-LD description does not match the product data")
+        check(page, product_ld.get("url") == page_url(page),
+              "Product JSON-LD URL does not match the canonical page")
+        offers = product_ld.get("offers", {})
+        check(page, offers.get("@type") == "AggregateOffer",
+              "Product JSON-LD should use AggregateOffer")
+        check(page, offers.get("priceCurrency") == CURRENCY,
+              "Product JSON-LD currency is wrong")
+        check(page, offers.get("lowPrice") == schema_money(low),
+              f"Product JSON-LD lowPrice should be {schema_money(low)}")
+        check(page, offers.get("highPrice") == schema_money(high),
+              f"Product JSON-LD highPrice should be {schema_money(high)}")
+        check(page, str(offers.get("offerCount")) == str(len(values)),
+              "Product JSON-LD offerCount does not match the price rows")
+        check(page, offers.get("valueAddedTaxIncluded") is False,
+              "Product JSON-LD must say prices exclude GST")
+        quantity = offers.get("eligibleQuantity", {})
+        check(page, quantity.get("minValue") == MOQ,
+              f"Product JSON-LD eligibleQuantity should use {MOQ}")
+        check(page, quantity.get("unitText") == "pieces",
+              "Product JSON-LD eligibleQuantity unit should be pieces")
+        expected_images = [f"{SITE}/{image['src']}" for image in product["images"]]
+        check(page, product_ld.get("image") == expected_images,
+              "Product JSON-LD images do not match the product data")
+
+    breadcrumb_ld = find_type(blocks, "BreadcrumbList")
+    check(page, breadcrumb_ld is not None, "BreadcrumbList JSON-LD is missing")
+    if breadcrumb_ld is not None:
+        names = [item.get("name") for item in breadcrumb_ld.get("itemListElement", [])]
+        check(page, names == ["Home", "Products", product["name"]],
+              "BreadcrumbList names do not match the page")
+        urls = [item.get("item") for item in breadcrumb_ld.get("itemListElement", [])]
+        check(page, urls == [f"{SITE}/", f"{SITE}/products.html", page_url(page)],
+              "BreadcrumbList URLs do not match the page")
+
+# ---------------------------------------------------------------------------
+# Catalogue cards, quick views and ItemList schema
+# ---------------------------------------------------------------------------
+catalogue_path = ROOT / "products.html"
+if catalogue_path.exists():
+    html = catalogue_path.read_text(encoding="utf-8")
+    blocks = jsonld_blocks(html)
+    item_list = find_type(blocks, "ItemList")
+    check("products.html", item_list is not None, "ItemList JSON-LD is missing")
+    if item_list is not None:
+        items = item_list.get("itemListElement", [])
+        check("products.html", len(items) == len(PRODUCTS),
+              "ItemList should contain every product")
+        for position, (item, product) in enumerate(zip(items, PRODUCTS), 1):
+            check("products.html", item.get("position") == position,
+                  f"ItemList position {position} is wrong")
+            node = item.get("item", {})
+            check("products.html", node.get("name") == product["name"],
+                  f"ItemList name is wrong for {product['slug']}")
+            check("products.html", node.get("url") == page_url(f"products/{product['slug']}.html"),
+                  f"ItemList URL is wrong for {product['slug']}")
+            offers = node.get("offers", {})
+            values = priced_values(product)
+            check("products.html", offers.get("lowPrice") == schema_money(min(values)),
+                  f"ItemList lowPrice is wrong for {product['slug']}")
+            check("products.html", offers.get("highPrice") == schema_money(max(values)),
+                  f"ItemList highPrice is wrong for {product['slug']}")
+            check("products.html", offers.get("valueAddedTaxIncluded") is False,
+                  f"ItemList tax flag is wrong for {product['slug']}")
+
+    for product in PRODUCTS:
+        slug = product["slug"]
+        values = priced_values(product)
+        check("products.html", f'id="{slug}"' in html,
+              f"card anchor id is missing for {slug}")
+        check("products.html", f'data-product-slug="{slug}"' in html,
+              f"card data slug is missing for {slug}")
+        check("products.html", f'href="products/{slug}.html"' in html,
+              f"card detail link is missing for {slug}")
+        check("products.html", f'id="qv-{slug}"' in html,
+              f"quick view dialog is missing for {slug}")
+        check("products.html", f'data-quickview="qv-{slug}"' in html,
+              f"quick view button is missing for {slug}")
+        check("products.html", f"From <strong>{money(min(values))}</strong>" in html,
+              f"catalogue from-price is wrong for {slug}")
+    check("products.html", f"* {ORDER_NOTE}" in html,
+          "catalogue packaging and courier note is missing")
+
+# ---------------------------------------------------------------------------
+# Generated output
+# ---------------------------------------------------------------------------
 build_check = subprocess.run(
     [sys.executable, str(ROOT / "scripts" / "build.py"), "--check"],
     cwd=ROOT, capture_output=True, text=True,
@@ -100,4 +371,7 @@ if errors:
     sys.exit(1)
 
 version = next(iter(versions)) if versions else "?"
-print(f"OK: {len(PAGES)} pages consistent; CSS version v{version}")
+print(
+    f"OK: {len(PAGES)} pages ({len(PRODUCT_PAGES)} product pages) consistent; "
+    f"CSS v{version}"
+)

@@ -1,0 +1,75 @@
+{{HEAD_START}}
+<title>{{PRODUCT_META_TITLE}}</title>
+<meta name="description" content="{{PRODUCT_META_DESCRIPTION}}">
+<link rel="canonical" href="{{PRODUCT_CANONICAL}}">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="GreenMate Pencils">
+<meta property="og:url" content="{{PRODUCT_CANONICAL}}">
+<meta property="og:title" content="{{PRODUCT_META_TITLE}}">
+<meta property="og:description" content="{{PRODUCT_META_DESCRIPTION}}">
+<meta property="og:image" content="{{PRODUCT_OG_IMAGE}}">
+{{ASSETS}}
+{{PRODUCT_JSONLD}}
+{{GTAG_ASYNC}}
+{{ANALYTICS}}
+{{PRODUCT_BREADCRUMB_JSONLD}}
+{{BODY_OPEN}}
+{{NAV}}
+<main id="main" data-product-slug="{{PRODUCT_SLUG}}">
+<section class="product-hero"><div class="wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/index.html">Home</a></li><li><a href="/products.html">Products</a></li><li aria-current="page">{{PRODUCT_NAME}}</li></ol></nav>
+<div class="product-detail">
+{{PRODUCT_GALLERY}}
+<div class="pt product-intro">
+<p class="product-kicker">{{PRODUCT_CATEGORY}} <span class="product-badge-inline">{{PRODUCT_BADGE}}</span></p>
+<h1>{{PRODUCT_H1}}</h1>
+<p class="product-summary">{{PRODUCT_SUMMARY}}</p>
+{{PRODUCT_PRICE_PANEL}}
+<p class="btns"><a class="btn btn-green" href="{{PRODUCT_WHATSAPP}}">Order on WhatsApp</a><a class="btn btn-ghost" href="tel:+919994393711">Call {{PRODUCT_PHONE}}</a></p>
+</div>
+</div>
+</div></section>
+
+<section class="alt"><div class="wrap product-content">
+<h2>Price and options</h2>
+<p class="lead">Choose the option that fits your order. We confirm custom printing, seed choice and packing on WhatsApp before production.</p>
+{{PRODUCT_PRICE_ROWS}}
+<div class="product-two-col">
+<div><h3>Specifications</h3>{{PRODUCT_SPECS}}</div>
+<div><h3>Good to know</h3>{{PRODUCT_DETAILS}}</div>
+</div>
+</div></section>
+
+<section><div class="wrap product-content">
+<h2>Frequently asked questions</h2>
+{{PRODUCT_FAQS}}
+</div></section>
+
+<section class="alt"><div class="wrap">
+<h2>Related products</h2>
+<p class="lead">Pencils, pens and packaging that work well with this product.</p>
+{{PRODUCT_RELATED}}
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Need a sample or a custom quote?</h2>
+<p>Send your product, quantity and delivery city. We will confirm the specification, price and packing.</p>
+<div class="btns" style="justify-content:center"><a class="btn btn-sun" href="{{PRODUCT_WHATSAPP}}">Ask on WhatsApp</a><a class="btn btn-line" href="/contact.html#enquiry">Send an enquiry</a><a class="btn btn-line" href="/penandpencil.pdf" target="_blank" rel="noopener">Get catalog</a></div>
+</div></section>
+</main>
+{{FOOTER}}
+<script>
+document.querySelectorAll('.gal').forEach(function(g){
+  var main=g.querySelector('.mainph img'),first=main.getAttribute('src');
+  main.addEventListener('error',function(){main.style.display='none'});
+  main.addEventListener('load',function(){main.style.display='block'});
+  if(main.complete&&main.naturalWidth===0){main.style.display='none'}
+  g.querySelectorAll('.thumbs button').forEach(function(b){
+    var im=b.querySelector('img');
+    im.addEventListener('error',function(){b.remove()});
+    if(im.complete&&im.naturalWidth===0){b.remove();return}
+    b.addEventListener('click',function(){main.src=im.src});
+  });
+});
+</script>
+{{CLOSE}}

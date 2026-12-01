@@ -1,0 +1,679 @@
+{
+  "site": "https://www.greenmatepencil.in",
+  "currency": "INR",
+  "moq": 150,
+  "order_note": "Packaging and courier charges extra.",
+  "whatsapp": "919994393711",
+  "phone_display": "+91 99943 93711",
+  "groups": [
+    {
+      "id": "pencils",
+      "title": "Paper pencils",
+      "lead": "Wood-free paper pencils, newspaper pencils and plantable seed pencils. Every design can carry your logo, name or theme."
+    },
+    {
+      "id": "pens",
+      "title": "Paper pens",
+      "lead": "Paper-body pens with quality refills, including a plantable seed option for corporate gifting."
+    },
+    {
+      "id": "packaging",
+      "title": "Packaging",
+      "lead": "Recycled grey-board boxes and printed cards for packing pencils and pens."
+    }
+  ],
+  "products": [
+    {
+      "slug": "paper-pencil",
+      "name": "Paper pencil",
+      "h1": "Paper pencil",
+      "category": "Pencils",
+      "group": "pencils",
+      "badge": "Bestseller",
+      "meta_title": "Paper Pencil Manufacturer in Sivakasi | GreenMate Pencils",
+      "meta_description": "Buy wood-free paper pencils made from recycled paper. From ₹3.10, MOQ 150 pcs per design, custom logo printing, no GST on pencils. Order on WhatsApp from Sivakasi.",
+      "summary": "A strong, wood-free pencil made from industrial waste paper, with 2B graphite and custom printing options.",
+      "description": "Strong wood-free paper pencil made from industrial waste paper with 2B graphite, available plain white or custom printed with your logo, name or theme.",
+      "from_unit": "per pencil",
+      "images": [
+        {
+          "src": "images/paper-pencil-1.jpg?v=3",
+          "alt": "Recycled paper pencil by GreenMate Pencils, Sivakasi"
+        },
+        {
+          "src": "images/paper-pencil-2.jpg?v=3",
+          "alt": "Sharpened paper pencil showing lead and layers"
+        },
+        {
+          "src": "images/paper-pencil-3.jpg?v=3",
+          "alt": "Custom coloured paper pencils bundle"
+        }
+      ],
+      "price_rows": [
+        {
+          "label": "Plain white",
+          "price": 3.1,
+          "unit": "per pencil"
+        },
+        {
+          "label": "Single colour",
+          "price": null,
+          "note": "Ask us"
+        },
+        {
+          "label": "Logo / custom print",
+          "price": null,
+          "note": "Ask us"
+        }
+      ],
+      "specs": [
+        "Made from industrial waste paper",
+        "Round shape",
+        "Size and diameter similar to a regular wooden pencil",
+        "2B graphite",
+        "Colours available",
+        "Custom logo, name or theme printing",
+        "MOQ 150 pcs per design"
+      ],
+      "details": [
+        {
+          "title": "Printing and customisation",
+          "body": "Plain white pencils start at ₹3.10. Single-colour and logo printing are available; share your artwork and quantity and we will confirm the price. Colour options are available on request."
+        },
+        {
+          "title": "Packing, GST and delivery",
+          "body": "Pencils have no GST. Prices shown exclude GST. Packaging and courier charges are extra. We confirm packing and dispatch details on WhatsApp."
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the minimum order for paper pencils?",
+          "a": "150 pcs per design. Mixed designs can be discussed on WhatsApp."
+        },
+        {
+          "q": "Can I print my logo on the pencil?",
+          "a": "Yes. Share your artwork, the name or theme you want and the quantity. We will confirm the printing option and price."
+        },
+        {
+          "q": "Is there GST on paper pencils?",
+          "a": "No GST on pencils. All prices shown exclude GST. Packaging and courier charges are extra."
+        },
+        {
+          "q": "Which colours are available?",
+          "a": "Colours are available on request. Tell us the shade or theme you need and we will confirm what we can match."
+        }
+      ],
+      "tax": {
+        "rate": 0,
+        "label": "No GST on pencils",
+        "note": "No GST on pencils. All prices shown exclude GST."
+      },
+      "related": [
+        "newspaper-pencil",
+        "seed-pencil",
+        "sticker-pencil"
+      ]
+    },
+    {
+      "slug": "newspaper-pencil",
+      "name": "Newspaper pencil",
+      "h1": "Newspaper pencil",
+      "category": "Pencils",
+      "group": "pencils",
+      "badge": "Recycled",
+      "meta_title": "Recycled Newspaper Pencil Manufacturer | GreenMate Pencils",
+      "meta_description": "Buy recycled newspaper pencils from Sivakasi. From ₹3.10, MOQ 150 pcs per design, logo printing on request, no GST on pencils. Order on WhatsApp.",
+      "summary": "A pencil rolled from old newspaper or printed waste paper, with a round body and 2B graphite.",
+      "description": "Eco-friendly newspaper pencil rolled from old newspaper or printed waste paper, with a round body and 2B graphite, available with custom logo, name or theme printing.",
+      "from_unit": "per pencil",
+      "images": [
+        {
+          "src": "images/newspaper-pencil-1.jpg?v=2",
+          "alt": "Rolled newspaper pencil showing printed paper texture"
+        },
+        {
+          "src": "images/newspaper-pencil-2.jpg?v=2",
+          "alt": "Close-up of newspaper pencil tip after sharpening"
+        },
+        {
+          "src": "images/newspaper-pencil-3.jpg?v=2",
+          "alt": "Pack of recycled newspaper pencils"
+        }
+      ],
+      "price_rows": [
+        {
+          "label": "Plain newspaper pencil",
+          "price": 3.1,
+          "unit": "per pencil"
+        },
+        {
+          "label": "Logo / custom print",
+          "price": null,
+          "note": "Ask us"
+        }
+      ],
+      "specs": [
+        "Made from old newspaper or printed waste paper",
+        "Round shape",
+        "Size and diameter similar to a regular wooden pencil",
+        "2B graphite",
+        "Custom logo, name or theme printing",
+        "MOQ 150 pcs per design"
+      ],
+      "details": [
+        {
+          "title": "Printing and customisation",
+          "body": "Plain newspaper pencils start at ₹3.10. Logo and custom printing are available as per your design; share the artwork and quantity and we will confirm the price."
+        },
+        {
+          "title": "Packing, GST and delivery",
+          "body": "Pencils have no GST. Prices shown exclude GST. Packaging and courier charges are extra. We confirm packing and dispatch details on WhatsApp."
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the minimum order for newspaper pencils?",
+          "a": "150 pcs per design. Mixed designs can be discussed on WhatsApp."
+        },
+        {
+          "q": "Is the newspaper print visible on the pencil?",
+          "a": "The pencil is rolled from old newspaper or printed waste paper, so the printed paper texture can show. Share the look you want and we will confirm what is possible."
+        },
+        {
+          "q": "Can I print my logo?",
+          "a": "Yes. Logo printing is available as per your design. Send the artwork and quantity for a price confirmation."
+        },
+        {
+          "q": "Is there GST on newspaper pencils?",
+          "a": "No GST on pencils. All prices shown exclude GST. Packaging and courier charges are extra."
+        }
+      ],
+      "tax": {
+        "rate": 0,
+        "label": "No GST on pencils",
+        "note": "No GST on pencils. All prices shown exclude GST."
+      },
+      "related": [
+        "paper-pencil",
+        "seed-pencil",
+        "paper-pen"
+      ]
+    },
+    {
+      "slug": "seed-pencil",
+      "name": "Seed pencil",
+      "h1": "Seed pencil",
+      "category": "Pencils",
+      "group": "pencils",
+      "badge": "Plantable",
+      "meta_title": "Plantable Seed Pencil Manufacturer | GreenMate Pencils",
+      "meta_description": "Buy plantable seed pencils from Sivakasi. From ₹3.80, logo print ₹3.90, MOQ 150 pcs. Chilli, tomato, brinjal, spinach, tulsi and other seeds on request.",
+      "summary": "A paper or newspaper pencil with a seed cover fixed at the back. The seeds are inside the cover.",
+      "description": "Plantable seed pencil with a seed cover fixed at the back containing chilli, tomato, brinjal, spinach, tulsi or other seeds on request, with custom logo printing.",
+      "from_unit": "per pencil",
+      "images": [
+        {
+          "src": "images/seed-pencil-1.jpg?v=2",
+          "alt": "Plantable seed pencil showing transparent seed capsule"
+        },
+        {
+          "src": "images/seed-pencil-2.jpg?v=2",
+          "alt": "Assorted seeds inside biodegradable capsule end"
+        },
+        {
+          "src": "images/seed-pencil-3.jpg?v=3",
+          "alt": "Seed pencil collection with organic vegetable and herb seeds"
+        }
+      ],
+      "price_rows": [
+        {
+          "label": "Plain white seed pencil",
+          "price": 3.8,
+          "unit": "per pencil"
+        },
+        {
+          "label": "Logo / custom print",
+          "price": 3.9,
+          "unit": "per pencil"
+        },
+        {
+          "label": "Other seed varieties",
+          "price": null,
+          "note": "Ask us"
+        }
+      ],
+      "specs": [
+        "Seed cover fixed at the back, seeds inside",
+        "Available as a paper pencil or newspaper pencil",
+        "Chilli, tomato, brinjal, spinach, tulsi and other seeds on request",
+        "Round shape, 2B graphite",
+        "Colours available",
+        "Custom logo, name or theme printing",
+        "MOQ 150 pcs per design"
+      ],
+      "details": [
+        {
+          "title": "Seed choices",
+          "body": "Chilli, tomato, brinjal, spinach and tulsi seeds are available. Other seeds can be requested; we will confirm availability and price before you order."
+        },
+        {
+          "title": "Printing and pricing",
+          "body": "Plain white seed pencils start at ₹3.80. Logo or custom printing is ₹3.90 per pencil. Share your artwork and seed choice to confirm the final specification."
+        },
+        {
+          "title": "Packing, GST and delivery",
+          "body": "Pencils have no GST. Prices shown exclude GST. Packaging and courier charges are extra. We confirm packing and dispatch details on WhatsApp."
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the minimum order for seed pencils?",
+          "a": "150 pcs per design. Mixed designs or seed choices can be discussed on WhatsApp."
+        },
+        {
+          "q": "Which seeds can I choose?",
+          "a": "Chilli, tomato, brinjal, spinach and tulsi are available. Other seeds are available on request, subject to confirmation."
+        },
+        {
+          "q": "Can I print my logo?",
+          "a": "Yes. Logo printing is ₹3.90 per pencil. Send your artwork and quantity to confirm the final specification."
+        },
+        {
+          "q": "How do I plant the seed pencil?",
+          "a": "We share simple sowing instructions with your order. Growth depends on soil, water and your local climate."
+        }
+      ],
+      "tax": {
+        "rate": 0,
+        "label": "No GST on pencils",
+        "note": "No GST on pencils. All prices shown exclude GST."
+      },
+      "related": [
+        "paper-pencil",
+        "newspaper-pencil",
+        "seed-paper-pen"
+      ]
+    },
+    {
+      "slug": "sticker-pencil",
+      "name": "Sticker pencil",
+      "h1": "Sticker pencil",
+      "category": "Pencils",
+      "group": "pencils",
+      "badge": "Event favourite",
+      "meta_title": "Custom Sticker Pencils for Events | GreenMate Pencils",
+      "meta_description": "Custom sticker pencils for events, parties and brands. ₹4.50 plain sticker, ₹5.50 with seed, MOQ 150 pcs per design. No GST on pencils. Order on WhatsApp.",
+      "summary": "A full-colour printed sticker wrapped around a recycled paper pencil, for events, parties and brand promotions.",
+      "description": "Full-colour custom sticker pencil for events, parties and brand promotions, available with a seed option and printed with your design.",
+      "from_unit": "per pencil",
+      "images": [
+        {
+          "src": "images/sticker-pencil-1.jpg?v=3",
+          "alt": "Custom branded multi-colour printed sticker pencil"
+        },
+        {
+          "src": "images/sticker-pencil-2.jpg?v=3",
+          "alt": "Event and party theme custom sticker pencils"
+        }
+      ],
+      "price_rows": [
+        {
+          "label": "Standard sticker pencil",
+          "price": 4.5,
+          "unit": "per pencil"
+        },
+        {
+          "label": "Sticker pencil with seed",
+          "price": 5.5,
+          "unit": "per pencil"
+        },
+        {
+          "label": "Other sticker sizes",
+          "price": null,
+          "note": "Ask us"
+        }
+      ],
+      "specs": [
+        "Full-colour sticker print",
+        "Seed option available",
+        "Round shape, 2B graphite",
+        "Custom logo, theme or any design",
+        "Sticker size and finish available on request",
+        "MOQ 150 pcs per design"
+      ],
+      "details": [
+        {
+          "title": "Artwork and sticker size",
+          "body": "Send your artwork, theme and quantity. We will confirm the sticker size and finish that fits your design. Other sticker sizes are available on request."
+        },
+        {
+          "title": "Pricing and seed option",
+          "body": "A standard sticker pencil is ₹4.50. With a seed option it is ₹5.50. Prices are per pencil and exclude GST."
+        },
+        {
+          "title": "Packing, GST and delivery",
+          "body": "Pencils have no GST. Packaging and courier charges are extra. We confirm packing and dispatch details on WhatsApp."
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the minimum order for sticker pencils?",
+          "a": "150 pcs per design. Mixed designs can be discussed on WhatsApp."
+        },
+        {
+          "q": "Can the sticker carry any design?",
+          "a": "Yes. Send your logo, theme or artwork. We will confirm the print and sticker size that fits your design."
+        },
+        {
+          "q": "Is a seed option available?",
+          "a": "Yes. A sticker pencil with seed is ₹5.50 per pencil. Seed choices can be discussed on WhatsApp."
+        },
+        {
+          "q": "Is there GST on sticker pencils?",
+          "a": "No GST on pencils. All prices shown exclude GST. Packaging and courier charges are extra."
+        }
+      ],
+      "tax": {
+        "rate": 0,
+        "label": "No GST on pencils",
+        "note": "No GST on pencils. All prices shown exclude GST."
+      },
+      "related": [
+        "paper-pencil",
+        "seed-pencil",
+        "paper-pen"
+      ]
+    },
+    {
+      "slug": "paper-pen",
+      "name": "Paper pen",
+      "h1": "Paper pen",
+      "category": "Pens",
+      "group": "pens",
+      "badge": "Everyday",
+      "meta_title": "Biodegradable Paper Pen Manufacturer | GreenMate Pencils",
+      "meta_description": "Buy biodegradable paper pens from Sivakasi. From ₹3.80, logo print ₹3.90, MOQ 150 pcs. No GST on pens. Blue, black or red refill. Order on WhatsApp.",
+      "summary": "A pen with a paper body and paper cap, fitted with a quality blue, black or red refill.",
+      "description": "Biodegradable paper pen with a paper body and paper cap, filled with a quality blue, black or red refill, available with custom logo, name or theme printing.",
+      "from_unit": "per pen",
+      "images": [
+        {
+          "src": "images/paper-pen-1.jpg?v=3",
+          "alt": "Recycled kraft paper body ball pen with cap"
+        },
+        {
+          "src": "images/paper-pen-2.jpg?v=3",
+          "alt": "Paper pen tip and ink refill details"
+        },
+        {
+          "src": "images/paper-pen-3.jpg?v=3",
+          "alt": "Bulk pack of biodegradable paper pens"
+        }
+      ],
+      "price_rows": [
+        {
+          "label": "Plain paper pen",
+          "price": 3.8,
+          "unit": "per pen"
+        },
+        {
+          "label": "Logo / custom print",
+          "price": 3.9,
+          "unit": "per pen"
+        }
+      ],
+      "specs": [
+        "Paper body and paper cap",
+        "High quality refill in blue, black or red",
+        "Round shape",
+        "About 90% degradable",
+        "Custom logo, name or theme printing",
+        "MOQ 150 pcs per design"
+      ],
+      "details": [
+        {
+          "title": "Refill and printing",
+          "body": "Plain paper pens start at ₹3.80; logo printing is ₹3.90 per pen. Blue, black and red refills are available. Ask us for other refill or colour options."
+        },
+        {
+          "title": "Packing, GST and delivery",
+          "body": "Paper pens have no GST. Prices shown exclude GST. Packaging and courier charges are extra. We confirm packing and dispatch details on WhatsApp."
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the minimum order for paper pens?",
+          "a": "150 pcs per design. Mixed designs can be discussed on WhatsApp."
+        },
+        {
+          "q": "Which refill colours are available?",
+          "a": "Blue, black and red refills are available. Ask us for any other refill colour."
+        },
+        {
+          "q": "Can I print my logo on the pen?",
+          "a": "Yes. Logo printing is ₹3.90 per pen. Send your artwork and quantity to confirm the final specification."
+        },
+        {
+          "q": "Is there GST on paper pens?",
+          "a": "No GST on pens. All prices shown exclude GST. Packaging and courier charges are extra."
+        }
+      ],
+      "tax": {
+        "rate": 0,
+        "label": "No GST on pens",
+        "note": "No GST on paper pens. All prices shown exclude GST."
+      },
+      "related": [
+        "seed-paper-pen",
+        "paper-pencil",
+        "pencil-packaging-box"
+      ]
+    },
+    {
+      "slug": "seed-paper-pen",
+      "name": "Seed paper pen",
+      "h1": "Seed paper pen",
+      "category": "Pens",
+      "group": "pens",
+      "badge": "Plantable",
+      "meta_title": "Plantable Seed Paper Pen | GreenMate Pencils",
+      "meta_description": "Buy plantable seed paper pens from Sivakasi. From ₹4.75, logo ₹4.85, sticker + seed ₹6.85, MOQ 150 pcs. No GST on pens. Order on WhatsApp.",
+      "summary": "A paper pen with a seed option, made for plantable corporate gifting and brand promotions.",
+      "description": "Plantable seed paper pen with a paper body and paper cap, available with chilli, tomato, brinjal, spinach, tulsi or other seeds on request, and custom logo printing.",
+      "from_unit": "per pen",
+      "images": [
+        {
+          "src": "images/seed-paper-pen-1.jpg?v=2",
+          "alt": "Plantable paper pen with seeds capsule view"
+        },
+        {
+          "src": "images/seed-paper-pen-2.jpg?v=2",
+          "alt": "Seed paper pen custom printed for corporate branding"
+        },
+        {
+          "src": "images/seed-paper-pen-3.jpg?v=3",
+          "alt": "Eco-friendly seed pen packaging bundle"
+        }
+      ],
+      "price_rows": [
+        {
+          "label": "Plain seed paper pen",
+          "price": 4.75,
+          "unit": "per pen"
+        },
+        {
+          "label": "Logo / custom print",
+          "price": 4.85,
+          "unit": "per pen"
+        },
+        {
+          "label": "Sticker + seed",
+          "price": 6.85,
+          "unit": "per pen"
+        },
+        {
+          "label": "Other seed varieties",
+          "price": null,
+          "note": "Ask us"
+        }
+      ],
+      "specs": [
+        "Paper body and paper cap, with a seed option",
+        "Chilli, tomato, brinjal, spinach, tulsi and other seeds on request",
+        "High quality refill in blue, black or red",
+        "Round shape",
+        "About 90% degradable",
+        "Custom logo, name or theme printing",
+        "MOQ 150 pcs per design"
+      ],
+      "details": [
+        {
+          "title": "Seed choices",
+          "body": "Chilli, tomato, brinjal, spinach and tulsi seeds are available. Other seeds can be requested; we will confirm availability and price before you order."
+        },
+        {
+          "title": "Printing and pricing",
+          "body": "Plain seed paper pens start at ₹4.75; logo printing is ₹4.85 per pen. A sticker with seed is ₹6.85 per pen. Send your artwork and seed choice to confirm the final specification."
+        },
+        {
+          "title": "Packing, GST and delivery",
+          "body": "Paper pens have no GST. Prices shown exclude GST. Packaging and courier charges are extra. We confirm packing and dispatch details on WhatsApp."
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the minimum order for seed paper pens?",
+          "a": "150 pcs per design. Mixed designs or seed choices can be discussed on WhatsApp."
+        },
+        {
+          "q": "Which seeds can I choose?",
+          "a": "Chilli, tomato, brinjal, spinach and tulsi are available. Other seeds are available on request, subject to confirmation."
+        },
+        {
+          "q": "What does sticker + seed mean?",
+          "a": "A sticker printed with your design is applied to the seed paper pen. That option is ₹6.85 per pen."
+        },
+        {
+          "q": "Is there GST on seed paper pens?",
+          "a": "No GST on pens. All prices shown exclude GST. Packaging and courier charges are extra."
+        }
+      ],
+      "tax": {
+        "rate": 0,
+        "label": "No GST on pens",
+        "note": "No GST on paper pens. All prices shown exclude GST."
+      },
+      "related": [
+        "paper-pen",
+        "seed-pencil",
+        "pencil-packaging-box"
+      ]
+    },
+    {
+      "slug": "pencil-packaging-box",
+      "name": "Pencil packaging box",
+      "h1": "Pencil packaging boxes and cards",
+      "category": "Packaging",
+      "group": "packaging",
+      "badge": "18% GST",
+      "meta_title": "Pencil Packaging Boxes and Cards | GreenMate Pencils",
+      "meta_description": "Pencil packaging boxes and cards from Sivakasi. 10-pencil box ₹2.95, 10-seed-pencil box ₹3.00, cards from ₹1.20. MOQ 150 pcs per design. 18% GST extra.",
+      "summary": "Recycled grey-board boxes and printed cards for packing pencils and pens, with single or multi-colour printing.",
+      "description": "Recycled grey-board pencil packaging boxes and printed cards, including 10-pencil boxes, 10-seed-pencil boxes, 1-pencil cards and 2-piece cards, with custom printing.",
+      "from_unit": "per piece",
+      "images": [
+        {
+          "src": "images/pencil-packaging-box-1.jpg?v=3",
+          "alt": "Recycled grey board 10 pencil packaging box"
+        },
+        {
+          "src": "images/pencil-packaging-box-2.jpg?v=3",
+          "alt": "Interlock glue-free packaging box design"
+        },
+        {
+          "src": "images/pencil-packaging-box-3.jpg?v=2",
+          "alt": "Custom printed pencil box flat cut view"
+        }
+      ],
+      "price_rows": [
+        {
+          "label": "1-pencil card, plain",
+          "price": 1.2,
+          "unit": "per card"
+        },
+        {
+          "label": "1-piece card, multi-colour print",
+          "price": 3.0,
+          "unit": "per card"
+        },
+        {
+          "label": "2-piece card, multi-colour print",
+          "price": 4.0,
+          "unit": "per card"
+        },
+        {
+          "label": "10-pencil box, multi-colour print",
+          "price": 2.95,
+          "unit": "per box"
+        },
+        {
+          "label": "10-seed-pencil box, multi-colour print",
+          "price": 3.0,
+          "unit": "per box"
+        },
+        {
+          "label": "Plain 2-piece card or other sizes",
+          "price": null,
+          "note": "Ask us"
+        }
+      ],
+      "specs": [
+        "260 to 320 GSM recycled grey board",
+        "Single colour or multi colour printing",
+        "Interlock design with no glue pasting, so the box can be reused",
+        "10-pencil and 10-seed-pencil boxes",
+        "1-pencil cards and 2-piece cards",
+        "Custom design printing",
+        "MOQ 150 pcs per design"
+      ],
+      "details": [
+        {
+          "title": "Box and card options",
+          "body": "10-pencil box ₹2.95, 10-seed-pencil box ₹3.00, 1-pencil card ₹1.20 plain or a 1-piece card ₹3.00 multi-colour, and a 2-piece card ₹4.00 multi-colour. Plain 2-piece cards and other sizes: ask us."
+        },
+        {
+          "title": "GST and delivery",
+          "body": "Packaging attracts 18% GST. Prices shown exclude GST. Packaging and courier charges are extra. We confirm the final specification and dispatch on WhatsApp."
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the minimum order for packaging?",
+          "a": "150 pcs per design. Mixed sizes or designs can be discussed on WhatsApp."
+        },
+        {
+          "q": "Is GST extra on packaging?",
+          "a": "Yes. Packaging attracts 18% GST and the prices shown exclude GST. Packaging and courier charges are extra."
+        },
+        {
+          "q": "Which box sizes are available?",
+          "a": "10-pencil and 10-seed-pencil boxes are listed. Other sizes are available on request; send the pencil count and dimensions you need."
+        },
+        {
+          "q": "Can the box be printed with my design?",
+          "a": "Yes. Single-colour and multi-colour printing are available. Send your artwork and quantity to confirm the final specification."
+        }
+      ],
+      "tax": {
+        "rate": 18,
+        "label": "18% GST extra",
+        "note": "Prices shown exclude 18% GST. Packaging attracts 18% GST."
+      },
+      "related": [
+        "paper-pencil",
+        "seed-pencil",
+        "paper-pen"
+      ]
+    }
+  ]
+}

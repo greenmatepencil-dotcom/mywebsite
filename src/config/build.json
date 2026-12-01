@@ -1,5 +1,5 @@
 {
-  "css_version": "47",
+  "css_version": "48",
   "defaults": {
     "hours": "9 AM to 6 PM, except govt holidays",
     "wa_attrs": "",
@@ -16,6 +16,62 @@
       "prefix": "",
       "active": "products",
       "cta": "contact.html#enquiry"
+    },
+    "products/paper-pencil.html": {
+      "prefix": "/",
+      "active": "products",
+      "cta": "contact.html#enquiry",
+      "source": "products/_template.html",
+      "product": "paper-pencil",
+      "footer_gap": "\n"
+    },
+    "products/newspaper-pencil.html": {
+      "prefix": "/",
+      "active": "products",
+      "cta": "contact.html#enquiry",
+      "source": "products/_template.html",
+      "product": "newspaper-pencil",
+      "footer_gap": "\n"
+    },
+    "products/seed-pencil.html": {
+      "prefix": "/",
+      "active": "products",
+      "cta": "contact.html#enquiry",
+      "source": "products/_template.html",
+      "product": "seed-pencil",
+      "footer_gap": "\n"
+    },
+    "products/sticker-pencil.html": {
+      "prefix": "/",
+      "active": "products",
+      "cta": "contact.html#enquiry",
+      "source": "products/_template.html",
+      "product": "sticker-pencil",
+      "footer_gap": "\n"
+    },
+    "products/paper-pen.html": {
+      "prefix": "/",
+      "active": "products",
+      "cta": "contact.html#enquiry",
+      "source": "products/_template.html",
+      "product": "paper-pen",
+      "footer_gap": "\n"
+    },
+    "products/seed-paper-pen.html": {
+      "prefix": "/",
+      "active": "products",
+      "cta": "contact.html#enquiry",
+      "source": "products/_template.html",
+      "product": "seed-paper-pen",
+      "footer_gap": "\n"
+    },
+    "products/pencil-packaging-box.html": {
+      "prefix": "/",
+      "active": "products",
+      "cta": "contact.html#enquiry",
+      "source": "products/_template.html",
+      "product": "pencil-packaging-box",
+      "footer_gap": "\n"
     },
     "machinery.html": {
       "prefix": "",

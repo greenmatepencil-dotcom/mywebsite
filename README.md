@@ -2,37 +2,78 @@
 
 Static site deployed with GitHub Pages at https://www.greenmatepencil.in.
 The `CNAME` file in this directory binds that domain. There is no framework or
-backend: Pages serves the HTML files in this directory. Those six HTML files
-are generated from `src/`; commit both the sources and the generated output.
+backend: Pages serves the HTML files in this directory. All 13 HTML pages are
+generated from `src/`; commit both the sources and the generated output.
 
 ## Pages
 
 - `index.html` — home: hero, product rail, making process, reviews modal, FAQ.
-- `products.html` — product catalogue, with a `wa.me` order link per product.
+- `products.html` — product catalogue with price/MOQ cards, grouped sections
+  and a native quick view for every product.
+- `products/<slug>.html` — seven product detail pages with gallery, prices,
+  specifications, FAQs, related products and `Product` structured data.
 - `machinery.html` — machines, specs and inline YouTube demos.
 - `export.html` — export information and buyer FAQ.
 - `contact.html` — enquiry form; opens WhatsApp or the visitor's mail app.
 - `404.html` — custom error page.
 
+Product detail pages:
+
+- `products/paper-pencil.html`
+- `products/newspaper-pencil.html`
+- `products/seed-pencil.html`
+- `products/sticker-pencil.html`
+- `products/paper-pen.html`
+- `products/seed-paper-pen.html`
+- `products/pencil-packaging-box.html`
+
+The old catalogue anchors still work: `products.html#paper-pencil`,
+`products.html#seed-pencil`, and so on are the ids on the overview cards.
+
 ## Layout
 
 - `styles.css` — the single shared stylesheet. Every page loads it as
   `styles.css?v=N`; bump `N` once in `src/config/build.json` when CSS changes,
-  then regenerate (currently `32`).
+  then regenerate (currently `48`).
 - `images/` — shared product and machine photos. Keep the filenames stable;
   several are still placeholders (see `docs/STATUS.md`).
-- `penandpencil.pdf` — catalogue linked from `products.html`.
-- `robots.txt`, `sitemap.xml` — search metadata; the sitemap lists the five
-  public pages.
+- `penandpencil.pdf` — catalogue linked from the products pages.
+- `robots.txt`, `sitemap.xml` — search metadata; the sitemap lists the 12 public
+  pages (everything except `404.html`), including the seven product details.
 - `src/partials/` — shared head, nav, footer, analytics and SVG blocks.
-- `src/pages/` — one source file per page: page-specific metadata, structured
-  data, body content and inline scripts.
-- `src/config/build.json` — CSS version, path prefix, active nav item and
-  small per-page footer overrides.
-- `scripts/build.py` — regenerates the six HTML files from `src/`.
-- `scripts/` — local checks only; not linked from the site.
+- `src/pages/` — one source file per page, plus
+  `src/pages/products/_template.html` for product detail pages.
+- `src/config/build.json` — CSS version, path prefix, active nav item, product
+  slug and small per-page footer overrides. Every product page points at the
+  shared product template.
+- `src/config/products.json` — the single source of truth for product names,
+  slugs, prices, MOQ, GST, images, summaries, specifications, details, FAQs and
+  related products.
+- `scripts/build.py` — regenerates the 13 HTML files from `src/` and
+  `products.json`, including text, cards, quick views and JSON-LD.
+- `scripts/check_consistency.py` — verifies shared blocks, canonicals, sitemap,
+  product data, visible prices and JSON-LD agree.
 - `docs/STATUS.md` — which copy of the site is live and how the surrounding
   workspace is organised.
+
+## Product data and prices
+
+Edit prices only in `src/config/products.json`. Each `price_rows` entry is used
+for the visible table, the "From" price, the quick view and the structured data,
+so changing a number is a one-line edit followed by:
+
+```bash
+python3 scripts/build.py
+```
+
+All products use `MOQ 150 pcs per design`. Pencils and pens have no GST;
+packaging has 18% GST. All listed prices exclude GST, and every order page
+shows `* Packaging and courier charges extra.` Products without a confirmed
+variant price use an `Ask us` row instead of inventing a number.
+
+To add a product, add one object to `products.json`, add its build entry in
+`src/config/build.json`, and add the URL to `sitemap.xml`; the shared template
+and consistency check cover the rest.
 
 ## Working on the site
 
@@ -47,7 +88,8 @@ python3 -m http.server 8000
 ```
 
 The redirect snippet skips localhost and `<base href="/">` resolves assets
-locally. On production the same files enforce `https://www.greenmatepencil.in`.
+locally, including from nested product pages. On production the same files
+enforce `https://www.greenmatepencil.in`.
 
 Edit files under `src/` (or `styles.css`), then regenerate before committing:
 
@@ -58,12 +100,11 @@ python3 scripts/check_consistency.py
 
 Do not hand-edit the generated `*.html` files in the site root — the next build
 overwrites them. The check confirms the generated files match `src/`, that the
-repeated head/nav/analytics blocks are in sync across all six pages, and that
-the CSS cache-buster is consistent.
+repeated head/nav/analytics blocks are in sync, that the sitemap is complete,
+and that every visible product price and GST label matches its JSON-LD.
 
 External services: GA4 (`G-D2NVKRMKTW`), Google Maps reviews iframe,
 `youtube-nocookie.com` embeds, Google Fonts. Enquiries open `wa.me` or `mailto:`;
-there is no server-side form handling.
+there is no cart, checkout, wishlist or server-side form handling.
 
-See `docs/STATUS.md` for the placeholder-image list and the undeployed SEO
-variant.
+See `docs/STATUS.md` for the placeholder-image list and workspace history.
