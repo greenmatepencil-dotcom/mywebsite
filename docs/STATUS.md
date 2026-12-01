@@ -8,10 +8,11 @@ the homepage markup and `sitemap.xml` matched the live deployment. Treat this
 directory as the source of truth. The 13 root HTML files are generated from
 `src/`; edit those sources and run `python3 scripts/build.py`.
 
-The last known live deployment before this work is commit
+This work was deployed on 2026-12-01 from commit
+`153396658258980f0a3b24dc3356404725c4b3a0`. The previous live site was
 `48493c269d39fede4127a74e39c5d58f27bc0f89`, tagged
-`live-site-before-update` on GitHub. The product pages and catalogue changes in
-this working tree are not deployed yet.
+`live-site-before-update` on GitHub. All 13 pages, the 12-URL sitemap and
+`styles.css?v=48` are live on https://www.greenmatepencil.in.
 
 ## Other directories in `/root/site optimization`
 
@@ -29,7 +30,7 @@ this working tree are not deployed yet.
 would need nav/footer links on every page, sitemap entries, structured data and
 a GitHub push. Until then, edit only `mywebsite-current/`.
 
-## Product catalogue expansion (not deployed yet)
+## Product catalogue expansion (live since 2026-12-01)
 
 - `products.html` is now a grouped card catalogue: pencils, paper pens and
   packaging. Every card shows its "From" price, `MOQ 150 pcs per design`, GST
