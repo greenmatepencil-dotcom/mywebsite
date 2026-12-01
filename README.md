@@ -70,10 +70,12 @@ python3 scripts/build.py
 
 Headline prices read `From ₹x onwards per …`; the small `onwards` label is
 display-only. The price table on each product page keeps the exact price for
-that variant. All products use `MOQ 150 pcs per design`. Pencils and pens have
-no GST; packaging has 18% GST. All listed prices exclude GST, and every order
-page shows `* Packaging and courier charges extra.` Products without a confirmed
-variant price use an `Ask us` row instead of inventing a number.
+that variant. The product hero shows only the headline price; MOQ, GST and the
+`* Packaging and courier charges extra.` note stay in the price table, quick
+view and bulk form. All products use `MOQ 150 pcs per design`. Pencils and pens
+have no GST; packaging has 18% GST. All listed prices exclude GST. Products
+without a confirmed variant price use an `Ask us` row instead of inventing a
+number.
 
 The floating **Bulk order** form is generated from the same file and appears on
 the catalogue and on every product detail page. Every product gets a checkbox;

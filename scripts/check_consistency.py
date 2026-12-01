@@ -305,6 +305,19 @@ for page, slug in PRODUCT_PAGES.items():
           "product page is missing its data-product-slug")
     check(page, price_heading(product) in html,
           f"visible from-price should be {money(low)} onwards {product['from_unit']}")
+    hero = re.search(r'<section class="product-hero">.*?</section>', html, re.S)
+    check(page, hero is not None, "product hero is missing")
+    if hero is not None:
+        hero_html = hero.group(0)
+        check(page, 'class="product-price"' in hero_html,
+              "product hero should still show the headline price")
+        for text, label in (
+            (f"MOQ {MOQ} pcs per design", "MOQ"),
+            (f"* {ORDER_NOTE}", "packaging and courier note"),
+            (product["tax"]["note"], "GST note"),
+        ):
+            check(page, text not in hero_html,
+                  f"product hero should not show the {label}")
     price_table = re.search(r'<div class="price-table-wrap">.*?</table>', html, re.S)
     check(page, price_table is not None, "price table is missing")
     if price_table is not None:
@@ -314,9 +327,7 @@ for page, slug in PRODUCT_PAGES.items():
           f"visible MOQ should be {MOQ} pcs per design")
     check(page, f"* {ORDER_NOTE}" in html,
           "visible packaging and courier note is missing")
-    check(page, product["tax"]["label"] in html,
-          "visible GST label is missing")
-    check(page, product["tax"]["note"] in html,
+    check(page, "Prices exclude GST" in html,
           "visible GST note is missing")
     check(page, f'href="{escape("https://wa.me/" + catalogue["whatsapp"] + "?text=" + quote(wa_message(product), safe=""), quote=True)}"' in html,
           "product WhatsApp link is missing or has the wrong message")

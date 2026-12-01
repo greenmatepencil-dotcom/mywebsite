@@ -151,9 +151,6 @@ def render_price_panel(product):
         f'<div class="price-panel" data-product-price="{schema_money(price)}" '
         f'data-product-moq="{MOQ}" data-product-gst="{product["tax"]["rate"]}">'
         f'<p class="product-price">{price_heading(product)}</p>'
-        f'<p class="product-moq">{moq_line()} · {esc(product["tax"]["label"])}</p>'
-        f'<p class="tax-note">{esc(product["tax"]["note"])}</p>'
-        f'<p class="order-note">* {esc(ORDER_NOTE)}</p>'
         '</div>'
     )
 

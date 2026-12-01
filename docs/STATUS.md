@@ -53,9 +53,10 @@ a GitHub push. Until then, edit only `mywebsite-current/`.
   multi-colour print; 2-piece card ₹5.00 with multi-colour print. Headline
   prices read `From ₹x onwards`; the price table keeps the exact variant price.
 - Pencils and pens have no GST; packaging has 18% GST. All listed prices exclude
-  GST. Every product page and the overview show
-  `* Packaging and courier charges extra.` The schema uses
-  `valueAddedTaxIncluded: false` and `eligibleQuantity.minValue: 150`.
+  GST. The product hero now shows only the headline price; MOQ, GST and
+  `* Packaging and courier charges extra.` remain in the price table, quick
+  view and bulk form. The schema uses `valueAddedTaxIncluded: false` and
+  `eligibleQuantity.minValue: 150`.
 - Seed pencil and seed paper pen options are chilli, tomato, brinjal, spinach
   and tulsi; other seeds are "ask us". Unconfirmed colours, cap colours, sticker
   sizes, window/hang-hole options and plain 2-piece cards are intentionally
