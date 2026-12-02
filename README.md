@@ -41,8 +41,11 @@ The old catalogue anchors still work: `products.html#paper-pencil`,
 - `wholesale-catalogue.pdf` — printable wholesale rate card linked from the
   "Get catalog" pill on `products.html` and every product page. It is generated
   from `src/pdf/` with the live prices in `products.json`.
-- `penandpencil.pdf` — the machinery/export catalogue, still linked from
-  `machinery.html` and `export.html`.
+- `machinery-catalogue.pdf` — printable machinery catalogue, generated from the
+  machine blocks on `machinery.html` and linked from the "Get catalog" pill
+  beside `Get Machine Quote`.
+- `penandpencil.pdf` — the legacy export catalogue, still linked from
+  `export.html`.
 - `robots.txt`, `sitemap.xml` — search metadata; the sitemap lists the 12 public
   pages (everything except `404.html`), including the seven product details.
 - `src/partials/` — shared head, nav, footer, analytics and SVG blocks.
@@ -75,6 +78,7 @@ so changing a number is a one-line edit followed by:
 ```bash
 python3 scripts/build.py
 python3 scripts/build_catalogue.py   # keeps the wholesale PDF in sync
+python3 scripts/build_machinery_catalogue.py   # keeps the machinery PDF in sync
 ```
 
 Headline prices read `From ₹x onwards per …`; the small `onwards` label is
@@ -131,8 +135,36 @@ python3 scripts/build_catalogue.py
 
 The script adds `/root/.pdfenv` to `sys.path` when WeasyPrint is not installed
 globally. Fonts (Poppins, Inter) are bundled in `src/pdf/fonts/`, so the build
-does not need network access. `machinery.html`, `export.html` and
-`penandpencil.pdf` are deliberately unchanged.
+does not need network access. `export.html` and `penandpencil.pdf` are
+deliberately unchanged.
+
+## Machinery catalogue PDF
+
+`machinery-catalogue.pdf` is an A4, eight-page machinery catalogue: cover,
+line-up overview, pencil line set, rolling machine, cutting and polishing, paper
+pen machine, custom builds and shipping, and how to order. The "Get catalog"
+pill sits next to `Get Machine Quote` at the bottom of `machinery.html` and
+opens it in a new tab.
+
+- Machine names, descriptions, specs, photos and prices are parsed from
+  `src/pages/machinery.html`, so editing a machine on the page and rebuilding
+  keeps the PDF in sync. The pencil line set price is the sum of the rolling,
+  dual end cutting and polishing machines.
+- Shipping is shown at actuals only: wooden crate packing, local transportation
+  to port and export sea freight. The pencil line set is approx. 3 CBM, the
+  paper pen machine under 1 CBM, before crate packing. Preferred ports are
+  Tuticorin (Thoothukudi) or Chennai, with FOB terms and CIF quoted on actual
+  freight.
+- The logo printing / brand printing machine appears as "available on request"
+  with no invented price.
+- Sources: `src/pdf/machinery.html`, `src/pdf/machinery.css` (which imports the
+  shared `catalogue.css`), `src/pdf/logo.png` and the bundled fonts. Run:
+
+```bash
+python3 scripts/build_machinery_catalogue.py
+```
+
+The wholesale catalogue and `penandpencil.pdf` are not affected by this build.
 
 ## Working on the site
 

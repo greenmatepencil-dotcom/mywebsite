@@ -104,6 +104,31 @@ a GitHub push. Until then, edit only `mywebsite-current/`.
 - Analytics now reports the clicked PDF's real filename instead of always
   `penandpencil.pdf`.
 
+## Machinery catalogue PDF (2026-12-02)
+
+- New `machinery-catalogue.pdf` (A4, 8 pages): cover, line-up overview, pencil
+  line set, rolling machine, cutting and polishing, paper pen machine, custom
+  builds and shipping, and how to order.
+- The "Get catalog" yellow pill now sits beside `Get Machine Quote` at the
+  bottom of `machinery.html` and opens `/machinery-catalogue.pdf` in a new tab.
+  `export.html` and `penandpencil.pdf` are unchanged.
+- Machine names, descriptions, specs, photos and prices are parsed from
+  `src/pages/machinery.html`, so the PDF stays in sync with the page. The pencil
+  line set price is the sum of the rolling, dual end cutting and polishing
+  machines.
+- Shipping is stated at actuals only: wooden crate packing, local transportation
+  to port and export sea freight. The pencil line set (rolling + dual end
+  cutting + polishing) is approx. 3 CBM; the paper pen machine is under 1 CBM,
+  both before crate packing. Preferred ports are Tuticorin (Thoothukudi) or
+  Chennai, with FOB terms and CIF quoted on actual freight.
+- The logo printing / brand printing machine is listed as available on request,
+  quoted separately; no price was invented for it.
+- Sources: `src/pdf/machinery.html`, `src/pdf/machinery.css` (imports the shared
+  `catalogue.css`), `src/pdf/logo.png`, the bundled fonts and
+  `scripts/build_machinery_catalogue.py`. Run
+  `python3 scripts/build_machinery_catalogue.py` after changing a machine on
+  `machinery.html`.
+
 ## Placeholder images
 
 Several JPGs in `images/` are byte-identical placeholders. Replace them in
