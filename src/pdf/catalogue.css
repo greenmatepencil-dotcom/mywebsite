@@ -1,0 +1,210 @@
+/* GreenMate Pencils — Wholesale Product Catalogue (print) */
+
+@font-face { font-family: 'Inter'; src: url(fonts/Inter-400.ttf); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'Inter'; src: url(fonts/Inter-500.ttf); font-weight: 500; font-style: normal; }
+@font-face { font-family: 'Inter'; src: url(fonts/Inter-600.ttf); font-weight: 600; font-style: normal; }
+@font-face { font-family: 'Inter'; src: url(fonts/Inter-700.ttf); font-weight: 700; font-style: normal; }
+@font-face { font-family: 'Poppins'; src: url(fonts/Poppins-Medium.ttf); font-weight: 500; font-style: normal; }
+@font-face { font-family: 'Poppins'; src: url(fonts/Poppins-SemiBold.ttf); font-weight: 600; font-style: normal; }
+@font-face { font-family: 'Poppins'; src: url(fonts/Poppins-Bold.ttf); font-weight: 700; font-style: normal; }
+
+@page {
+  size: A4;
+  margin: 21mm 15mm 17mm;
+  background-image: url(watermark-soft.png);
+  background-position: center center;
+  background-size: 122mm auto;
+  background-repeat: no-repeat;
+  @top-left {
+    content: "GREENMATE PENCILS";
+    font-family: 'Poppins'; font-weight: 600; font-size: 6.8pt;
+    letter-spacing: 0.14em; color: #2e7d4f; vertical-align: bottom; padding-bottom: 2mm;
+  }
+  @top-right {
+    content: "Wholesale Product Catalogue";
+    font-family: 'Inter'; font-size: 6.8pt; color: #5f665d; vertical-align: bottom; padding-bottom: 2mm;
+  }
+  @bottom-left {
+    content: "www.greenmatepencil.in  ·  +91 99943 93711";
+    font-family: 'Inter'; font-size: 6.8pt; color: #5f665d; vertical-align: top; padding-top: 2mm;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " / " counter(pages);
+    font-family: 'Inter'; font-size: 6.8pt; color: #5f665d; vertical-align: top; padding-top: 2mm;
+  }
+}
+
+@page cover {
+  margin: 0;
+  background-color: #fffdf9;
+  background-image: url(watermark-strong.png);
+  background-size: 168mm auto;
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { font-family: 'Inter', sans-serif; font-size: 9.4pt; color: #14201a; line-height: 1.5; }
+
+body { margin: 0; }
+
+img { display: block; }
+
+h1, h2, h3 { font-family: 'Poppins', sans-serif; color: #1b4332; }
+
+h2 { font-size: 19pt; font-weight: 700; line-height: 1.12; margin: 1mm 0 2.5mm; letter-spacing: -0.01em; }
+h3 { font-size: 11pt; font-weight: 600; }
+
+.eyebrow {
+  font-family: 'Poppins'; font-weight: 600; font-size: 7.2pt;
+  letter-spacing: 0.16em; text-transform: uppercase; color: #2e7d4f; margin-bottom: 1mm;
+}
+.lead { font-size: 10pt; color: #46503f; max-width: 165mm; margin-bottom: 5mm; }
+
+.page { break-before: page; }
+
+/* ---------- cover ---------- */
+.cover {
+  page: cover;
+  position: relative;
+  height: 296mm;
+  padding: 18mm 18mm;
+}
+
+.cover::before {
+  content: "";
+  position: absolute; left: 0; top: 0;
+  width: 100%; height: 6mm;
+  background: #1b4332;
+}
+
+.cover-top { width: 100%; border-collapse: collapse; }
+.cover-top td { vertical-align: middle; padding: 0; }
+.ct-logo { width: 18mm; }
+.brand-logo { width: 15mm; height: 15mm; object-fit: contain; }
+.ct-text { padding-left: 3mm !important; }
+.brand-name { font-family: 'Poppins'; font-weight: 700; font-size: 13pt; color: #1b4332; letter-spacing: -0.01em; }
+.brand-sub { font-size: 7.6pt; color: #5f665d; letter-spacing: 0.04em; }
+.ct-tag {
+  text-align: right;
+  font-family: 'Poppins'; font-weight: 600; font-size: 7.4pt;
+  letter-spacing: 0.18em; text-transform: uppercase; color: #b45309;
+}
+
+.cover-main { margin-top: 74mm; }
+.kicker {
+  display: inline-block;
+  font-family: 'Poppins'; font-weight: 600; font-size: 7.6pt;
+  letter-spacing: 0.2em; text-transform: uppercase; color: #ffffff;
+  background: #2e7d4f; padding: 1.6mm 3.4mm; border-radius: 10mm;
+  margin-bottom: 6mm;
+}
+.cover h1 { font-size: 42pt; font-weight: 700; line-height: 1.02; color: #1b4332; letter-spacing: -0.03em; }
+.cover .lede { margin-top: 6mm; font-size: 11pt; line-height: 1.55; color: #46503f; max-width: 130mm; }
+
+.validity { margin-top: 7mm; padding-left: 4mm; border-left: 2mm solid #f4c430; }
+.validity strong { display: block; font-family: 'Poppins'; font-weight: 600; font-size: 10pt; color: #1b4332; }
+.validity span { font-size: 8.4pt; color: #5f665d; }
+
+.cover-foot { position: absolute; left: 18mm; right: 18mm; bottom: 18mm; }
+.cover-contact { width: 100%; border-collapse: collapse; border-top: 0.6pt solid #d9d3c6; margin-bottom: 3mm; }
+.cover-contact td { padding: 3mm 4mm 3mm 0; vertical-align: top; width: 33.3%; }
+.cover-contact td span { display: block; font-size: 6.8pt; letter-spacing: 0.12em; text-transform: uppercase; color: #5f665d; margin-bottom: 0.6mm; }
+.cover-contact td strong { font-family: 'Poppins'; font-weight: 600; font-size: 9pt; color: #1b4332; }
+.cover-addr { font-size: 7.8pt; color: #5f665d; }
+.cover-note { font-size: 7.2pt; color: #7a8076; margin-top: 2mm; }
+
+/* ---------- terms ---------- */
+.tier { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 1mm 0 2mm; border: 0.6pt solid #dcd6c8; border-radius: 3mm; }
+.tier thead th {
+  background: #1b4332; color: #ffffff; font-family: 'Poppins'; font-weight: 600;
+  font-size: 7.4pt; letter-spacing: 0.07em; text-transform: uppercase;
+  text-align: left; padding: 3mm 4mm;
+}
+.tier th.num, .tier td.num { text-align: right; }
+.tier td { padding: 3.2mm 4mm; border-top: 0.5pt solid #e4ded1; font-size: 9.6pt; }
+.tier tr.hl td { background: #eef5ee; font-family: 'Poppins'; font-weight: 600; color: #1b5334; }
+.tier td em { font-style: normal; font-size: 7.6pt; color: #7a8076; display: block; }
+.tier.compact { margin-top: 3mm; }
+
+.tiny { font-size: 7.8pt; color: #7a8076; margin: 1.5mm 0 6mm; }
+
+.block-title { font-size: 11.5pt; font-weight: 600; margin: 6mm 0 3mm; color: #1b4332; }
+
+.notes { width: 100%; border-collapse: separate; border-spacing: 3mm; margin: 0 0 2mm; }
+.notes td.note {
+  width: 50%; vertical-align: top;
+  background: #fbfaf5; border: 0.5pt solid #e4ded1; border-radius: 3mm;
+  padding: 3.6mm 4mm;
+}
+.note strong { display: block; font-family: 'Poppins'; font-weight: 600; font-size: 9pt; color: #1b4332; margin-bottom: 1.2mm; }
+.note p { font-size: 8.4pt; line-height: 1.45; color: #46503f; }
+.note b { color: #1b5334; }
+
+/* ---------- photos ---------- */
+.photos { width: 100%; border-collapse: separate; border-spacing: 2.4mm 0; margin: 0 0 3mm; table-layout: fixed; }
+.photos td { vertical-align: top; }
+.photos img { width: 100%; height: auto; border-radius: 2mm; border: 0.5pt solid #e4ded1; }
+.photos .cap { font-family: 'Poppins'; font-weight: 500; font-size: 7pt; color: #5f665d; margin-top: 1.4mm; }
+
+/* ---------- rate tables ---------- */
+.rate { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 1mm; border-top: 0.8pt solid #1b4332; }
+.rate thead th {
+  font-family: 'Poppins'; font-weight: 600; font-size: 7pt; letter-spacing: 0.05em;
+  text-transform: uppercase; color: #2e7d4f;
+  background: #eef5ee; text-align: left; padding: 2.4mm 2.6mm; line-height: 1.3;
+  border-bottom: 0.5pt solid #d7e3d9;
+}
+.rate thead th small { display: block; font-family: 'Inter'; font-weight: 500; font-size: 6.5pt; letter-spacing: 0; text-transform: none; color: #5f665d; }
+.rate th.num, .rate td.num { text-align: right; }
+.rate td { padding: 2.2mm 2.6mm; border-bottom: 0.5pt solid #e4ded1; vertical-align: top; font-size: 8.8pt; }
+.rate tr.grp td { border-bottom: 0.6pt solid #d7e3d9; padding-top: 3.4mm; }
+.rate td.prod { font-family: 'Poppins'; font-weight: 600; font-size: 9.4pt; color: #1b4332; border-right: 0.5pt solid #e4ded1; }
+.rate td.prod span { display: block; font-family: 'Inter'; font-weight: 400; font-size: 7pt; color: #7a8076; margin-top: 0.8mm; }
+.rate td.var span { display: block; }
+.rate td.var em { font-style: normal; font-size: 7.2pt; color: #7a8076; }
+.rate td.money { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rate td.money.list { color: #46503f; }
+.rate td.money.best { font-weight: 700; color: #1b5334; }
+.rate td.ask { text-align: right; color: #7a8076; font-style: italic; font-size: 8pt; }
+.rate tr { break-inside: avoid; }
+
+.footnote { font-size: 7.6pt; color: #5f665d; margin-top: 3.5mm; line-height: 1.45; }
+.footnote b { color: #1b5334; }
+
+/* ---------- packaging ---------- */
+.pack { display: table; width: 100%; margin-bottom: 3mm; }
+.pack-photo { display: table-cell; width: 38%; vertical-align: top; padding-right: 6mm; }
+.pack-photo img { width: 100%; height: auto; border-radius: 2mm; border: 0.5pt solid #e4ded1; }
+.pack-side { display: table-cell; vertical-align: top; }
+.pack-side ul { list-style: none; }
+.pack-side li { font-size: 8.6pt; color: #46503f; padding: 1.6mm 0; border-bottom: 0.5pt solid #e4ded1; }
+.pack-side li b { color: #1b4332; font-family: 'Poppins'; font-weight: 600; }
+
+/* ---------- steps / order ---------- */
+.steps { width: 100%; border-collapse: separate; border-spacing: 3mm; margin: 0 0 2mm; table-layout: fixed; }
+.steps td.step { width: 50%; vertical-align: top; background: #fbfaf5; border: 0.5pt solid #e4ded1; border-radius: 3mm; padding: 4mm 4.4mm; }
+.steps .n {
+  display: inline-block; width: 7mm; height: 7mm; line-height: 7mm; text-align: center;
+  border-radius: 50%; background: #1b4332; color: #fff;
+  font-family: 'Poppins'; font-weight: 600; font-size: 8.4pt; margin-bottom: 2mm;
+}
+.steps strong { display: block; font-family: 'Poppins'; font-weight: 600; font-size: 9.6pt; color: #1b4332; margin-bottom: 1mm; }
+.steps p { font-size: 8.4pt; color: #46503f; line-height: 1.45; }
+
+.contact-band { display: table; width: 100%; background: #1b4332; color: #eef2ec; border-radius: 3mm; margin-top: 7mm; }
+.cb-left, .cb-right { display: table-cell; vertical-align: top; padding: 6mm; width: 50%; }
+.cb-left { border-right: 0.5pt solid #2f5a45; }
+.cb-kicker { font-family: 'Poppins'; font-weight: 600; font-size: 7pt; letter-spacing: 0.16em; text-transform: uppercase; color: #a8cbb6; }
+.cb-phone { font-family: 'Poppins'; font-weight: 700; font-size: 16pt; color: #ffffff; margin: 1mm 0 1.5mm; }
+.cb-line { font-size: 8pt; color: #c9dbd0; }
+.cb-right p { font-size: 8.2pt; color: #dce8e0; margin-bottom: 1.4mm; }
+.cb-right strong { color: #ffffff; font-size: 9pt; }
+
+.signoff { margin-top: 5mm; font-size: 7.2pt; color: #7a8076; text-align: center; }
+
+/* keep small blocks together */
+tr, .note, .step { break-inside: avoid; }

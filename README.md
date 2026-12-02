@@ -38,7 +38,11 @@ The old catalogue anchors still work: `products.html#paper-pencil`,
   then regenerate (currently `50`).
 - `images/` — shared product and machine photos. Keep the filenames stable;
   several are still placeholders (see `docs/STATUS.md`).
-- `penandpencil.pdf` — catalogue linked from the products pages.
+- `wholesale-catalogue.pdf` — printable wholesale rate card linked from the
+  "Get catalog" pill on `products.html` and every product page. It is generated
+  from `src/pdf/` with the live prices in `products.json`.
+- `penandpencil.pdf` — the machinery/export catalogue, still linked from
+  `machinery.html` and `export.html`.
 - `robots.txt`, `sitemap.xml` — search metadata; the sitemap lists the 12 public
   pages (everything except `404.html`), including the seven product details.
 - `src/partials/` — shared head, nav, footer, analytics and SVG blocks.
@@ -50,9 +54,13 @@ The old catalogue anchors still work: `products.html#paper-pencil`,
 - `src/config/products.json` — the single source of truth for product names,
   slugs, prices, MOQ, GST, images, summaries, specifications, details, FAQs,
   related products, the bulk-order seed options and the bulk packaging options.
+- `src/pdf/` — source HTML, print CSS, fonts and watermark artwork for
+  `wholesale-catalogue.pdf`.
 - `scripts/build.py` — regenerates the 13 HTML files from `src/` and
   `products.json`, including text, cards, quick views, bulk order rows and
   JSON-LD.
+- `scripts/build_catalogue.py` — builds `wholesale-catalogue.pdf` from
+  `src/pdf/` and the live prices in `products.json` (see below).
 - `scripts/check_consistency.py` — verifies shared blocks, canonicals, sitemap,
   product data, visible prices, the bulk order form and JSON-LD agree.
 - `docs/STATUS.md` — which copy of the site is live and how the surrounding
@@ -66,6 +74,7 @@ so changing a number is a one-line edit followed by:
 
 ```bash
 python3 scripts/build.py
+python3 scripts/build_catalogue.py   # keeps the wholesale PDF in sync
 ```
 
 Headline prices read `From ₹x onwards per …`; the small `onwards` label is
@@ -93,6 +102,37 @@ To add a product, add one object to `products.json`, add its build entry in
 and consistency check cover the rest. The bulk form picks up the new product
 automatically. Add `seed_options` for seed choices, or `bulk_options` for
 selectable packaging variants.
+
+## Wholesale catalogue PDF
+
+`wholesale-catalogue.pdf` is an A4, six-page printed rate card: cover, wholesale
+terms, paper pencils, paper pens, packaging, and how to order. The "Get catalog"
+pill on `products.html` and all seven product pages opens it in a new tab, where
+the browser's PDF viewer shows it and offers download/save.
+
+- Every price comes from `products.json`. Each line shows the list rate plus the
+  10% (20,000+ pcs) and 20% (50,000+ pcs) tiers, calculated on the total order
+  quantity across all products combined.
+- The cover states the issue date and the 14-day validity, filled in at build
+  time. The terms page covers the combined-quantity rule, 0% GST on pencils and
+  pens, 18% GST on packaging, the ₹550 pencil die valid up to 1,00,000 prints,
+  packaging design charges, MOQ 150 pcs per design and freight.
+- The supplied logo is used as a large, centred, faint watermark on every page.
+  `scripts/build_catalogue.py` derives the transparent watermark PNGs from
+  `src/pdf/logo.png`; edit that file to change the mark.
+- The PDF is not rebuilt by `build.py`. Run `scripts/build_catalogue.py` after
+  changing a price or the catalogue copy. It needs WeasyPrint, which is not a
+  site dependency:
+
+```bash
+python3 -m pip install --target /root/.pdfenv weasyprint
+python3 scripts/build_catalogue.py
+```
+
+The script adds `/root/.pdfenv` to `sys.path` when WeasyPrint is not installed
+globally. Fonts (Poppins, Inter) are bundled in `src/pdf/fonts/`, so the build
+does not need network access. `machinery.html`, `export.html` and
+`penandpencil.pdf` are deliberately unchanged.
 
 ## Working on the site
 

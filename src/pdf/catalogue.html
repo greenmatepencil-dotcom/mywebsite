@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GreenMate Pencils — Wholesale Product Catalogue</title>
+<meta name="author" content="GreenMate Pencils, Sivakasi">
+<meta name="description" content="Wholesale product catalogue and rate card: paper pencils, seed pencils, paper pens and packaging. Live website prices with 10% and 20% bulk discounts, GST and MOQ details.">
+<meta name="keywords" content="wholesale paper pencils, seed pencils, paper pens, pencil packaging, Sivakasi, bulk discount">
+<link rel="stylesheet" href="catalogue.css">
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <table class="cover-top">
+    <tr>
+      <td class="ct-logo"><img class="brand-logo" src="../../images/LOGO%20greenmate.png" alt="GreenMate Pencils logo"></td>
+      <td class="ct-text">
+        <div class="brand-name">GreenMate Pencils</div>
+        <div class="brand-sub">Sivakasi · Tamil Nadu · Since 2013</div>
+      </td>
+      <td class="ct-tag">Wholesale</td>
+    </tr>
+  </table>
+
+  <div class="cover-main">
+    <p class="kicker">Direct from the manufacturer</p>
+    <h1>Product<br>Catalogue</h1>
+    <p class="lede">Wood-free paper pencils, plantable seed pencils, recycled paper pens and packaging — with your logo, name or theme.</p>
+    <div class="validity">
+      <strong>Rates valid 14 days</strong>
+      <span>Issued {{ISSUE_DATE}} · Valid till {{VALID_UNTIL}}</span>
+    </div>
+  </div>
+
+  <div class="cover-foot">
+    <table class="cover-contact">
+      <tr>
+        <td><span>WhatsApp / Call</span><strong>+91 99943 93711</strong></td>
+        <td><span>Email</span><strong>hi@greenmatepencil.in</strong></td>
+        <td><span>Website</span><strong>www.greenmatepencil.in</strong></td>
+      </tr>
+    </table>
+    <p class="cover-addr">6/7212, Meenakshi Colony 1st Street, Naranapuram Road, Sivakasi, Tamil Nadu 626189</p>
+    <p class="cover-note">All prices in INR, exclusive of GST. Bulk discount applies to the total quantity of all products in one order.</p>
+  </div>
+</div>
+
+<!-- ============ TERMS ============ -->
+<section class="page">
+  <p class="eyebrow">Wholesale terms</p>
+  <h2>Buy more, pay less — on every product</h2>
+  <p class="lead">The discount is calculated on the total quantity of all products in one order — pencils, pens and packaging combined. It applies to the list rates on the following pages, before GST.</p>
+
+  <table class="tier">
+    <thead>
+      <tr><th>Total order quantity (all products combined)</th><th class="num">Discount</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>150 – 19,999 pcs</td><td class="num">List rate</td></tr>
+      <tr class="hl"><td>20,000 – 49,999 pcs</td><td class="num">10% off</td></tr>
+      <tr class="hl"><td>50,000 pcs and above</td><td class="num">20% off</td></tr>
+    </tbody>
+  </table>
+  <p class="tiny">Example: 30,000 pencils + pens in one order qualifies for 10% off every line. 60,000 pcs qualifies for 20% off.</p>
+
+  <h3 class="block-title">What is included</h3>
+  <table class="notes">
+    <tr>
+      <td class="note">
+        <strong>GST</strong>
+        <p>Paper pencils and paper pens attract <b>0% GST</b>. Packaging boxes attract <b>18% GST</b>. A GST invoice is provided with every order.</p>
+      </td>
+      <td class="note">
+        <strong>Pencil logo printing</strong>
+        <p>Die / screen charge <b>₹550 per die</b>, valid for up to <b>1,00,000 prints</b>. After that a new die is required (₹550 again).</p>
+      </td>
+    </tr>
+    <tr>
+      <td class="note">
+        <strong>Packaging boxes</strong>
+        <p>Box prices are for printing as listed. <b>Design charges are extra</b> and quoted with your artwork.</p>
+      </td>
+      <td class="note">
+        <strong>Minimum order</strong>
+        <p><b>150 pcs per design.</b> Smaller runs can be quoted with extra setup charges.</p>
+      </td>
+    </tr>
+    <tr>
+      <td class="note">
+        <strong>Delivery</strong>
+        <p>Packed in corrugated cartons. <b>Freight extra at actuals</b>, based on delivery pincode and weight. Export orders quoted separately.</p>
+      </td>
+      <td class="note">
+        <strong>Validity</strong>
+        <p>Rates are valid for <b>14 days</b> from the issue date on the cover. Confirm availability before planning a campaign.</p>
+      </td>
+    </tr>
+  </table>
+</section>
+
+<!-- ============ PENCILS ============ -->
+<section class="page">
+  <p class="eyebrow">01 · Paper pencils</p>
+  <h2>Paper pencils, from {{MIN_PENCIL}}</h2>
+  <p class="lead">Wood-free pencils rolled from recycled paper around a 2B graphite core. Plain, printed, seed and full-colour sticker options.</p>
+
+  {{PENCIL_PHOTOS}}
+
+  {{PENCIL_TABLE}}
+
+  <p class="footnote">Pencil logo or brand-name printing needs a one-time die: <b>₹550</b>, valid for up to <b>1,00,000 prints</b>. Re-die after that at ₹550. 0% GST on pencils.</p>
+</section>
+
+<!-- ============ PENS ============ -->
+<section class="page">
+  <p class="eyebrow">02 · Paper pens</p>
+  <h2>Recycled paper pens, from {{MIN_PEN}}</h2>
+  <p class="lead">Rolled paper barrels with a smooth ballpoint refill, plain or printed, including plantable seed paper pens for gifting.</p>
+
+  {{PEN_PHOTOS}}
+
+  {{PEN_TABLE}}
+
+  <p class="footnote">0% GST on paper pens. Logo printing and other refill colours quoted with your requirement.</p>
+</section>
+
+<!-- ============ PACKAGING ============ -->
+<section class="page">
+  <p class="eyebrow">03 · Packaging</p>
+  <h2>Recycled packaging</h2>
+  <p class="lead">Grey-board boxes and printed cards sized for pencils and pens. Plain or printed with your artwork.</p>
+
+  {{PACK_BLOCK}}
+
+  <p class="footnote">Packaging attracts <b>18% GST</b>. Box prices cover printing as listed; <b>design charges are extra</b> and quoted with your artwork.</p>
+</section>
+
+<!-- ============ ORDER ============ -->
+<section class="page">
+  <p class="eyebrow">How to order</p>
+  <h2>From enquiry to dispatch</h2>
+  <p class="lead">Send the product, quantity and delivery city. We confirm the specification, price and packing before production.</p>
+
+  <table class="steps">
+    <tr>
+      <td class="step"><span class="n">1</span><strong>Send your requirement</strong><p>Product, quantity, logo or artwork, and delivery pincode. WhatsApp is fastest.</p></td>
+      <td class="step"><span class="n">2</span><strong>Get a quote</strong><p>Price with the bulk discount, GST, freight and lead time — in writing.</p></td>
+    </tr>
+    <tr>
+      <td class="step"><span class="n">3</span><strong>Die &amp; printing</strong><p>For pencil logo printing, the ₹550 die covers up to 1,00,000 prints.</p></td>
+      <td class="step"><span class="n">4</span><strong>Dispatch</strong><p>Packed in cartons, with tracking shared on WhatsApp.</p></td>
+    </tr>
+  </table>
+
+  <h3 class="block-title">Bulk pricing at a glance</h3>
+  <table class="tier compact">
+    <tbody>
+      <tr><td>20,000 pcs and above <em>all products combined</em></td><td class="num">10% off</td></tr>
+      <tr><td>50,000 pcs and above <em>all products combined</em></td><td class="num">20% off</td></tr>
+    </tbody>
+  </table>
+
+  <div class="contact-band">
+    <div class="cb-left">
+      <p class="cb-kicker">Talk to us</p>
+      <p class="cb-phone">+91 99943 93711</p>
+      <p class="cb-line">WhatsApp and calls · 9 AM to 6 PM, except govt holidays</p>
+    </div>
+    <div class="cb-right">
+      <p><strong>hi@greenmatepencil.in</strong></p>
+      <p>www.greenmatepencil.in</p>
+      <p>6/7212, Meenakshi Colony 1st Street,<br>Naranapuram Road, Sivakasi,<br>Tamil Nadu 626189</p>
+    </div>
+  </div>
+
+  <p class="signoff">GreenMate Pencils · Paper pencils, seed pencils, paper pens and machinery · Made in Sivakasi</p>
+</section>
+
+</body>
+</html>

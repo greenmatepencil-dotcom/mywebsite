@@ -143,7 +143,7 @@ function trackGM(n,p){if(typeof gtag==='function')gtag('event',n,p||{});}
 document.addEventListener('DOMContentLoaded',function(){
  document.querySelectorAll('a[href*="wa.me"]').forEach(function(el){el.addEventListener('click',function(){trackGM('whatsapp_click',{link_url:this.href});});});
  document.querySelectorAll('a[href^="tel:"]').forEach(function(el){el.addEventListener('click',function(){trackGM('phone_click',{phone:this.getAttribute('href')});});});
- document.querySelectorAll('a[href$=".pdf"]').forEach(function(el){el.addEventListener('click',function(){trackGM('catalogue_download',{file:'penandpencil.pdf'});});});
+ document.querySelectorAll('a[href$=".pdf"]').forEach(function(el){el.addEventListener('click',function(){var f=this.getAttribute('href').split('/').pop().split('?')[0];trackGM('catalogue_download',{file:f});});});
  document.querySelectorAll('a[href="export.html"],a[href="/export.html"]').forEach(function(el){el.addEventListener('click',function(){trackGM('export_link_click');});});
  document.querySelectorAll('.inline-video').forEach(function(el){el.addEventListener('click',function(){trackGM('machine_video_play',{video_id:this.getAttribute('data-yt')||''});});});
  document.querySelectorAll('a[href*="instagram.com"],a[href*="facebook.com"],a[href*="youtube.com"]').forEach(function(el){el.addEventListener('click',function(){var h=this.href,p=h.indexOf('instagram')>-1?'instagram':(h.indexOf('facebook')>-1?'facebook':'youtube');trackGM('social_click',{platform:p});});});
@@ -163,7 +163,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header><div class="wrap nav">
-<a class="logo" href="index.html"><span class="logo-mark"><img src="images/LOGO%20greenmate.png?v=13" alt="GreenMate Pencils Sivakasi logo - Paper pencils and machinery manufacturer" width="16" height="16"></span><span>GreenMate Pencils</span></a>
+<a class="logo" href="index.html"><span class="logo-mark"><img src="images/LOGO%20greenmate.png?v=13" alt="GreenMate Pencils Logo" width="16" height="16"></span><span>GreenMate Pencils</span></a>
 <nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="products.html">Products</a><a href="machinery.html">Machinery</a><a href="export.html">Export</a><a href="contact.html">Contact</a><a class="nav-cta" href="contact.html#enquiry">Get a quote</a></nav>
 </div></header>
 
@@ -303,7 +303,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </main>
 
 <footer><div class="wrap">
-<div><a class="footer-logo" href="index.html"><img src="images/LOGO%20greenmate.png?v=13" alt="GreenMate Pencils Sivakasi logo - Paper pencils and machinery manufacturer" width="28" height="28"></a><strong>GreenMate Pencils</strong><br>Paper pencils, seed pencils, paper pens and machinery.<br>6/7212, Meenakshi Colony 1st Street,<br>Naranapuram Road, Sivakasi,<br>Tamil Nadu 626189</div>
+<div><a class="footer-logo" href="index.html"><img src="images/LOGO%20greenmate.png?v=13" alt="GreenMate Pencils Logo" width="28" height="28"></a><strong>GreenMate Pencils</strong><br>Paper pencils, seed pencils, paper pens and machinery.<br>6/7212, Meenakshi Colony 1st Street,<br>Naranapuram Road, Sivakasi,<br>Tamil Nadu 626189</div>
 <div><strong>Contact</strong><br>Phone / WhatsApp: <a href="tel:+919994393711">+91 99943 93711</a><br>Email: <a href="mailto:hi@greenmatepencil.in">hi@greenmatepencil.in</a><br>9 AM to 6 PM, except govt holidays</div>
 
 </div><div class="wrap copy">&copy; GreenMate Pencils, Sivakasi. All rights reserved.</div><div class="footer-nav"><a href="index.html">Home</a><a href="products.html">Products</a><a href="machinery.html">Machinery</a><a href="export.html">Export</a><a href="contact.html">Contact</a></div>

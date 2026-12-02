@@ -79,6 +79,31 @@ a GitHub push. Until then, edit only `mywebsite-current/`.
   generated pages, the 7 product records, visible prices, the bulk order form
   and their JSON-LD.
 
+## Wholesale catalogue PDF (2026-12-02)
+
+- New `wholesale-catalogue.pdf` (A4, 6 pages): cover, wholesale terms, paper
+  pencils, paper pens, packaging and how to order. The supplied logo is a large,
+  centred, faint watermark on every page; the cover uses a stronger version.
+- Prices are generated from `src/config/products.json`, not a separate rate
+  card. Each line shows the list rate and the 20,000+ (10% off) and 50,000+
+  (20% off) tiers. The discount applies to the combined quantity of all products
+  in one order, before GST.
+- Terms included: 0% GST on paper pencils and paper pens, 18% GST on packaging,
+  GST invoice with every order; ₹550 pencil logo die valid up to 1,00,000
+  prints then a new die; packaging design charges extra; MOQ 150 pcs per design;
+  freight at actuals; rates valid 14 days from the issue date printed on the
+  cover.
+- The "Get catalog" pill on `products.html` and all seven product detail pages
+  now opens `/wholesale-catalogue.pdf` in a new tab. `machinery.html`,
+  `export.html` and `penandpencil.pdf` are unchanged.
+- Sources: `src/pdf/catalogue.html`, `src/pdf/catalogue.css`,
+  `src/pdf/logo.png`, bundled Poppins/Inter fonts and
+  `scripts/build_catalogue.py`. The generated watermark PNGs are build outputs.
+  Run `python3 scripts/build_catalogue.py` after a price change; it needs
+  WeasyPrint in `/root/.pdfenv` (not a site dependency).
+- Analytics now reports the clicked PDF's real filename instead of always
+  `penandpencil.pdf`.
+
 ## Placeholder images
 
 Several JPGs in `images/` are byte-identical placeholders. Replace them in
