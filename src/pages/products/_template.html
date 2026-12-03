@@ -13,6 +13,7 @@
 {{GTAG_ASYNC}}
 {{ANALYTICS}}
 {{PRODUCT_BREADCRUMB_JSONLD}}
+{{PRODUCT_FAQ_JSONLD}}
 {{BODY_OPEN}}
 {{NAV}}
 <main id="main" data-product-slug="{{PRODUCT_SLUG}}">
@@ -25,7 +26,7 @@
 <h1>{{PRODUCT_H1}}</h1>
 <p class="product-summary">{{PRODUCT_SUMMARY}}</p>
 {{PRODUCT_PRICE_PANEL}}
-<p class="btns"><a class="btn btn-green" href="{{PRODUCT_WHATSAPP}}">Order on WhatsApp</a><a class="btn btn-ghost" href="tel:+919994393711">Call {{PRODUCT_PHONE}}</a></p>
+<p class="btns"><a class="btn btn-green" href="{{PRODUCT_WHATSAPP}}" data-product="{{PRODUCT_NAME}}">Order on WhatsApp</a><a class="btn btn-sun" href="{{PRODUCT_QUOTE_URL}}" data-gm="quote_click" data-product="{{PRODUCT_NAME}}">Get wholesale quote</a><a class="btn btn-ghost" href="tel:+919994393711">Call {{PRODUCT_PHONE}}</a></p>
 </div>
 </div>
 </div></section>
@@ -54,7 +55,7 @@
 <section class="band"><div class="wrap">
 <h2>Need a sample or a custom quote?</h2>
 <p>Send your product, quantity and delivery city. We will confirm the specification, price and packing.</p>
-<div class="btns" style="justify-content:center"><a class="btn btn-sun" href="{{PRODUCT_WHATSAPP}}">Ask on WhatsApp</a><a class="btn btn-line" href="/contact.html#enquiry">Send an enquiry</a><a class="btn btn-line" href="/wholesale-catalogue.pdf" target="_blank" rel="noopener">Get catalog</a></div>
+<div class="btns" style="justify-content:center"><a class="btn btn-sun" href="{{PRODUCT_QUOTE_URL}}" data-gm="quote_click" data-product="{{PRODUCT_NAME}}">Get a wholesale quote</a><a class="btn btn-line" href="{{PRODUCT_SAMPLE_URL}}" data-gm="sample_click" data-product="{{PRODUCT_NAME}}">Ask about a sample</a><a class="btn btn-line" href="{{PRODUCT_WHATSAPP}}" data-product="{{PRODUCT_NAME}}">Ask on WhatsApp</a><a class="btn btn-line" href="/wholesale-catalogue.pdf" target="_blank" rel="noopener">Get catalog</a></div>
 </div></section>
 </main>
 {{BULK_ORDER}}

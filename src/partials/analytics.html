@@ -5,7 +5,8 @@ gtag('js',new Date());
 gtag('config','G-D2NVKRMKTW');
 function trackGM(n,p){if(typeof gtag==='function')gtag('event',n,p||{});}
 document.addEventListener('DOMContentLoaded',function(){
- document.querySelectorAll('a[href*="wa.me"]').forEach(function(el){el.addEventListener('click',function(){trackGM('whatsapp_click',{link_url:this.href});});});
+ document.querySelectorAll('a[href*="wa.me"]').forEach(function(el){el.addEventListener('click',function(){trackGM('whatsapp_click',{link_url:this.href,product:this.getAttribute('data-product')||''});});});
+ document.querySelectorAll('[data-gm]').forEach(function(el){el.addEventListener('click',function(){trackGM(this.getAttribute('data-gm'),{product:this.getAttribute('data-product')||''});});});
  document.querySelectorAll('a[href^="tel:"]').forEach(function(el){el.addEventListener('click',function(){trackGM('phone_click',{phone:this.getAttribute('href')});});});
  document.querySelectorAll('a[href$=".pdf"]').forEach(function(el){el.addEventListener('click',function(){var f=this.getAttribute('href').split('/').pop().split('?')[0];trackGM('catalogue_download',{file:f});});});
  document.querySelectorAll('a[href="export.html"],a[href="/export.html"]').forEach(function(el){el.addEventListener('click',function(){trackGM('export_link_click');});});

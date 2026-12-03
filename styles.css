@@ -1065,6 +1065,14 @@ form .btn {
   margin-top: 10px;
 }
 
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 details {
   border-bottom: 1px solid var(--line);
   padding: 16px 0;

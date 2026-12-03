@@ -30,6 +30,12 @@ BLOCKS = [
 
 cfg = json.loads((SRC / "config" / "build.json").read_text(encoding="utf-8"))
 catalogue = json.loads((SRC / "config" / "products.json").read_text(encoding="utf-8"))
+integrations_path = SRC / "config" / "integrations.json"
+integrations = (
+    json.loads(integrations_path.read_text(encoding="utf-8"))
+    if integrations_path.exists()
+    else {}
+)
 PRODUCTS = catalogue["products"]
 PRODUCT_BY_SLUG = {product["slug"]: product for product in PRODUCTS}
 MOQ = catalogue["moq"]
@@ -593,6 +599,27 @@ def render_breadcrumb_jsonld(product):
     return f'<script type="application/ld+json">\n{json.dumps(data, ensure_ascii=False, indent=2)}\n</script>'
 
 
+def render_faq_jsonld(product):
+    data = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": item["q"],
+                "acceptedAnswer": {"@type": "Answer", "text": item["a"]},
+            }
+            for item in product["faq"]
+        ],
+    }
+    return f'<script type="application/ld+json">\n{json.dumps(data, ensure_ascii=False, indent=2)}\n</script>'
+
+
+def contact_url(product, sample=False):
+    suffix = "&sample=1" if sample else ""
+    return f"/contact.html?product={product['slug']}{suffix}#enquiry"
+
+
 def product_tokens(product):
     main = product["images"][0]
     price = from_price(product)
@@ -603,6 +630,9 @@ def product_tokens(product):
         "PRODUCT_OG_IMAGE": image_url(main["src"]),
         "PRODUCT_JSONLD": render_product_jsonld(product),
         "PRODUCT_BREADCRUMB_JSONLD": render_breadcrumb_jsonld(product),
+        "PRODUCT_FAQ_JSONLD": render_faq_jsonld(product),
+        "PRODUCT_QUOTE_URL": esc(contact_url(product)),
+        "PRODUCT_SAMPLE_URL": esc(contact_url(product, sample=True)),
         "PRODUCT_SLUG": esc(product["slug"]),
         "PRODUCT_NAME": esc(product["name"]),
         "PRODUCT_H1": esc(product["h1"]),
@@ -627,6 +657,23 @@ def product_tokens(product):
         "PRODUCT_PRICE_UNIT": esc(product["from_unit"]),
         "PRODUCT_IMAGE_ALT": esc(main["alt"]),
         "BULK_ORDER": render_bulk_order(),
+    }
+
+
+def contact_tokens():
+    options = ['<option value="">Select a product</option>']
+    options += [
+        f'<option value="{esc(product["slug"])}">{esc(product["name"])}</option>'
+        for product in PRODUCTS
+    ]
+    options += [
+        '<option value="machine">Paper pencil making machine</option>',
+        '<option value="raw-materials">Raw materials</option>',
+        '<option value="other">Other / not sure</option>',
+    ]
+    return {
+        "CONTACT_PRODUCT_OPTIONS": "".join(options),
+        "ENQUIRY_ENDPOINT_JS": json.dumps(integrations.get("enquiry_endpoint", "")),
     }
 
 
@@ -680,6 +727,8 @@ def build_page(page):
         tokens = product_tokens(PRODUCT_BY_SLUG[slug])
     elif page == "products.html":
         tokens = catalogue_tokens()
+    elif page == "contact.html":
+        tokens = contact_tokens()
     for key in sorted(tokens, key=len, reverse=True):
         out = out.replace("{{" + key + "}}", tokens[key])
 

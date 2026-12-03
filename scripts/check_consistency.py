@@ -143,6 +143,8 @@ for product in PRODUCTS:
     slug = product["slug"]
     check(where, slug.islower() and re.fullmatch(r"[a-z0-9-]+", slug) is not None,
           "slug should be lowercase letters, digits and hyphens")
+    check(where, product["h1"] != product["name"] and len(product["h1"]) > len(product["name"]),
+          "H1 should be a buyer-intent phrase, not just the product name")
     check(where, product["group"] in groups, f"unknown group {product['group']}")
     check(where, bool(product["images"]), "at least one image is required")
     for image in product["images"]:
@@ -331,6 +333,10 @@ for page, slug in PRODUCT_PAGES.items():
           "visible GST note is missing")
     check(page, f'href="{escape("https://wa.me/" + catalogue["whatsapp"] + "?text=" + quote(wa_message(product), safe=""), quote=True)}"' in html,
           "product WhatsApp link is missing or has the wrong message")
+    check(page, f'/contact.html?product={slug}#enquiry' in html,
+          "product quote link is missing")
+    check(page, f'/contact.html?product={slug}&amp;sample=1#enquiry' in html,
+          "product sample link is missing")
 
     for row in product["price_rows"]:
         check(page, escape(row["label"], quote=True) in html,
@@ -383,6 +389,16 @@ for page, slug in PRODUCT_PAGES.items():
         urls = [item.get("item") for item in breadcrumb_ld.get("itemListElement", [])]
         check(page, urls == [f"{SITE}/", f"{SITE}/products.html", page_url(page)],
               "BreadcrumbList URLs do not match the page")
+
+    faq_ld = find_type(blocks, "FAQPage")
+    check(page, faq_ld is not None, "FAQPage JSON-LD is missing")
+    if faq_ld is not None:
+        questions = [item.get("name") for item in faq_ld.get("mainEntity", [])]
+        check(page, questions == [item["q"] for item in product["faq"]],
+              "FAQPage questions do not match the product FAQs")
+        answers = [item.get("acceptedAnswer", {}).get("text") for item in faq_ld.get("mainEntity", [])]
+        check(page, answers == [item["a"] for item in product["faq"]],
+              "FAQPage answers do not match the product FAQs")
 
 # ---------------------------------------------------------------------------
 # Catalogue cards, quick views and ItemList schema
@@ -525,6 +541,34 @@ if catalogue_path.exists():
               "bulk order form should only appear on the catalogue and product pages")
         check(page, 'class="bulk-fab"' not in page_html,
               "bulk order button should only appear on the catalogue and product pages")
+
+# ---------------------------------------------------------------------------
+# Contact form, enquiry capture and the /product.html redirect
+# ---------------------------------------------------------------------------
+contact_path = ROOT / "contact.html"
+if contact_path.exists():
+    html = contact_path.read_text(encoding="utf-8")
+    for needle, label in (
+        ('id="qty"', "quantity field"),
+        ('name="company"', "spam trap"),
+        ('id="enquiryStatus"', "status message"),
+        ("enquiryData(", "enquiry payload"),
+        ("saveEnquiry(", "sheet save call"),
+        ("generate_lead", "GA4 lead event"),
+    ):
+        check("contact.html", needle in html, f"contact form is missing its {label}")
+    check("contact.html", "{{" not in html, "contact page has an unresolved placeholder")
+
+redirect_path = ROOT / "product.html"
+check("product.html", redirect_path.exists(), "the /product.html redirect page is missing")
+if redirect_path.exists():
+    html = redirect_path.read_text(encoding="utf-8")
+    check("product.html", 'name="robots" content="noindex' in html,
+          "the redirect page should be noindex")
+    check("product.html", 'http-equiv="refresh"' in html,
+          "the redirect page needs a meta refresh")
+    check("product.html", 'href="https://www.greenmatepencil.in/products.html"' in html,
+          "the redirect page needs a canonical products URL")
 
 # ---------------------------------------------------------------------------
 # Generated output

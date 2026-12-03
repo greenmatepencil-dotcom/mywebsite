@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=50">
+<link rel="stylesheet" href="styles.css?v=51">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -74,7 +74,8 @@ gtag('js',new Date());
 gtag('config','G-D2NVKRMKTW');
 function trackGM(n,p){if(typeof gtag==='function')gtag('event',n,p||{});}
 document.addEventListener('DOMContentLoaded',function(){
- document.querySelectorAll('a[href*="wa.me"]').forEach(function(el){el.addEventListener('click',function(){trackGM('whatsapp_click',{link_url:this.href});});});
+ document.querySelectorAll('a[href*="wa.me"]').forEach(function(el){el.addEventListener('click',function(){trackGM('whatsapp_click',{link_url:this.href,product:this.getAttribute('data-product')||''});});});
+ document.querySelectorAll('[data-gm]').forEach(function(el){el.addEventListener('click',function(){trackGM(this.getAttribute('data-gm'),{product:this.getAttribute('data-product')||''});});});
  document.querySelectorAll('a[href^="tel:"]').forEach(function(el){el.addEventListener('click',function(){trackGM('phone_click',{phone:this.getAttribute('href')});});});
  document.querySelectorAll('a[href$=".pdf"]').forEach(function(el){el.addEventListener('click',function(){var f=this.getAttribute('href').split('/').pop().split('?')[0];trackGM('catalogue_download',{file:f});});});
  document.querySelectorAll('a[href="export.html"],a[href="/export.html"]').forEach(function(el){el.addEventListener('click',function(){trackGM('export_link_click');});});
@@ -120,15 +121,18 @@ document.addEventListener('DOMContentLoaded',function(){
 </div>
 <form id="enquiry">
 <h2>Send an enquiry</h2>
-<label for="n">Your name</label><input id="n" name="name" autocomplete="name" required>
-<label for="e">Email address</label><input id="e" name="email" type="email" autocomplete="email" required>
-<label for="p">Phone / WhatsApp number</label><input id="p" name="phone" type="tel" autocomplete="tel" required>
+<p class="note">Fields marked * are required. We reply within one working day.</p>
+<label for="n">Your name *</label><input id="n" name="name" autocomplete="name" required>
+<label for="p">Phone / WhatsApp number *</label><input id="p" name="phone" type="tel" autocomplete="tel" required>
+<label for="e">Email address *</label><input id="e" name="email" type="email" autocomplete="email" required>
 <label for="c">Country</label><input id="c" name="country" autocomplete="country-name" placeholder="e.g. Kenya, Germany, Sri Lanka">
-<label for="pr">I am interested in</label>
-<select id="pr" name="product"><option value="pencil">Newspaper pencil</option><option>Seed pencil</option><option>Coloured pencil</option><option>White upcycled pencil</option><option>Custom logo pencil</option><option>Paper pen</option><option value="machine">Paper pencil making machine</option><option>Raw materials</option></select>
-<label for="q">Quantity and details</label><textarea id="q" name="details" rows="4" placeholder="For pencils: quantity, size, logo and delivery city. For machines: daily output, power supply and floor area."></textarea>
+<label for="pr">I am interested in *</label>
+<select id="pr" name="product" required><option value="">Select a product</option><option value="paper-pencil">Paper pencil</option><option value="newspaper-pencil">Newspaper pencil</option><option value="seed-pencil">Seed pencil</option><option value="sticker-pencil">Sticker pencil</option><option value="paper-pen">Paper pen</option><option value="seed-paper-pen">Seed paper pen</option><option value="pencil-packaging-box">Pencil packaging box</option><option value="machine">Paper pencil making machine</option><option value="raw-materials">Raw materials</option><option value="other">Other / not sure</option></select>
+<label for="qty">Quantity</label><input id="qty" name="quantity" placeholder="e.g. 500 pencils, 1 machine">
+<label for="q">Details</label><textarea id="q" name="details" rows="4" placeholder="For pencils: size, colours, logo and delivery city. For machines: daily output, power supply and floor area."></textarea>
+<div class="hp" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" tabindex="-1" autocomplete="off"></div>
 <div class="btns"><button class="btn btn-green" type="submit">Send on WhatsApp</button><button class="btn btn-ghost" type="button" id="emailBtn">Send by email</button></div>
-<p class="note">WhatsApp opens with your message ready to send. Email opens your mail app. We reply within one working day.</p>
+<p class="note">Your enquiry is saved for our team, then WhatsApp or your mail app opens with the message ready to send. We reply within one working day.</p>
 <p class="note" id="enquiryStatus" role="status" aria-live="polite"></p>
 <p class="note"><a id="enquiryFallback" href="#" hidden>Open the message manually ↗</a></p>
 </form>
@@ -143,41 +147,109 @@ document.addEventListener('DOMContentLoaded',function(){
 <div class="gwrap follow-wrap"><strong>Find GreenMate online</strong><div class="follow-links"><a href="https://maps.app.goo.gl/Keg3xTbcQyRVoyA96?g_st=ac" target="_blank" rel="noopener" aria-label="Google reviews" title="Google reviews"><span class="ico ico-g" aria-hidden="true">G</span></a><a href="https://wa.me/919994393711" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"><span class="ico ico-w" aria-hidden="true">W</span></a><a href="https://www.instagram.com/greenmatepencil/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><span class="ico ico-ig" aria-hidden="true">IG</span></a><a href="https://www.facebook.com/greenmatepencilindustry" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><span class="ico ico-fb" aria-hidden="true">f</span></a><a href="https://m.youtube.com/@greenmatepencil" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><span class="ico ico-yt" aria-hidden="true">▶</span></a></div></div></footer>
 <a class="wa" href="https://wa.me/919994393711" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M12.04 2C6.5 2 2 6.5 2 12.04c0 1.77.46 3.5 1.34 5.02L2 22l5.1-1.34a9.98 9.98 0 0 0 4.94 1.38c5.54 0 10-4.46 10-10S17.58 2 12.04 2zm0 18.2c-1.5 0-2.96-.4-4.25-1.17l-.3-.18-3.04.8.82-2.97-.2-.31A8.16 8.16 0 0 1 3.9 12.04c0-4.5 3.66-8.15 8.14-8.15 2.18 0 4.22.85 5.76 2.39a8.1 8.1 0 0 1 2.39 5.76c0 4.49-3.65 8.16-8.15 8.16zm4.48-6.1c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.48-.4-.42-.54-.42h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.1.16 1.52.1.46-.07 1.44-.59 1.64-1.16.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.46-.28z"/></svg></a>
 <script>
-var t=new URLSearchParams(location.search).get('type');
-if(t==='machine'){document.getElementById('pr').value='machine';}
-function enquiryMessage(){
-  var sel=document.getElementById('pr'), label=sel.options[sel.selectedIndex].text;
-  return 'Hello GreenMate Pencils, I have an enquiry.\nName: '+document.getElementById('n').value+
-    '\nEmail: '+document.getElementById('e').value+
-    '\nPhone: '+document.getElementById('p').value+
-    '\nCountry: '+document.getElementById('c').value+
-    '\nInterested in: '+label+
-    '\nDetails: '+document.getElementById('q').value;
-}
+(function(){
+var ENDPOINT="";
+var form=document.getElementById('enquiry');
+var sel=document.getElementById('pr');
 var enquiryStatus=document.getElementById('enquiryStatus');
 var enquiryFallback=document.getElementById('enquiryFallback');
+var params=new URLSearchParams(location.search);
+var wanted=params.get('product')||(params.get('type')==='machine'?'machine':'');
+var sampleRequested=params.get('sample')==='1';
+if(wanted){
+  Array.prototype.forEach.call(sel.options,function(option){
+    if(option.value===wanted){sel.value=wanted;}
+  });
+}
+if(sampleRequested){
+  document.getElementById('q').value='Sample request: ';
+  enquiryStatus.textContent='Sample request selected. Tell us the quantity and delivery country.';
+}
+if(wanted==='machine'||params.get('type')==='machine'){
+  document.getElementById('q').setAttribute('placeholder','For machines: daily output, power supply, floor area and delivery country.');
+}
+function productLabel(){
+  var option=sel.options[sel.selectedIndex];
+  return option?option.text:'';
+}
+function enquiryMessage(){
+  var lines=['Hello GreenMate Pencils, I have an enquiry.',
+    'Name: '+document.getElementById('n').value,
+    'Phone / WhatsApp: '+document.getElementById('p').value,
+    'Email: '+document.getElementById('e').value,
+    'Country: '+document.getElementById('c').value,
+    'Interested in: '+(sel.value?productLabel():'Not selected'),
+    'Quantity: '+document.getElementById('qty').value,
+    'Details: '+document.getElementById('q').value];
+  if(sampleRequested){lines.push('Sample request: yes');}
+  return lines.join('\n');
+}
+function enquiryData(method){
+  return {
+    id:'GM-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),
+    name:document.getElementById('n').value,
+    phone:document.getElementById('p').value,
+    email:document.getElementById('e').value,
+    country:document.getElementById('c').value,
+    product:sel.value?productLabel():'',
+    product_slug:sel.value,
+    quantity:document.getElementById('qty').value,
+    details:document.getElementById('q').value,
+    sample:sampleRequested?'yes':'no',
+    method:method,
+    page:location.pathname+location.search,
+    referrer:document.referrer,
+    company:document.getElementById('company').value
+  };
+}
+function saveEnquiry(data){
+  if(!ENDPOINT){return false;}
+  if(data.details&&data.details.length>1200){
+    data.details=data.details.slice(0,1200)+'…';
+  }
+  var query=new URLSearchParams();
+  Object.keys(data).forEach(function(key){query.set(key,data[key]||'');});
+  query.set('_',String(Date.now()));
+  try{
+    fetch(ENDPOINT+(ENDPOINT.indexOf('?')>-1?'&':'?')+query.toString(),{
+      method:'GET',mode:'no-cors',cache:'no-store',keepalive:true
+    });
+    return true;
+  }catch(err){return false;}
+}
+function openUrl(url){
+  var a=document.createElement('a');
+  a.href=url;a.target='_blank';a.rel='noopener';
+  document.body.appendChild(a);a.click();a.remove();
+}
 function showEnquiryFallback(url,label){
   enquiryFallback.href=url;
   enquiryFallback.textContent=label;
   enquiryFallback.hidden=false;
 }
-document.getElementById('enquiry').addEventListener('submit',function(ev){
+form.addEventListener('submit',function(ev){
   ev.preventDefault();
+  var data=enquiryData('whatsapp');
+  saveEnquiry(data);
+  trackGM('enquiry_submit',{method:'whatsapp',product:data.product,quantity:data.quantity,sample:data.sample});
+  trackGM('generate_lead',{method:'whatsapp',product:data.product});
   var url='https://wa.me/919994393711?text='+encodeURIComponent(enquiryMessage());
-  trackGM('enquiry_submit',{method:'whatsapp'});
-  var a=document.createElement('a');
-  a.href=url; a.target='_blank'; a.rel='noopener';
-  document.body.appendChild(a); a.click(); a.remove();
+  openUrl(url);
   enquiryStatus.textContent='Opening WhatsApp… If nothing happens, use the link below.';
   showEnquiryFallback(url,'Open WhatsApp chat ↗');
 });
 document.getElementById('emailBtn').addEventListener('click',function(){
+  if(!form.reportValidity()){return;}
+  var data=enquiryData('email');
+  saveEnquiry(data);
+  trackGM('enquiry_submit',{method:'email',product:data.product,quantity:data.quantity,sample:data.sample});
+  trackGM('generate_lead',{method:'email',product:data.product});
   var url='mailto:hi@greenmatepencil.in?subject='+encodeURIComponent('Enquiry - GreenMate Pencils')+'&body='+encodeURIComponent(enquiryMessage());
-  trackGM('enquiry_submit',{method:'email'});
   enquiryStatus.textContent='Opening your mail app… If nothing happens, use the link below.';
   showEnquiryFallback(url,'Open email draft ↗');
   window.location.href=url;
 });
+})();
 </script>
 </body>
 </html>

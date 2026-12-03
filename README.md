@@ -2,8 +2,9 @@
 
 Static site deployed with GitHub Pages at https://www.greenmatepencil.in.
 The `CNAME` file in this directory binds that domain. There is no framework or
-backend: Pages serves the HTML files in this directory. All 13 HTML pages are
-generated from `src/`; commit both the sources and the generated output.
+backend: Pages serves the HTML files in this directory. All 13 generated HTML
+pages come from `src/`; commit both the sources and the generated output. The
+hand-written `product.html` is a small noindex redirect to `products.html`.
 
 ## Pages
 
@@ -15,8 +16,10 @@ generated from `src/`; commit both the sources and the generated output.
   floating bulk order form.
 - `machinery.html` — machines, specs and inline YouTube demos.
 - `export.html` — export information and buyer FAQ.
-- `contact.html` — enquiry form; opens WhatsApp or the visitor's mail app.
+- `contact.html` — enquiry form; saves the enquiry to Google Sheets through an
+  Apps Script Web App, then opens WhatsApp or the visitor's mail app.
 - `404.html` — custom error page.
+- `product.html` — noindex redirect for the old `/product.html` URL.
 
 Product detail pages:
 
@@ -35,7 +38,7 @@ The old catalogue anchors still work: `products.html#paper-pencil`,
 
 - `styles.css` — the single shared stylesheet. Every page loads it as
   `styles.css?v=N`; bump `N` once in `src/config/build.json` when CSS changes,
-  then regenerate (currently `50`).
+  then regenerate (currently `51`).
 - `images/` — shared product and machine photos. Keep the filenames stable;
   several are still placeholders (see `docs/STATUS.md`).
 - `wholesale-catalogue.pdf` — printable wholesale rate card linked from the
@@ -57,6 +60,10 @@ The old catalogue anchors still work: `products.html#paper-pencil`,
 - `src/config/products.json` — the single source of truth for product names,
   slugs, prices, MOQ, GST, images, summaries, specifications, details, FAQs,
   related products, the bulk-order seed options and the bulk packaging options.
+- `src/config/integrations.json` — the Google Apps Script Web App URL that saves
+  enquiries (`enquiry_endpoint`) and the alert email. See
+  [`docs/google-sheet-setup.md`](docs/google-sheet-setup.md) and
+  [`docs/google-apps-script.gs`](docs/google-apps-script.gs).
 - `src/pdf/` — source HTML, print CSS, fonts and watermark artwork for
   `wholesale-catalogue.pdf`.
 - `scripts/build.py` — regenerates the 13 HTML files from `src/` and
@@ -68,7 +75,8 @@ The old catalogue anchors still work: `products.html#paper-pencil`,
   that PDF every Monday and when product prices or `src/pdf/` change, so the
   website and the printed 14-day validity never drift apart.
 - `scripts/check_consistency.py` — verifies shared blocks, canonicals, sitemap,
-  product data, visible prices, the bulk order form and JSON-LD agree.
+  product data, visible prices, the bulk order form, FAQ schema, the enquiry
+  form and JSON-LD agree.
 - `docs/STATUS.md` — which copy of the site is live and how the surrounding
   workspace is organised.
 
@@ -198,7 +206,11 @@ repeated head/nav/analytics blocks are in sync, that the sitemap is complete,
 and that every visible product price and GST label matches its JSON-LD.
 
 External services: GA4 (`G-D2NVKRMKTW`), Google Maps reviews iframe,
-`youtube-nocookie.com` embeds, Google Fonts. Enquiries open `wa.me` or `mailto:`;
-there is no cart, checkout, wishlist or server-side form handling.
+`youtube-nocookie.com` embeds, Google Fonts, and a Google Apps Script Web App
+that appends enquiries to the private **GreenMate Website Enquiries** sheet.
+Enquiries still open `wa.me` or `mailto:`; there is no cart, checkout, wishlist
+or other server-side form handling. The form saves the row first, then opens
+WhatsApp/email; if the Sheet is unreachable the visitor can still send the
+message.
 
 See `docs/STATUS.md` for the placeholder-image list and workspace history.

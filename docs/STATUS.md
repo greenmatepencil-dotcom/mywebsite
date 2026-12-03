@@ -276,3 +276,26 @@ Placeholder groups:
   stays on the rolling machine photo.
 - `images/LOGO greenmate.png` is the real logo; leave the `?v=13` query string
   alone unless the logo itself changes.
+
+## Enquiry capture and search fixes (2026-12-03)
+
+- The contact form now builds a structured enquiry (name, phone, email, country,
+  product, quantity, details, sample flag, source page, method and a unique
+  reference) and sends it to a Google Apps Script Web App before opening
+  WhatsApp or the mail app. The endpoint lives in
+  `src/config/integrations.json`; until it is filled, the form still works but
+  no row is saved. Setup: `docs/google-sheet-setup.md`, script:
+  `docs/google-apps-script.gs`.
+- The form has a hidden spam trap, a separate quantity field, a product picker
+  generated from `products.json`, and pre-selects the product from
+  `contact.html?product=<slug>` (also `?sample=1` for sample requests).
+- Product pages now offer **Get wholesale quote** and **Ask about a sample**
+  links that carry the product into the form. Clicks and submissions send
+  `quote_click`, `sample_click`, `enquiry_submit` and `generate_lead` to GA4
+  with the product name.
+- Product H1s are now buyer-intent phrases instead of the bare product name,
+  and each product page emits `FAQPage` JSON-LD from its existing FAQs.
+- `product.html` is a small `noindex` redirect to `products.html` for the bad
+  URL that appeared in GA4.
+- Search Console verification is still outstanding; the 12-URL sitemap is ready
+  to submit once the property is verified.
