@@ -1,6 +1,9 @@
 /**
  * GreenMate Pencils - website enquiry -> Google Sheet
  *
+ * NOT USED BY THE LIVE SITE. The site now posts to a Google Form (see
+ * docs/google-sheet-setup.md). This Apps Script version is kept for reference.
+ *
  * One-time setup:
  *   1. Create a Google Sheet named "GreenMate Website Enquiries".
  *   2. In that Sheet open Extensions > Apps Script and paste this file.

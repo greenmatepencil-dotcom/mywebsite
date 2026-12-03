@@ -105,7 +105,8 @@
 {{FOOTER}}
 <script>
 (function(){
-var ENDPOINT={{ENQUIRY_ENDPOINT_JS}};
+var FORM_ACTION={{ENQUIRY_FORM_ACTION_JS}};
+var FORM_FIELDS={{ENQUIRY_FORM_FIELDS_JS}};
 var form=document.getElementById('enquiry');
 var sel=document.getElementById('pr');
 var enquiryStatus=document.getElementById('enquiryStatus');
@@ -160,16 +161,32 @@ function enquiryData(method){
   };
 }
 function saveEnquiry(data){
-  if(!ENDPOINT){return false;}
-  if(data.details&&data.details.length>1200){
-    data.details=data.details.slice(0,1200)+'…';
+  if(!FORM_ACTION||data.company){return false;}
+  var body=new URLSearchParams();
+  function put(key,value){
+    if(FORM_FIELDS[key]){body.set(FORM_FIELDS[key],value||'');}
   }
-  var query=new URLSearchParams();
-  Object.keys(data).forEach(function(key){query.set(key,data[key]||'');});
-  query.set('_',String(Date.now()));
+  var details=data.details||'';
+  var meta=[];
+  if(data.sample==='yes'){meta.push('Sample request: yes');}
+  meta.push('Page: '+data.page);
+  meta.push('Sent via: '+data.method);
+  meta.push('Reference: '+data.id);
+  if(data.referrer){meta.push('Referrer: '+data.referrer);}
+  details=(details?details+'\n\n':'')+meta.join('\n');
+  if(details.length>1800){details=details.slice(0,1800)+'…';}
+  put('name',data.name);
+  put('phone',data.phone);
+  put('email',data.email);
+  put('country',data.country);
+  put('product',data.product);
+  put('quantity',data.quantity);
+  put('details',details);
   try{
-    fetch(ENDPOINT+(ENDPOINT.indexOf('?')>-1?'&':'?')+query.toString(),{
-      method:'GET',mode:'no-cors',cache:'no-store',keepalive:true
+    fetch(FORM_ACTION,{
+      method:'POST',mode:'no-cors',cache:'no-store',keepalive:true,
+      headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+      body:body.toString()
     });
     return true;
   }catch(err){return false;}

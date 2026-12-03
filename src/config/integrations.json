@@ -1,4 +1,13 @@
 {
-  "enquiry_endpoint": "",
+  "enquiry_form_action": "https://docs.google.com/forms/d/e/1FAIpQLSdG0-oqsArQrsvPLLmZP1Fwisb7A6y2JyDUEU41itZZz-bhbQ/formResponse",
+  "enquiry_form_fields": {
+    "name": "entry.1043874286",
+    "phone": "entry.1727503984",
+    "email": "entry.338673741",
+    "country": "entry.1000961373",
+    "product": "entry.1395406097",
+    "quantity": "entry.1102724185",
+    "details": "entry.302295379"
+  },
   "enquiry_notify_email": "hi@greenmatepencil.in"
 }

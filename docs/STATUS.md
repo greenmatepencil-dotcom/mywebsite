@@ -279,13 +279,17 @@ Placeholder groups:
 
 ## Enquiry capture and search fixes (2026-12-03)
 
-- The contact form now builds a structured enquiry (name, phone, email, country,
+- The contact form builds a structured enquiry (name, phone, email, country,
   product, quantity, details, sample flag, source page, method and a unique
-  reference) and sends it to a Google Apps Script Web App before opening
-  WhatsApp or the mail app. The endpoint lives in
-  `src/config/integrations.json`; until it is filled, the form still works but
-  no row is saved. Setup: `docs/google-sheet-setup.md`, script:
-  `docs/google-apps-script.gs`.
+  reference) and posts it to a Google Form linked to the private
+  **greenmatepencil crm** sheet before opening WhatsApp or the mail app. The
+  form action and `entry.*` field IDs live in `src/config/integrations.json`;
+  the extra context (sample flag, page, method, reference) is appended to the
+  Details answer. Setup: `docs/google-sheet-setup.md`.
+- The form POST is fire-and-forget (`mode: no-cors`, `keepalive`), so the
+  WhatsApp/email hand-off is never blocked by Google, and the visitor can still
+  send the message if the Form is unreachable. The hidden spam trap is checked
+  in the browser before the POST.
 - The form has a hidden spam trap, a separate quantity field, a product picker
   generated from `products.json`, and pre-selects the product from
   `contact.html?product=<slug>` (also `?sample=1` for sample requests).

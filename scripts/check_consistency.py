@@ -554,6 +554,8 @@ if contact_path.exists():
         ('id="enquiryStatus"', "status message"),
         ("enquiryData(", "enquiry payload"),
         ("saveEnquiry(", "sheet save call"),
+        ("formResponse", "Google Form response endpoint"),
+        ("entry.", "Google Form field map"),
         ("generate_lead", "GA4 lead event"),
     ):
         check("contact.html", needle in html, f"contact form is missing its {label}")

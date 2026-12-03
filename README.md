@@ -16,8 +16,9 @@ hand-written `product.html` is a small noindex redirect to `products.html`.
   floating bulk order form.
 - `machinery.html` — machines, specs and inline YouTube demos.
 - `export.html` — export information and buyer FAQ.
-- `contact.html` — enquiry form; saves the enquiry to Google Sheets through an
-  Apps Script Web App, then opens WhatsApp or the visitor's mail app.
+- `contact.html` — enquiry form; posts the enquiry to a Google Form that is
+  linked to a private Google Sheet, then opens WhatsApp or the visitor's mail
+  app.
 - `404.html` — custom error page.
 - `product.html` — noindex redirect for the old `/product.html` URL.
 
@@ -60,10 +61,11 @@ The old catalogue anchors still work: `products.html#paper-pencil`,
 - `src/config/products.json` — the single source of truth for product names,
   slugs, prices, MOQ, GST, images, summaries, specifications, details, FAQs,
   related products, the bulk-order seed options and the bulk packaging options.
-- `src/config/integrations.json` — the Google Apps Script Web App URL that saves
-  enquiries (`enquiry_endpoint`) and the alert email. See
-  [`docs/google-sheet-setup.md`](docs/google-sheet-setup.md) and
-  [`docs/google-apps-script.gs`](docs/google-apps-script.gs).
+- `src/config/integrations.json` — the Google Form `formResponse` action and the
+  `entry.*` field IDs that save enquiries, plus the alert email. See
+  [`docs/google-sheet-setup.md`](docs/google-sheet-setup.md). The older
+  Apps Script version is kept in `docs/google-apps-script.gs` for reference only;
+  the live site does not use it.
 - `src/pdf/` — source HTML, print CSS, fonts and watermark artwork for
   `wholesale-catalogue.pdf`.
 - `scripts/build.py` — regenerates the 13 HTML files from `src/` and
@@ -206,11 +208,11 @@ repeated head/nav/analytics blocks are in sync, that the sitemap is complete,
 and that every visible product price and GST label matches its JSON-LD.
 
 External services: GA4 (`G-D2NVKRMKTW`), Google Maps reviews iframe,
-`youtube-nocookie.com` embeds, Google Fonts, and a Google Apps Script Web App
-that appends enquiries to the private **GreenMate Website Enquiries** sheet.
-Enquiries still open `wa.me` or `mailto:`; there is no cart, checkout, wishlist
-or other server-side form handling. The form saves the row first, then opens
-WhatsApp/email; if the Sheet is unreachable the visitor can still send the
+`youtube-nocookie.com` embeds, Google Fonts, and a Google Form that writes each
+enquiry to its linked private Google Sheet. Enquiries still open `wa.me` or
+`mailto:`; there is no cart, checkout, wishlist or other server-side form
+handling. The form posts the row first (fire-and-forget, `no-cors`), then opens
+WhatsApp/email; if the Form is unreachable the visitor can still send the
 message.
 
 See `docs/STATUS.md` for the placeholder-image list and workspace history.

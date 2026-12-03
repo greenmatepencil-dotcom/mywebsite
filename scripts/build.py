@@ -673,7 +673,8 @@ def contact_tokens():
     ]
     return {
         "CONTACT_PRODUCT_OPTIONS": "".join(options),
-        "ENQUIRY_ENDPOINT_JS": json.dumps(integrations.get("enquiry_endpoint", "")),
+        "ENQUIRY_FORM_ACTION_JS": json.dumps(integrations.get("enquiry_form_action", "")),
+        "ENQUIRY_FORM_FIELDS_JS": json.dumps(integrations.get("enquiry_form_fields", {})),
     }
 
 

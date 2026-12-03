@@ -1,69 +1,107 @@
 # Save website enquiries in Google Sheets
 
-The website is static (GitHub Pages), so it cannot keep data by itself. A small
-Google Apps Script Web App receives the enquiry and appends it to a Google Sheet.
-The Sheet stays private; the website only gets the Web App URL.
+The website is static (GitHub Pages), so it cannot keep data by itself. A Google
+Form receives each enquiry and writes it to the form's linked Google Sheet. The
+site posts the answers directly to the form's `formResponse` endpoint, so the
+visitor never sees the Google Form. The Sheet stays private.
 
 ## What gets saved
 
-| Column | Source |
+The form has seven questions; the site fills all of them.
+
+| Form question | Source |
 | --- | --- |
-| Received (IST) | Server time |
 | Name | Required |
-| Phone / WhatsApp | Required |
+| Whatsapp | Required |
 | Email | Required |
 | Country | Form |
 | Product | Form (pre-filled from the product page) |
 | Quantity | Form |
-| Details | Form |
-| Sample | `yes` when the visitor came from "Ask about a sample" |
-| Page | Page and query string that sent the enquiry |
-| Method | `whatsapp` or `email` button |
-| Reference ID | Unique ID generated in the browser |
+| Details | Form, plus sample flag, source page, send method, reference ID and referrer |
 
-The form also has a hidden spam trap. If it is filled, the row is skipped.
+Google Forms adds the `Timestamp` column automatically.
+
+The contact form also has a hidden spam trap. If it is filled, the browser skips
+the post.
 
 ## One-time setup (about 5 minutes)
 
-1. Go to <https://sheets.new> and name the Sheet **GreenMate Website Enquiries**.
-2. In the Sheet, open **Extensions → Apps Script**.
-3. Delete the sample code, paste everything from
-   [`google-apps-script.gs`](google-apps-script.gs), and save.
-4. Click **Deploy → New deployment → Web app**.
-   - Description: `Website enquiries`
-   - Execute as: **Me**
-   - Who has access: **Anyone**
-5. Click **Deploy**, approve the permissions Google asks for.
-6. Copy the **Web app URL**. It ends with `/exec`.
-7. Send that URL to the site maintainer. It is a public endpoint, not a password.
+1. Create the form at <https://forms.new>.
+2. Add seven questions, in this order and with these exact labels:
+   **Name**, **Whatsapp**, **Email**, **Country**, **Product**, **Quantity**
+   (Short answer) and **Details** (Paragraph).
+   Make Name, Whatsapp and Email required.
+3. Open **Settings → Responses** and check:
+   - **Collect email addresses**: *Do not collect*
+   - **Limit to 1 response**: **off** (this option forces Google sign-in)
+   - **Get email notifications for new responses**: **on**
+4. Open the **Responses** tab → **Link to Sheets** → link the form to the Sheet
+   that should hold the leads.
+5. Deploy nothing. Instead, open the form's public link and copy the `entry.*`
+   IDs into `src/config/integrations.json`:
 
-The maintainer puts the URL in `src/config/integrations.json`:
+   ```json
+   {
+     "enquiry_form_action": "https://docs.google.com/forms/d/e/<FORM_ID>/formResponse",
+     "enquiry_form_fields": {
+       "name": "entry.1043874286",
+       "phone": "entry.1727503984",
+       "email": "entry.338673741",
+       "country": "entry.1000961373",
+       "product": "entry.1395406097",
+       "quantity": "entry.1102724185",
+       "details": "entry.302295379"
+     },
+     "enquiry_notify_email": "hi@greenmatepencil.in"
+   }
+   ```
 
-```json
-{
-  "enquiry_endpoint": "https://script.google.com/macros/s/AKfy.../exec",
-  "enquiry_notify_email": "hi@greenmatepencil.in"
-}
+   The IDs are visible in the form's page source in `FB_PUBLIC_LOAD_DATA_`, or in
+   the URL produced by **⋮ → Get pre-filled link**.
+
+6. Rebuild and push the site.
+
+## How the post works
+
+```js
+fetch(FORM_ACTION, {
+  method: "POST",
+  mode: "no-cors",
+  cache: "no-store",
+  keepalive: true,
+  headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+  body: body.toString()
+});
 ```
 
-Then rebuild and push the site. Until the URL is set, the form still opens
-WhatsApp or email; it simply does not save a row.
+`no-cors` avoids the CORS check on Google's redirect, and `keepalive` lets the
+request finish while WhatsApp or the mail app opens. The response is opaque, so
+the page cannot read it; that is expected.
 
 ## Test
 
-1. Submit a test enquiry on the live contact page.
-2. Check the **Enquiries** tab in the Sheet; a new row should appear within a
-   few seconds.
-3. Check `hi@greenmatepencil.in` for the alert email.
+1. Open the live contact page and submit a real enquiry.
+2. Check the form's **Responses** tab (or the linked Sheet) for the row.
+3. Check the alert email.
 
-If no row appears, open the Web App URL in a browser. A `{"ok":true}`-style
-response means the deployment is live; a Google sign-in page means the access
-setting is not **Anyone**.
+A test POST from a terminal is also possible:
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" -X POST \
+  "https://docs.google.com/forms/d/e/<FORM_ID>/formResponse" \
+  --data-urlencode "entry.1043874286=Test" \
+  --data-urlencode "entry.1727503984=+910000000000"
+```
 
 ## Notes
 
-- Re-deploying: after editing the script use **Deploy → Manage deployments →
-  Edit → New version**, otherwise the old code keeps running.
-- The endpoint is public and can be called by anyone. The spam trap and sheet
-  review are the protection. Rotate the deployment URL if it is abused.
+- The form link must be public. If opening it redirects to
+  `accounts.google.com`, check **Settings → Responses**: `Limit to 1 response`
+  and `Collect email addresses: Verified` both force sign-in.
+- Keep the Sheet private (**Share → General access → Restricted**). The website
+  does not need access to the Sheet, only to the form endpoint.
+- The endpoint is public and can be called by anyone. The spam trap and Sheet
+  review are the protection. Change the form (and the field IDs) if it is abused.
 - No Google password or API key is stored in the website.
+- `docs/google-apps-script.gs` is the older Apps Script version. The live site no
+  longer uses it; it is kept for reference.

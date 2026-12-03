@@ -148,7 +148,8 @@ document.addEventListener('DOMContentLoaded',function(){
 <a class="wa" href="https://wa.me/919994393711" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M12.04 2C6.5 2 2 6.5 2 12.04c0 1.77.46 3.5 1.34 5.02L2 22l5.1-1.34a9.98 9.98 0 0 0 4.94 1.38c5.54 0 10-4.46 10-10S17.58 2 12.04 2zm0 18.2c-1.5 0-2.96-.4-4.25-1.17l-.3-.18-3.04.8.82-2.97-.2-.31A8.16 8.16 0 0 1 3.9 12.04c0-4.5 3.66-8.15 8.14-8.15 2.18 0 4.22.85 5.76 2.39a8.1 8.1 0 0 1 2.39 5.76c0 4.49-3.65 8.16-8.15 8.16zm4.48-6.1c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.48-.4-.42-.54-.42h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.1.16 1.52.1.46-.07 1.44-.59 1.64-1.16.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.46-.28z"/></svg></a>
 <script>
 (function(){
-var ENDPOINT="";
+var FORM_ACTION="https://docs.google.com/forms/d/e/1FAIpQLSdG0-oqsArQrsvPLLmZP1Fwisb7A6y2JyDUEU41itZZz-bhbQ/formResponse";
+var FORM_FIELDS={"name": "entry.1043874286", "phone": "entry.1727503984", "email": "entry.338673741", "country": "entry.1000961373", "product": "entry.1395406097", "quantity": "entry.1102724185", "details": "entry.302295379"};
 var form=document.getElementById('enquiry');
 var sel=document.getElementById('pr');
 var enquiryStatus=document.getElementById('enquiryStatus');
@@ -203,16 +204,32 @@ function enquiryData(method){
   };
 }
 function saveEnquiry(data){
-  if(!ENDPOINT){return false;}
-  if(data.details&&data.details.length>1200){
-    data.details=data.details.slice(0,1200)+'…';
+  if(!FORM_ACTION||data.company){return false;}
+  var body=new URLSearchParams();
+  function put(key,value){
+    if(FORM_FIELDS[key]){body.set(FORM_FIELDS[key],value||'');}
   }
-  var query=new URLSearchParams();
-  Object.keys(data).forEach(function(key){query.set(key,data[key]||'');});
-  query.set('_',String(Date.now()));
+  var details=data.details||'';
+  var meta=[];
+  if(data.sample==='yes'){meta.push('Sample request: yes');}
+  meta.push('Page: '+data.page);
+  meta.push('Sent via: '+data.method);
+  meta.push('Reference: '+data.id);
+  if(data.referrer){meta.push('Referrer: '+data.referrer);}
+  details=(details?details+'\n\n':'')+meta.join('\n');
+  if(details.length>1800){details=details.slice(0,1800)+'…';}
+  put('name',data.name);
+  put('phone',data.phone);
+  put('email',data.email);
+  put('country',data.country);
+  put('product',data.product);
+  put('quantity',data.quantity);
+  put('details',details);
   try{
-    fetch(ENDPOINT+(ENDPOINT.indexOf('?')>-1?'&':'?')+query.toString(),{
-      method:'GET',mode:'no-cors',cache:'no-store',keepalive:true
+    fetch(FORM_ACTION,{
+      method:'POST',mode:'no-cors',cache:'no-store',keepalive:true,
+      headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+      body:body.toString()
     });
     return true;
   }catch(err){return false;}
