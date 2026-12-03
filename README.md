@@ -64,6 +64,8 @@ The old catalogue anchors still work: `products.html#paper-pencil`,
   JSON-LD.
 - `scripts/build_catalogue.py` — builds `wholesale-catalogue.pdf` from
   `src/pdf/` and the live prices in `products.json` (see below).
+- `.github/workflows/refresh-catalogue.yml` — rebuilds and commits that PDF
+  every Monday so the printed 14-day validity never goes stale.
 - `scripts/check_consistency.py` — verifies shared blocks, canonicals, sitemap,
   product data, visible prices, the bulk order form and JSON-LD agree.
 - `docs/STATUS.md` — which copy of the site is live and how the surrounding

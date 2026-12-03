@@ -1,0 +1,56 @@
+name: Refresh wholesale catalogue
+
+# The PDF cover prints an issue date and "rates valid 14 days". Regenerating the
+# file weekly keeps that window from ever being stale for a future download.
+# If the push step fails with a permission error, set
+# Settings -> Actions -> General -> Workflow permissions to "Read and write".
+
+on:
+  schedule:
+    # Mondays 03:00 India time (Sunday 21:30 UTC).
+    - cron: "30 21 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-wholesale-catalogue
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Kolkata
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install WeasyPrint
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
+          python -m pip install --upgrade pip
+          python -m pip install weasyprint
+
+      - name: Rebuild the catalogue PDF
+        run: python3 scripts/build_catalogue.py
+
+      - name: Commit the refreshed PDF
+        run: |
+          if git diff --quiet -- wholesale-catalogue.pdf; then
+            echo "PDF unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wholesale-catalogue.pdf
+          git commit -m "Refresh wholesale catalogue validity dates"
+          git push

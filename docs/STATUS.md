@@ -104,6 +104,22 @@ a GitHub push. Until then, edit only `mywebsite-current/`.
 - Analytics now reports the clicked PDF's real filename instead of always
   `penandpencil.pdf`.
 
+## Wholesale catalogue auto-refresh (2026-12-03)
+
+- The cover prints an issue date and "rates valid 14 days", so a PDF left
+  unchanged would show an expired date to future downloads.
+- `.github/workflows/refresh-catalogue.yml` rebuilds `wholesale-catalogue.pdf`
+  every Monday at 03:00 India time (Sunday 21:30 UTC) and commits it when the
+  bytes change. GitHub Pages then republishes the same URL. The workflow can
+  also be run on demand from the Actions tab (`workflow_dispatch`).
+- The weekly cadence keeps the printed file at most seven days old, inside the
+  fourteen-day validity window. The workflow uses `contents: write`; if the bot
+  push is rejected, set Settings → Actions → General → Workflow permissions to
+  "Read and write".
+- Each refresh adds roughly 0.9 MB to the repository. If that becomes a
+  problem, switch to a longer validity window with a less frequent refresh, or
+  generate the PDF only during deployment.
+
 ## Machinery catalogue PDF (2026-12-02)
 
 - New `machinery-catalogue.pdf` (A4, 8 pages): cover, line-up overview, pencil
