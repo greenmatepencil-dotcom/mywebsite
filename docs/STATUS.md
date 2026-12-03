@@ -110,8 +110,12 @@ a GitHub push. Until then, edit only `mywebsite-current/`.
   unchanged would show an expired date to future downloads.
 - `.github/workflows/refresh-catalogue.yml` rebuilds `wholesale-catalogue.pdf`
   every Monday at 03:00 India time (Sunday 21:30 UTC) and commits it when the
-  bytes change. GitHub Pages then republishes the same URL. The workflow can
-  also be run on demand from the Actions tab (`workflow_dispatch`).
+  bytes change. It also runs when `src/config/products.json` or `src/pdf/`
+  changes, so a price edit cannot leave the PDF behind. GitHub Pages then
+  republishes the same URL. The workflow can also be run on demand from the
+  Actions tab (`workflow_dispatch`).
+- WeasyPrint is pinned to `70.0` to match the version used to build the
+  committed PDF.
 - The weekly cadence keeps the printed file at most seven days old, inside the
   fourteen-day validity window. The workflow uses `contents: write`; if the bot
   push is rejected, set Settings → Actions → General → Workflow permissions to

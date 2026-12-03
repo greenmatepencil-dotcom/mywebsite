@@ -6,6 +6,14 @@ name: Refresh wholesale catalogue
 # Settings -> Actions -> General -> Workflow permissions to "Read and write".
 
 on:
+  push:
+    # Refresh as soon as the rate card source or prices change, and self-test
+    # when this workflow is edited. A bot commit touching only the PDF does not
+    # match these paths, so it cannot start another run.
+    paths:
+      - "src/config/products.json"
+      - "src/pdf/**"
+      - ".github/workflows/refresh-catalogue.yml"
   schedule:
     # Mondays 03:00 India time (Sunday 21:30 UTC).
     - cron: "30 21 * * 0"
@@ -38,7 +46,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
           python -m pip install --upgrade pip
-          python -m pip install weasyprint
+          python -m pip install "weasyprint==70.0"
 
       - name: Rebuild the catalogue PDF
         run: python3 scripts/build_catalogue.py
