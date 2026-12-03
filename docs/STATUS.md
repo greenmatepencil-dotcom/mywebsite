@@ -108,12 +108,15 @@ a GitHub push. Until then, edit only `mywebsite-current/`.
 
 - The cover prints an issue date and "rates valid 14 days", so a PDF left
   unchanged would show an expired date to future downloads.
-- `.github/workflows/refresh-catalogue.yml` rebuilds `wholesale-catalogue.pdf`
-  every Monday at 03:00 India time (Sunday 21:30 UTC) and commits it when the
-  bytes change. It also runs when `src/config/products.json` or `src/pdf/`
-  changes, so a price edit cannot leave the PDF behind. GitHub Pages then
+- `.github/workflows/refresh-catalogue.yml` runs `scripts/build.py` and then
+  `scripts/build_catalogue.py`, so the generated pages and the PDF are always
+  rebuilt from the same `products.json`. It runs every Monday at 03:00 India
+  time (Sunday 21:30 UTC) and whenever `src/config/products.json` or `src/pdf/`
+  changes, committing only when the output differs. GitHub Pages then
   republishes the same URL. The workflow can also be run on demand from the
-  Actions tab (`workflow_dispatch`).
+  Actions tab (`workflow_dispatch`). Editing a price on GitHub therefore updates
+  the website and the buyer-facing PDF together, without waiting for the weekly
+  run.
 - WeasyPrint is pinned to `70.0` to match the version used to build the
   committed PDF.
 - The weekly cadence keeps the printed file at most seven days old, inside the

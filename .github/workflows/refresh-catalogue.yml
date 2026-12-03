@@ -1,15 +1,17 @@
-name: Refresh wholesale catalogue
+name: Refresh product pages and catalogue
 
 # The PDF cover prints an issue date and "rates valid 14 days". Regenerating the
 # file weekly keeps that window from ever being stale for a future download.
+# The pages and the PDF are both built from products.json, so this workflow
+# rebuilds both together and a price edit can never update one without the other.
 # If the push step fails with a permission error, set
 # Settings -> Actions -> General -> Workflow permissions to "Read and write".
 
 on:
   push:
     # Refresh as soon as the rate card source or prices change, and self-test
-    # when this workflow is edited. A bot commit touching only the PDF does not
-    # match these paths, so it cannot start another run.
+    # when this workflow is edited. A bot commit touching only generated pages
+    # and the PDF does not match these paths, so it cannot start another run.
     paths:
       - "src/config/products.json"
       - "src/pdf/**"
@@ -41,6 +43,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Rebuild the generated product pages
+        run: python3 scripts/build.py
+
       - name: Install WeasyPrint
         run: |
           sudo apt-get update
@@ -51,14 +56,18 @@ jobs:
       - name: Rebuild the catalogue PDF
         run: python3 scripts/build_catalogue.py
 
-      - name: Commit the refreshed PDF
+      - name: Check the generated site is consistent
+        run: python3 scripts/check_consistency.py
+
+      - name: Commit refreshed pages and PDF
         run: |
-          if git diff --quiet -- wholesale-catalogue.pdf; then
-            echo "PDF unchanged; nothing to commit."
+          FILES="index.html products.html machinery.html export.html contact.html 404.html products/*.html wholesale-catalogue.pdf"
+          if git diff --quiet -- $FILES; then
+            echo "Generated files unchanged; nothing to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add wholesale-catalogue.pdf
-          git commit -m "Refresh wholesale catalogue validity dates"
+          git add -- $FILES
+          git commit -m "Refresh product pages and wholesale catalogue"
           git push
