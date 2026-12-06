@@ -734,8 +734,10 @@ def build_page(page):
     for key in sorted(tokens, key=len, reverse=True):
         out = out.replace("{{" + key + "}}", tokens[key])
 
-    if "{{" in out:
-        raise ValueError(f"{page}: unresolved placeholder in generated output: {out[out.find('{{'):out.find('{{')+80]!r}")
+    unresolved = re.search(r"\{\{[A-Z][A-Z0-9_]*\}\}", out)
+    if unresolved:
+        start = max(0, unresolved.start() - 20)
+        raise ValueError(f"{page}: unresolved placeholder in generated output: {out[start:unresolved.end() + 60]!r}")
     return out
 
 
