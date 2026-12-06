@@ -179,6 +179,29 @@ python3 scripts/build_machinery_catalogue.py
 
 The wholesale catalogue and `penandpencil.pdf` are not affected by this build.
 
+## Business proposal PDFs
+
+`pencil-business-proposal.pdf` and `paper-pen-business-proposal.pdf` are A4
+investment and ROI proposals for a new manufacturing unit. Each one covers the
+machine line and prices, cost per piece, monthly fixed cost, a five-month market
+ramp-up (20% to 80% acceptance), break-even, payback, 15-day credit, assumptions
+and next steps. The paper-pen proposal compares the packed pen with the pen-only
+price.
+
+Every figure is computed in `scripts/build_proposals.py` from the assumptions at
+the top of that file (machine prices, raw-material rates, 26 working days,
+7 productive hours, the 20/35/50/65/80% ramp, 10% marketing and 5% yearly
+depreciation). Edit the numbers there and run:
+
+```bash
+python3 scripts/build_proposals.py
+```
+
+The HTML shell is `src/pdf/proposal.html` and the print styles are
+`src/pdf/proposal.css`, which imports the shared catalogue styles. WeasyPrint is
+needed, as described above. Neither PDF is linked from the site pages; they are
+lead documents shared on request.
+
 ## Working on the site
 
 This directory is its own git repository on `main`. Work here — not in the

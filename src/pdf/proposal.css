@@ -1,0 +1,167 @@
+/* GreenMate Pencils - Business proposal (print)
+   Reuses the catalogue's typography, cover and page chrome, then adds the
+   proposal-specific blocks (KPI cards, data tables, bar rows, note boxes). */
+
+@import "catalogue.css";
+
+@page {
+  size: A4;
+  margin: 21mm 15mm 17mm;
+  background-image: url(watermark-soft.png);
+  background-position: center center;
+  background-size: 122mm auto;
+  background-repeat: no-repeat;
+  @top-left {
+    content: "GREENMATE PENCILS";
+    font-family: 'Poppins'; font-weight: 600; font-size: 6.8pt;
+    letter-spacing: 0.14em; color: #2e7d4f; vertical-align: bottom; padding-bottom: 2mm;
+  }
+  @top-right {
+    content: "Business Proposal";
+    font-family: 'Inter'; font-size: 6.8pt; color: #5f665d; vertical-align: bottom; padding-bottom: 2mm;
+  }
+  @bottom-left {
+    content: "www.greenmatepencil.in  ·  +91 99943 93711";
+    font-family: 'Inter'; font-size: 6.8pt; color: #5f665d; vertical-align: top; padding-top: 2mm;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " / " counter(pages);
+    font-family: 'Inter'; font-size: 6.8pt; color: #5f665d; vertical-align: top; padding-top: 2mm;
+  }
+}
+
+@page cover {
+  margin: 0;
+  background-color: #fffdf9;
+  background-image: url(watermark-strong.png);
+  background-size: 168mm auto;
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+/* ---------- KPI cards ---------- */
+.kpis {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 2.4mm;
+  margin: 0 -2.4mm 4mm;
+  table-layout: fixed;
+}
+.kpis td {
+  vertical-align: top;
+  border-radius: 3mm;
+  padding: 4mm;
+  background: #1b4332;
+  color: #ffffff;
+}
+.kpis td.light {
+  background: #eef5ee;
+  color: #1b4332;
+}
+.kpis .k-label {
+  display: block;
+  font-family: 'Poppins'; font-weight: 600; font-size: 6.4pt;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: #a8cbb6; margin-bottom: 1.4mm;
+}
+.kpis td.light .k-label { color: #2e7d4f; }
+.kpis .k-value {
+  display: block;
+  font-family: 'Poppins'; font-weight: 700; font-size: 14pt; line-height: 1.1;
+}
+.kpis .k-note {
+  display: block;
+  font-size: 6.6pt; color: #c9dbd0; margin-top: 1mm; line-height: 1.35;
+}
+.kpis td.light .k-note { color: #5f665d; }
+
+/* ---------- data tables ---------- */
+.data {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin: 2mm 0 4mm;
+  border-top: 0.8pt solid #1b4332;
+}
+.data thead th {
+  font-family: 'Poppins'; font-weight: 600; font-size: 6.6pt;
+  letter-spacing: 0.04em; text-transform: uppercase; color: #2e7d4f;
+  background: #eef5ee; text-align: left; padding: 2mm 1.8mm;
+  line-height: 1.25; border-bottom: 0.5pt solid #d7e3d9;
+}
+.data td {
+  padding: 1.8mm;
+  border-bottom: 0.5pt solid #e4ded1;
+  font-size: 7.6pt;
+  vertical-align: top;
+}
+.data td.num, .data th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.data td.center, .data th.center { text-align: center; }
+.data tr.total td {
+  font-family: 'Poppins'; font-weight: 600; color: #1b4332;
+  background: #f4f8f2; border-top: 0.6pt solid #d7e3d9;
+}
+.data td.neg { color: #b45309; }
+.data td.pos { color: #1b5334; font-weight: 600; }
+.data td.bold { font-weight: 600; color: #1b4332; }
+.data td small { display: block; font-size: 6.6pt; color: #7a8076; }
+.data tr { break-inside: avoid; }
+
+/* ---------- bar rows ---------- */
+.bars { width: 100%; border-collapse: collapse; margin: 1mm 0 3mm; }
+.bars td { padding: 1.5mm 0; vertical-align: middle; font-size: 7.6pt; }
+.bars td.lbl { width: 24mm; font-family: 'Poppins'; font-weight: 600; color: #1b4332; }
+.bars td.val { width: 23mm; text-align: right; font-variant-numeric: tabular-nums; }
+.bar-track { background: #ece7db; border-radius: 2mm; height: 3.2mm; overflow: hidden; }
+.bar-fill { height: 3.2mm; border-radius: 2mm; background: #2e7d4f; }
+.bar-fill.neg { background: #b45309; }
+
+/* ---------- note boxes ---------- */
+.note-box {
+  background: #fbfaf5;
+  border: 0.5pt solid #e4ded1;
+  border-left: 2mm solid #f4c430;
+  border-radius: 2mm;
+  padding: 3.6mm 4mm;
+  margin: 3mm 0;
+  font-size: 8.2pt;
+  line-height: 1.5;
+  color: #46503f;
+  break-inside: avoid;
+}
+.note-box.warn { border-left-color: #b45309; background: #fdf6ee; }
+.note-box.ok { border-left-color: #2e7d4f; background: #f4f8f2; }
+.note-box b { color: #1b5334; }
+.note-box p + p { margin-top: 1.5mm; }
+
+/* ---------- two columns ---------- */
+.cols { display: table; width: 100%; table-layout: fixed; }
+.cols > .col { display: table-cell; width: 50%; vertical-align: top; }
+.cols > .col + .col { padding-left: 7mm; }
+
+/* ---------- checklists ---------- */
+ul.checks { list-style: none; margin: 1mm 0 3mm; }
+ul.checks li {
+  position: relative; padding-left: 5.5mm;
+  font-size: 8.4pt; color: #46503f; margin-bottom: 1.6mm; line-height: 1.45;
+}
+ul.checks li::before {
+  content: "\2713"; position: absolute; left: 0; top: 0;
+  color: #2e7d4f; font-weight: 700;
+}
+
+/* ---------- small print ---------- */
+.small { font-size: 8pt; color: #5f665d; }
+.disclaimer { font-size: 7pt; color: #7a8076; line-height: 1.45; margin-top: 2mm; }
+.quote-line {
+  margin: 4mm 0 2mm;
+  padding: 4mm;
+  background: #eef5ee;
+  border-radius: 2.5mm;
+  font-family: 'Poppins'; font-weight: 600; color: #1b4332; font-size: 9.6pt;
+}
+.figure { margin: 2mm 0 4mm; }
+.figure img { width: 100%; border-radius: 2mm; border: 0.5pt solid #e4ded1; }
+.figure .cap { font-size: 6.8pt; color: #7a8076; margin-top: 1.2mm; }
