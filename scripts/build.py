@@ -41,6 +41,8 @@ PRODUCT_BY_SLUG = {product["slug"]: product for product in PRODUCTS}
 MOQ = catalogue["moq"]
 ORDER_NOTE = catalogue["order_note"]
 PAGES = list(cfg["pages"])
+SEED_GUIDE_URL = "/guides/how-to-plant-a-seed-pencil.html"
+SEED_GUIDE_SLUGS = {"seed-pencil", "seed-paper-pen"}
 
 partials = {
     name: (SRC / "partials" / f"{name.lower().replace('_', '-')}.html").read_text(encoding="utf-8")
@@ -216,6 +218,11 @@ def render_related(product):
 def render_product_card(product):
     price = from_price(product)
     image = product["images"][0]
+    guide_html = (
+        f'<p class="product-moq"><a href="{SEED_GUIDE_URL}" data-gm="seed_guide_click" data-product="{esc(product["name"])}">See planting guide \u2192</a></p>'
+        if product["slug"] in SEED_GUIDE_SLUGS
+        else ""
+    )
     return (
         f'<article class="product-card" id="{esc(product["slug"])}" '
         f'data-product-slug="{esc(product["slug"])}" data-product-price="{schema_money(price)}">'
@@ -229,6 +236,7 @@ def render_product_card(product):
         f'<p class="product-summary">{esc(product["summary"])}</p>'
         f'<p class="product-price">{price_heading(product)}</p>'
         f'<p class="product-moq">{moq_line()} · {esc(product["tax"]["label"])}</p>'
+        f'{guide_html}'
         '<div class="product-card-actions">'
         f'<a class="btn btn-green btn-sm" href="{esc(product_path(product))}">View details</a>'
         f'<button class="btn btn-ghost btn-sm" type="button" data-quickview="qv-{esc(product["slug"])}" aria-haspopup="dialog" aria-controls="qv-{esc(product["slug"])}">Quick view</button>'
@@ -238,6 +246,11 @@ def render_product_card(product):
 
 def render_quickview(product):
     image = product["images"][0]
+    guide_html = (
+        f'<a class="btn btn-ghost btn-sm" href="{SEED_GUIDE_URL}" data-gm="seed_guide_click" data-product="{esc(product["name"])}">See planting guide \u2192</a>'
+        if product["slug"] in SEED_GUIDE_SLUGS
+        else ""
+    )
     return (
         f'<dialog class="quickview" id="qv-{esc(product["slug"])}" aria-labelledby="qv-{esc(product["slug"])}-title">'
         '<div class="qv-head">'
@@ -254,6 +267,7 @@ def render_quickview(product):
         '<div class="btns">'
         f'<a class="btn btn-green btn-sm" href="{esc(product_path(product))}">View full details</a>'
         f'<a class="btn btn-ghost btn-sm" href="{esc(wa_link(product))}">Ask on WhatsApp</a>'
+        f'{guide_html}'
         '</div></div></div></dialog>'
     )
 
@@ -648,6 +662,11 @@ def product_tokens(product):
         "PRODUCT_FAQS": render_faq(product),
         "PRODUCT_RELATED": render_related(product),
         "PRODUCT_WHATSAPP": esc(wa_link(product)),
+        "PRODUCT_SEED_GUIDE": (
+            f'<p><a class="btn btn-ghost btn-sm" href="{SEED_GUIDE_URL}" data-gm="seed_guide_click" data-product="{esc(product["name"])}">Plantable after use \u2014 See guide: How to plant a seed pencil \u2192</a></p>'
+            if product["slug"] in SEED_GUIDE_SLUGS
+            else ""
+        ),
         "PRODUCT_PRICE": money(price),
         "PRODUCT_SCHEMA_PRICE": schema_money(price),
         "PRODUCT_MOQ": str(MOQ),
