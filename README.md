@@ -39,7 +39,7 @@ The old catalogue anchors still work: `products.html#paper-pencil`,
 
 - `styles.css` — the single shared stylesheet. Every page loads it as
   `styles.css?v=N`; bump `N` once in `src/config/build.json` when CSS changes,
-  then regenerate (currently `51`).
+  then regenerate (currently `52`).
 - `images/` — shared product and machine photos. Keep the filenames stable;
   several are still placeholders (see `docs/STATUS.md`).
 - `wholesale-catalogue.pdf` — printable wholesale rate card linked from the
