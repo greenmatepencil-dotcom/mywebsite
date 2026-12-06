@@ -903,8 +903,8 @@ nav a.nav-cta {
 
 .countries {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
   margin-top: 1.2rem;
 }
 
@@ -917,6 +917,17 @@ nav a.nav-cta {
   padding: 6px 0;
   border-bottom: 1px solid var(--line);
   color: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+.countries > div:last-child {
+  grid-column: 1 / -1;
+}
+
+.countries > div:last-child ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
 }
 
 .flow {
