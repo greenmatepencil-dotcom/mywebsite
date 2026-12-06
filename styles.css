@@ -3105,6 +3105,12 @@ footer .copy {
 
 /* Guides */
 .guide-layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(260px,.85fr);gap:28px;align-items:start}
+.guide-article ol.guide-step-list{list-style:none;padding-left:0}
+.guide-step-list>li{margin:0 0 8px}
+.guide-step-list h3{margin:1.1em 0 .2em}
+.guide-figure{margin:14px auto 18px;max-width:560px;text-align:center}
+.guide-figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:16px;background:#fff}
+.guide-figure figcaption{margin-top:10px;color:var(--muted);font-size:.95rem;line-height:1.6}
 .guide-article h2{margin-top:1.4em}
 .guide-article h3{margin-top:1em}
 .guide-article p,.guide-article li{line-height:1.75}
