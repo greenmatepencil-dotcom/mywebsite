@@ -700,6 +700,7 @@ def render(text, page_cfg, page):
         "CUR_PRODUCTS": "",
         "CUR_MACHINERY": "",
         "CUR_EXPORT": "",
+        "CUR_GUIDES": "",
         "CUR_CONTACT": "",
     }
     active = page_cfg.get("active")
@@ -733,8 +734,8 @@ def build_page(page):
     for key in sorted(tokens, key=len, reverse=True):
         out = out.replace("{{" + key + "}}", tokens[key])
 
-    if "{{" in out or "}}" in out:
-        raise ValueError(f"{page}: unresolved placeholder in generated output")
+    if "{{" in out:
+        raise ValueError(f"{page}: unresolved placeholder in generated output: {out[out.find('{{'):out.find('{{')+80]!r}")
     return out
 
 

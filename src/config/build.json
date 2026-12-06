@@ -1,5 +1,5 @@
 {
-  "css_version": "52",
+  "css_version": "53",
   "defaults": {
     "hours": "9 AM to 6 PM, except govt holidays",
     "wa_attrs": "",
@@ -96,6 +96,60 @@
     "404.html": {
       "prefix": "/",
       "active": "",
+      "cta": "contact.html#enquiry",
+      "footer_gap": "\n"
+    },
+    "guides.html": {
+      "prefix": "",
+      "active": "guides",
+      "cta": "contact.html#enquiry",
+      "footer_gap": "\n"
+    },
+    "guides/paper-pencil-vs-wooden-pencil.html": {
+      "prefix": "/",
+      "active": "guides",
+      "cta": "contact.html#enquiry",
+      "footer_gap": "\n"
+    },
+    "guides/how-to-plant-a-seed-pencil.html": {
+      "prefix": "/",
+      "active": "guides",
+      "cta": "contact.html#enquiry",
+      "footer_gap": "\n"
+    },
+    "guides/wholesale-paper-pencils-buying-guide.html": {
+      "prefix": "/",
+      "active": "guides",
+      "cta": "contact.html#enquiry",
+      "footer_gap": "\n"
+    },
+    "guides/seed-pencils-for-corporate-gifting.html": {
+      "prefix": "/",
+      "active": "guides",
+      "cta": "contact.html#enquiry",
+      "footer_gap": "\n"
+    },
+    "guides/start-paper-pencil-business-india.html": {
+      "prefix": "/",
+      "active": "guides",
+      "cta": "contact.html#enquiry",
+      "footer_gap": "\n"
+    },
+    "guides/paper-pencil-making-machine-guide.html": {
+      "prefix": "/",
+      "active": "guides",
+      "cta": "contact.html#enquiry",
+      "footer_gap": "\n"
+    },
+    "guides/paper-pen-making-machine-guide.html": {
+      "prefix": "/",
+      "active": "guides",
+      "cta": "contact.html#enquiry",
+      "footer_gap": "\n"
+    },
+    "guides/export-paper-pencils-machines-india.html": {
+      "prefix": "/",
+      "active": "guides",
       "cta": "contact.html#enquiry",
       "footer_gap": "\n"
     }
