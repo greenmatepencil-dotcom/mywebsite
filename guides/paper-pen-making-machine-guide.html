@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded',function(){
  document.querySelectorAll('a[href*="wa.me"]').forEach(function(el){el.addEventListener('click',function(){trackGM('whatsapp_click',{link_url:this.href,product:this.getAttribute('data-product')||''});});});
  document.querySelectorAll('[data-gm]').forEach(function(el){el.addEventListener('click',function(){trackGM(this.getAttribute('data-gm'),{product:this.getAttribute('data-product')||''});});});
  document.querySelectorAll('a[href^="tel:"]').forEach(function(el){el.addEventListener('click',function(){trackGM('phone_click',{phone:this.getAttribute('href')});});});
- document.querySelectorAll('a[href$=".pdf"]').forEach(function(el){el.addEventListener('click',function(){var f=this.getAttribute('href').split('/').pop().split('?')[0];trackGM('catalogue_download',{file:f});});});
+ document.querySelectorAll('a[href$=".pdf"]').forEach(function(el){el.addEventListener('click',function(){if(this.getAttribute('data-gm'))return;var f=this.getAttribute('href').split('/').pop().split('?')[0];trackGM('catalogue_download',{file:f});});});
  document.querySelectorAll('a[href="export.html"],a[href="/export.html"]').forEach(function(el){el.addEventListener('click',function(){trackGM('export_link_click');});});
  document.querySelectorAll('.inline-video').forEach(function(el){el.addEventListener('click',function(){trackGM('machine_video_play',{video_id:this.getAttribute('data-yt')||''});});});
  document.querySelectorAll('a[href*="instagram.com"],a[href*="facebook.com"],a[href*="youtube.com"]').forEach(function(el){el.addEventListener('click',function(){var h=this.href,p=h.indexOf('instagram')>-1?'instagram':(h.indexOf('facebook')>-1?'facebook':'youtube');trackGM('social_click',{platform:p});});});
@@ -125,7 +125,8 @@ document.addEventListener('DOMContentLoaded',function(){
           <li>Paper pencil units that want a second product.</li>
           <li>Gifting/stationery businesses making custom paper pens.</li>
         </ul>
-        <p>For a quote or the detailed paper-pen business proposal PDF, <a href="/contact.html?type=machine#enquiry">contact GreenMate</a>.</p>
+        <p>Want the detailed paper pen business proposal with full ROI tables? Download it free:</p>
+        <div class="btns"><a class="btn btn-green" href="/paper-pen-business-proposal.pdf" download data-gm="download_pen_business_report" data-product="pen-business-report">Get PDF — Pen Business Report</a><a class="btn btn-ghost" href="/contact.html?type=machine#enquiry">Contact GreenMate</a></div>
 
         <div class="guide-cta">
           <h2>Need help from the manufacturer?</h2>

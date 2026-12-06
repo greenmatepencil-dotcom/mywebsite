@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded',function(){
  document.querySelectorAll('a[href*="wa.me"]').forEach(function(el){el.addEventListener('click',function(){trackGM('whatsapp_click',{link_url:this.href,product:this.getAttribute('data-product')||''});});});
  document.querySelectorAll('[data-gm]').forEach(function(el){el.addEventListener('click',function(){trackGM(this.getAttribute('data-gm'),{product:this.getAttribute('data-product')||''});});});
  document.querySelectorAll('a[href^="tel:"]').forEach(function(el){el.addEventListener('click',function(){trackGM('phone_click',{phone:this.getAttribute('href')});});});
- document.querySelectorAll('a[href$=".pdf"]').forEach(function(el){el.addEventListener('click',function(){var f=this.getAttribute('href').split('/').pop().split('?')[0];trackGM('catalogue_download',{file:f});});});
+ document.querySelectorAll('a[href$=".pdf"]').forEach(function(el){el.addEventListener('click',function(){if(this.getAttribute('data-gm'))return;var f=this.getAttribute('href').split('/').pop().split('?')[0];trackGM('catalogue_download',{file:f});});});
  document.querySelectorAll('a[href="export.html"],a[href="/export.html"]').forEach(function(el){el.addEventListener('click',function(){trackGM('export_link_click');});});
  document.querySelectorAll('.inline-video').forEach(function(el){el.addEventListener('click',function(){trackGM('machine_video_play',{video_id:this.getAttribute('data-yt')||''});});});
  document.querySelectorAll('a[href*="instagram.com"],a[href*="facebook.com"],a[href*="youtube.com"]').forEach(function(el){el.addEventListener('click',function(){var h=this.href,p=h.indexOf('instagram')>-1?'instagram':(h.indexOf('facebook')>-1?'facebook':'youtube');trackGM('social_click',{platform:p});});});
@@ -129,7 +129,8 @@ document.addEventListener('DOMContentLoaded',function(){
           <li>Buy the machine line and raw materials (paper, glue, graphite).</li>
           <li>Run trial production, fix quality, then scale with the sales ramp.</li>
         </ol>
-        <p>Want the detailed business proposal PDF? <a href="/contact.html#enquiry">Ask us</a> &mdash; we share the pencil and paper-pen proposal with full ROI tables.</p>
+        <p>Want the detailed pencil business proposal with full ROI tables? Download it free:</p>
+        <div class="btns"><a class="btn btn-green" href="/pencil-business-proposal.pdf" download data-gm="download_pencil_business_report" data-product="pencil-business-report">Get PDF — Pencil Business Report</a><a class="btn btn-ghost" href="/contact.html#enquiry">Ask us</a></div>
 
         <div class="guide-cta">
           <h2>Need help from the manufacturer?</h2>
