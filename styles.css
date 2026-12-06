@@ -3105,12 +3105,13 @@ footer .copy {
 
 /* Guides */
 .guide-layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(260px,.85fr);gap:28px;align-items:start}
-.guide-article ol.guide-step-list{list-style:none;padding-left:0}
-.guide-step-list>li{margin:0 0 8px}
-.guide-step-list h3{margin:1.1em 0 .2em}
-.guide-figure{margin:14px auto 18px;max-width:560px;text-align:center}
-.guide-figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:16px;background:#fff}
-.guide-figure figcaption{margin-top:10px;color:var(--muted);font-size:.95rem;line-height:1.6}
+.guide-article ol.guide-step-list{list-style:none;padding-left:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:18px 0 8px}
+.guide-article .guide-step-list>li{margin:0;border:1px solid var(--line);border-radius:18px;padding:16px;background:#fff;box-shadow:0 6px 18px rgba(29,50,40,.04)}
+.guide-article .guide-step-list h3{margin:.15em 0 .1em;font-size:1.08rem;line-height:1.35}
+.guide-article .guide-step-list p{margin:0;font-size:.95rem;line-height:1.65}
+.guide-figure{margin:10px 0 12px;text-align:center}
+.guide-figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:14px;background:#fff}
+.guide-figure figcaption{margin-top:9px;color:var(--muted);font-size:.88rem;line-height:1.55}
 .guide-article h2{margin-top:1.4em}
 .guide-article h3{margin-top:1em}
 .guide-article p,.guide-article li{line-height:1.75}
@@ -3137,4 +3138,6 @@ footer .copy {
 .guide-card p{margin:0;color:var(--muted);line-height:1.7}
 .guide-card-link{margin-top:auto;color:var(--forest);font-weight:700}
 @media (max-width:980px){.guide-layout{grid-template-columns:1fr}.guide-aside{position:static}.guide-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.guide-article ol.guide-step-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.guide-hub-grid{grid-template-columns:1fr}.guide-box,.guide-card,.guide-cta{padding:18px}}
+@media (max-width:520px){.guide-article ol.guide-step-list{grid-template-columns:1fr}.guide-article .guide-step-list>li{padding:14px}}
