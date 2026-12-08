@@ -202,11 +202,15 @@ def table_rows(products: list[dict]) -> str:
             )
             if row.get("price") is None:
                 cells.append('<td class="ask" colspan="3">Ask us — custom quote</td>')
+            elif product["group"] == "packaging":
+                value = row["price"]
+                cells.append(f'<td class="money list">{money(value)}</td>')
+                cells.append('<td class="money">—</td><td class="money best">—</td>')
             else:
                 value = row["price"]
                 cells.append(f'<td class="money list">{money(value)}</td>')
-                cells.append(f'<td class="money">{tier_price(value, "0.10")}</td>')
-                cells.append(f'<td class="money best">{tier_price(value, "0.20")}</td>')
+                cells.append(f'<td class="money">{tier_price(value, "0.05")}</td>')
+                cells.append(f'<td class="money best">{tier_price(value, "0.17")}</td>')
             rows.append("<tr>" + "".join(cells) + "</tr>")
     return (
         '<table class="rate">'
@@ -217,8 +221,8 @@ def table_rows(products: list[dict]) -> str:
         "<thead><tr>"
         "<th>Product</th><th>Variant</th>"
         '<th class="num">List rate</th>'
-        '<th class="num">20,000+<small>10% off</small></th>'
-        '<th class="num">50,000+<small>20% off</small></th>'
+        '<th class="num">20,000+<small>5% off</small></th>'
+        '<th class="num">50,000<small>17% off</small></th>'
         "</tr></thead>"
         "<tbody>" + "".join(rows) + "</tbody></table>"
     )

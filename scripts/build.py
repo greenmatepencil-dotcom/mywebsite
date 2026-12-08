@@ -121,11 +121,13 @@ def offer_json(product):
         "highPrice": schema_money(max(values)),
         "offerCount": len(values),
         "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "seller": {"@id": f"{SITE}/#business"},
         "valueAddedTaxIncluded": False,
         "eligibleQuantity": {
             "@type": "QuantitativeValue",
             "minValue": MOQ,
-            "unitText": "pieces",
+            "unitText": "pcs per design",
         },
         "url": product_url(product),
     }
@@ -178,7 +180,7 @@ def render_price_rows(product):
         )
     return (
         '<div class="price-table-wrap"><table class="price-table">'
-        '<caption>Prices exclude GST. Packaging and courier charges are extra.</caption>'
+        '<caption>Prices exclude GST. Packaging and courier charges are payable by the customer at actuals.</caption>'
         '<thead><tr><th scope="col">Option</th><th scope="col">Price</th></tr></thead>'
         f'<tbody>{"".join(rows)}</tbody>'
         '</table></div>'
@@ -195,11 +197,52 @@ def render_details(product):
 
 
 def render_faq(product):
+    def answer(item):
+        # a_html is trusted config HTML (e.g. a guide link); FAQ JSON-LD uses plain "a".
+        return item.get("a_html") or esc(item["a"])
+
     items = "".join(
-        f"<details><summary>{esc(item['q'])}</summary><p>{esc(item['a'])}</p></details>"
+        f"<details><summary>{esc(item['q'])}</summary><p>{answer(item)}</p></details>"
         for item in product["faq"]
     )
     return f'<div class="faq-list">{items}</div>'
+
+
+SLABS = [(20_000, 5), (25_000, 7), (30_000, 9), (35_000, 11), (40_000, 13), (45_000, 15), (50_000, 17)]
+
+
+def render_slab_table(product):
+    if product["group"] == "packaging":
+        return ""
+    base = from_price(product)
+    rows = []
+    for qty, pct in SLABS:
+        rows.append(
+            f'<tr><td>{qty:,}+</td><td>{pct}% off</td>'
+            f'<td>{money(base * (1 - pct / 100))}</td></tr>'
+        )
+    rows.append("<tr><td>50,000+</td><td>On request</td><td>Call / WhatsApp</td></tr>")
+    return (
+        "<h3>Bulk quantity slabs</h3>"
+        '<p class="note">Slab is based on the combined pencil and pen quantity in one order; packaging is excluded. '
+        "Prices below are discounted from the From price at the same percentage and remain exclusive of GST. "
+        "Orders above 50,000 pcs are confirmed on call.</p>"
+        '<div class="price-table-wrap"><table class="price-table">'
+        "<caption>Bulk discount slabs for pencils and pens (combined quantity).</caption>"
+        '<thead><tr><th scope="col">Combined quantity</th><th scope="col">Discount</th>'
+        '<th scope="col">From price after discount</th></tr></thead>'
+        f"<tbody>{''.join(rows)}</tbody></table></div>"
+    )
+
+
+def render_related_guides(product):
+    guides = product.get("related_guides") or []
+    if not guides:
+        return ""
+    items = "".join(
+        f'<li><a href="{esc(url)}">{esc(label)} &rarr;</a></li>' for label, url in guides
+    )
+    return f'<div class="product-guides"><h3>Related guides</h3><ul class="guide-links">{items}</ul></div>'
 
 
 def render_related(product):
@@ -588,15 +631,23 @@ def render_product_jsonld(product):
     data = {
         "@context": "https://schema.org",
         "@type": "Product",
+        "@id": f"{product_url(product)}#product",
         "name": product["name"],
         "sku": "GM-" + product["slug"].upper().replace("-", ""),
         "description": product["description"],
         "image": [image_url(image["src"]) for image in product["images"]],
         "url": product_url(product),
         "brand": {"@type": "Brand", "name": "GreenMate Pencils"},
+        "manufacturer": {"@type": "Organization", "name": "GreenMate Pencils", "url": f"{SITE}/"},
         "category": product["category"],
         "offers": offer_json(product),
     }
+    props = product.get("schema_properties") or []
+    if props:
+        data["additionalProperty"] = [
+            {"@type": "PropertyValue", "name": prop["name"], "value": prop["value"]}
+            for prop in props
+        ]
     return f'<script type="application/ld+json">\n{json.dumps(data, ensure_ascii=False, indent=2)}\n</script>'
 
 
@@ -653,10 +704,15 @@ def product_tokens(product):
         "PRODUCT_PHONE": esc(catalogue["phone_display"]),
         "PRODUCT_CATEGORY": esc(product["category"]),
         "PRODUCT_SUMMARY": esc(product["summary"]),
+        "PRODUCT_INTRO": (
+            f'<p class="product-summary">{esc(product["intro"])}</p>' if product.get("intro") else ""
+        ),
         "PRODUCT_BADGE": esc(product["badge"]),
         "PRODUCT_GALLERY": render_gallery(product),
         "PRODUCT_PRICE_PANEL": render_price_panel(product),
         "PRODUCT_PRICE_ROWS": render_price_rows(product),
+        "PRODUCT_SLABS": render_slab_table(product),
+        "PRODUCT_GUIDES": render_related_guides(product),
         "PRODUCT_SPECS": render_specs(product),
         "PRODUCT_DETAILS": render_details(product),
         "PRODUCT_FAQS": render_faq(product),

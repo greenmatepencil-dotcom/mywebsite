@@ -114,8 +114,8 @@ def wa_message(product):
 check("products.json", MOQ == 150, f"MOQ should be 150, found {MOQ}")
 check("products.json", catalogue.get("site") == SITE, "site URL should match the canonical host")
 check("products.json", CURRENCY == "INR", "currency should be INR")
-check("products.json", ORDER_NOTE == "Packaging and courier charges extra.",
-      "order note should say packaging and courier charges are extra")
+check("products.json", ORDER_NOTE == "Packaging is extra. Courier charges are payable by the customer at actuals.",
+      "order note should say courier charges are payable by the customer at actuals")
 check("products.json", len(PRODUCTS) == len(PRODUCT_BY_SLUG),
       "product slugs must be unique")
 check("products.json", len(PRODUCTS) == 7, f"expected 7 products, found {len(PRODUCTS)}")
@@ -374,8 +374,8 @@ for page, slug in PRODUCT_PAGES.items():
         quantity = offers.get("eligibleQuantity", {})
         check(page, quantity.get("minValue") == MOQ,
               f"Product JSON-LD eligibleQuantity should use {MOQ}")
-        check(page, quantity.get("unitText") == "pieces",
-              "Product JSON-LD eligibleQuantity unit should be pieces")
+        check(page, quantity.get("unitText") == "pcs per design",
+              "Product JSON-LD eligibleQuantity unit should be pcs per design")
         expected_images = [f"{SITE}/{image['src']}" for image in product["images"]]
         check(page, product_ld.get("image") == expected_images,
               "Product JSON-LD images do not match the product data")

@@ -228,7 +228,9 @@ def monthly_model(d, price: float, variable: float) -> dict:
             "fixed": fixed, "dep": dep, "marketing": marketing,
             "operating": operating, "cash": cash, "cumulative": cumulative,
         })
-    break_even = (fixed + dep) / (price - variable)
+    # Operating profit is revenue - 1.1 * (variable + fixed + depreciation),
+    # because marketing is 10% of manufacturing cost. Solve for qty = 0:
+    break_even = (1 + MARKETING_RATE) * (fixed + dep) / (price - (1 + MARKETING_RATE) * variable)
     payback = None
     previous = 0.0
     for row in rows:

@@ -2,7 +2,7 @@
   "site": "https://www.greenmatepencil.in",
   "currency": "INR",
   "moq": 150,
-  "order_note": "Packaging and courier charges extra.",
+  "order_note": "Packaging is extra. Courier charges are payable by the customer at actuals.",
   "whatsapp": "919994393711",
   "phone_display": "+91 99943 93711",
   "groups": [
@@ -31,9 +31,9 @@
       "group": "pencils",
       "badge": "Bestseller",
       "meta_title": "Paper Pencil Manufacturer in Sivakasi | GreenMate Pencils",
-      "meta_description": "Buy wood-free paper pencils made from recycled paper. From ₹3.88, MOQ 150 pcs per design, custom logo printing, no GST on pencils. Order on WhatsApp from Sivakasi.",
-      "summary": "A strong, wood-free pencil made from industrial waste paper, with 2B graphite and custom printing options.",
-      "description": "Strong wood-free paper pencil made from industrial waste paper with 2B graphite, available plain white or custom printed with your logo, name or theme.",
+      "meta_description": "Wood-free paper pencils, 174 mm long with 2B graphite. From ₹3.88, MOQ 150 pcs, custom logo printing, no GST on pencils. Sivakasi manufacturer. Get a quote on WhatsApp.",
+      "summary": "A strong, wood-free pencil made from industrial waste paper, with 2B graphite and a clean body suited to logo printing.",
+      "description": "Wood-free paper pencil made from industrial waste paper, 174 mm long, 7.9–8.1 mm thick, with 2B graphite. Custom logo printing available. MOQ 150 pcs per design. Price excludes GST; no GST applies on pencils.",
       "from_unit": "per pencil",
       "images": [
         {
@@ -67,22 +67,23 @@
         }
       ],
       "specs": [
-        "Made from industrial waste paper",
+        "Made from industrial waste paper (no wood)",
+        "Length: 174 mm",
+        "Thickness: 7.9–8.1 mm",
         "Round shape",
-        "Size and diameter similar to a regular wooden pencil",
         "2B graphite",
-        "Colours available",
+        "Clean white or coloured body; colours available on request",
         "Custom logo, name or theme printing",
         "MOQ 150 pcs per design"
       ],
       "details": [
         {
           "title": "Printing and customisation",
-          "body": "Plain white pencils start at ₹3.88. Single-colour and logo printing are available; share your artwork and quantity and we will confirm the price. Colour options are available on request."
+          "body": "Clean white or coloured pencils are available, and the clean body is best suited to logo printing. Share your artwork and quantity and we will confirm the printing price."
         },
         {
           "title": "Packing, GST and delivery",
-          "body": "Pencils have no GST. Prices shown exclude GST. Packaging and courier charges are extra. We confirm packing and dispatch details on WhatsApp."
+          "body": "Pencils have no GST. Prices shown exclude GST. Packaging and courier charges are extra. Lead time is 3–10 days depending on order quantity. Courier charges are payable by the customer at actuals. We confirm packing and dispatch details on WhatsApp."
         }
       ],
       "faq": [
@@ -101,6 +102,22 @@
         {
           "q": "Which colours are available?",
           "a": "Colours are available on request. Tell us the shade or theme you need and we will confirm what we can match."
+        },
+        {
+          "q": "What is the size of the paper pencil?",
+          "a": "The pencil is 174 mm long and 7.9–8.1 mm thick, with a 2B graphite lead."
+        },
+        {
+          "q": "Can it be sharpened with a regular sharpener?",
+          "a": "Yes. It sharpens with a regular sharpener."
+        },
+        {
+          "q": "What is the lead time?",
+          "a": "Lead time is 3–10 days depending on order quantity. We confirm the exact schedule on WhatsApp before production."
+        },
+        {
+          "q": "Can I order a sample?",
+          "a": "Samples are chargeable at minimum charges. Courier charges are payable by the customer at actuals. For orders outside India, courier charges are confirmed with you before booking."
         }
       ],
       "tax": {
@@ -112,6 +129,31 @@
         "newspaper-pencil",
         "seed-pencil",
         "sticker-pencil"
+      ],
+      "intro": "Our paper pencil is rolled from industrial waste paper around a 2B graphite lead. It is 174 mm long and 7.9–8.1 mm thick, so it feels like a normal pencil in the hand. It sharpens with a regular sharpener. Add your logo, school name or event theme for bulk orders.",
+      "schema_properties": [
+        {
+          "name": "Length",
+          "value": "174 mm"
+        },
+        {
+          "name": "Thickness",
+          "value": "7.9–8.1 mm"
+        },
+        {
+          "name": "Graphite",
+          "value": "2B"
+        }
+      ],
+      "related_guides": [
+        [
+          "Paper pencil vs wooden pencil",
+          "/guides/paper-pencil-vs-wooden-pencil.html"
+        ],
+        [
+          "Wholesale paper pencils buying guide",
+          "/guides/wholesale-paper-pencils-buying-guide.html"
+        ]
       ]
     },
     {
@@ -121,10 +163,10 @@
       "category": "Pencils",
       "group": "pencils",
       "badge": "Recycled",
-      "meta_title": "Recycled Newspaper Pencil Manufacturer | GreenMate Pencils",
-      "meta_description": "Buy recycled newspaper pencils from Sivakasi. From ₹3.88, MOQ 150 pcs per design, logo printing on request, no GST on pencils. Order on WhatsApp.",
+      "meta_title": "Newspaper Pencil Manufacturer in Sivakasi | GreenMate",
+      "meta_description": "Recycled newspaper pencils made from old newspaper, 174 mm long, 7.9–8.1 mm thick, 2B graphite. From ₹3.88, MOQ 150 pcs. Sivakasi manufacturer. Order on WhatsApp.",
       "summary": "A pencil rolled from old newspaper or printed waste paper, with a round body and 2B graphite.",
-      "description": "Eco-friendly newspaper pencil rolled from old newspaper or printed waste paper, with a round body and 2B graphite, available with custom logo, name or theme printing.",
+      "description": "Recycled pencil rolled from old newspaper or printed waste paper, 174 mm long, 7.9–8.1 mm thick, with 2B graphite. Custom logo printing available. MOQ 150 pcs per design. Price excludes GST; no GST applies on pencils.",
       "from_unit": "per pencil",
       "images": [
         {
@@ -154,20 +196,22 @@
       ],
       "specs": [
         "Made from old newspaper or printed waste paper",
+        "Length: 174 mm",
+        "Thickness: 7.9–8.1 mm",
         "Round shape",
-        "Size and diameter similar to a regular wooden pencil",
         "2B graphite",
+        "Printed newspaper texture remains visible",
         "Custom logo, name or theme printing",
         "MOQ 150 pcs per design"
       ],
       "details": [
         {
           "title": "Printing and customisation",
-          "body": "Plain newspaper pencils start at ₹3.88. Logo and custom printing are available as per your design; share the artwork and quantity and we will confirm the price."
+          "body": "The printed newspaper texture remains visible, giving the pencil a distinctive recycled, eco look. Logo and custom printing are available as per your design; share the artwork and quantity and we will confirm the price."
         },
         {
           "title": "Packing, GST and delivery",
-          "body": "Pencils have no GST. Prices shown exclude GST. Packaging and courier charges are extra. We confirm packing and dispatch details on WhatsApp."
+          "body": "Pencils have no GST. Prices shown exclude GST. Packaging and courier charges are extra. Lead time is 3–10 days depending on order quantity. Courier charges are payable by the customer at actuals. We confirm packing and dispatch details on WhatsApp."
         }
       ],
       "faq": [
@@ -186,6 +230,22 @@
         {
           "q": "Is there GST on newspaper pencils?",
           "a": "No GST on pencils. All prices shown exclude GST. Packaging and courier charges are extra."
+        },
+        {
+          "q": "What is the size of the newspaper pencil?",
+          "a": "The pencil is 174 mm long and 7.9–8.1 mm thick, with a 2B graphite lead."
+        },
+        {
+          "q": "Can it be sharpened with a regular sharpener?",
+          "a": "Yes. It sharpens with a regular sharpener."
+        },
+        {
+          "q": "What is the lead time?",
+          "a": "Lead time is 3–10 days depending on order quantity. We confirm the exact schedule on WhatsApp before production."
+        },
+        {
+          "q": "Can I order a sample?",
+          "a": "Samples are chargeable at minimum charges. Courier charges are payable by the customer at actuals. For orders outside India, courier charges are confirmed with you before booking."
         }
       ],
       "tax": {
@@ -197,6 +257,30 @@
         "paper-pencil",
         "seed-pencil",
         "paper-pen"
+      ],
+      "schema_properties": [
+        {
+          "name": "Length",
+          "value": "174 mm"
+        },
+        {
+          "name": "Thickness",
+          "value": "7.9–8.1 mm"
+        },
+        {
+          "name": "Graphite",
+          "value": "2B"
+        }
+      ],
+      "related_guides": [
+        [
+          "Wholesale paper pencils buying guide",
+          "/guides/wholesale-paper-pencils-buying-guide.html"
+        ],
+        [
+          "Paper pencil vs wooden pencil",
+          "/guides/paper-pencil-vs-wooden-pencil.html"
+        ]
       ]
     },
     {
@@ -206,12 +290,18 @@
       "category": "Pencils",
       "group": "pencils",
       "badge": "Plantable",
-      "meta_title": "Plantable Seed Pencil Manufacturer | GreenMate Pencils",
-      "meta_description": "Buy plantable seed pencils from Sivakasi. From ₹4.75, logo print ₹4.88, MOQ 150 pcs. Chilli, tomato, brinjal, spinach, tulsi and other seeds on request.",
+      "meta_title": "Plantable Seed Pencil Manufacturer | GreenMate Sivakasi",
+      "meta_description": "Plantable seed pencils with seed capsule, 7.9–8.1 mm thick. Chilli, tomato, brinjal, spinach, tulsi seeds. From ₹4.75, MOQ 150 pcs. Sivakasi manufacturer.",
       "summary": "A paper or newspaper pencil with a seed cover fixed at the back. The seeds are inside the cover.",
-      "description": "Plantable seed pencil with a seed cover fixed at the back containing chilli, tomato, brinjal, spinach, tulsi or other seeds on request, with custom logo printing.",
+      "description": "Plantable pencil with a seed capsule fixed at the back. Length with capsule 180–185 mm depending on seed variety. Chilli, tomato, brinjal, spinach and tulsi seeds available. Logo printing available. MOQ 150 pcs per design. Price excludes GST; no GST applies on pencils.",
       "from_unit": "per pencil",
-      "seed_options": ["Chilli", "Tomato", "Brinjal", "Spinach", "Tulsi"],
+      "seed_options": [
+        "Chilli",
+        "Tomato",
+        "Brinjal",
+        "Spinach",
+        "Tulsi"
+      ],
       "images": [
         {
           "src": "images/seed-pencil-1.jpg?v=2",
@@ -244,11 +334,12 @@
         }
       ],
       "specs": [
-        "Seed cover fixed at the back, seeds inside",
+        "Seed capsule fixed at the back, seeds inside the capsule",
+        "Length with capsule: 180–185 mm (depends on seed variety)",
+        "Thickness: 7.9–8.1 mm",
         "Available as a paper pencil or newspaper pencil",
         "Chilli, tomato, brinjal, spinach, tulsi and other seeds on request",
         "Round shape, 2B graphite",
-        "Colours available",
         "Custom logo, name or theme printing",
         "MOQ 150 pcs per design"
       ],
@@ -263,7 +354,11 @@
         },
         {
           "title": "Packing, GST and delivery",
-          "body": "Pencils have no GST. Prices shown exclude GST. Packaging and courier charges are extra. We confirm packing and dispatch details on WhatsApp."
+          "body": "Pencils have no GST. Prices shown exclude GST. Packaging and courier charges are extra. Lead time is 3–10 days depending on order quantity. Courier charges are payable by the customer at actuals. We confirm packing and dispatch details on WhatsApp."
+        },
+        {
+          "title": "Supply within India",
+          "body": "Seed pencils are supplied within India only and are not exported, as seeds are subject to phytosanitary restrictions."
         }
       ],
       "faq": [
@@ -281,7 +376,20 @@
         },
         {
           "q": "How do I plant the seed pencil?",
-          "a": "We share simple sowing instructions with your order. Growth depends on soil, water and your local climate."
+          "a": "Use the pencil until it is short, then plant the seed-capsule end 1–2 cm deep in loose, moist soil and water gently. Germination takes about 7–15 days depending on the seed, sunlight and watering. See the step-by-step planting guide.",
+          "a_html": "Use the pencil until it is short, then plant the seed-capsule end 1–2 cm deep in loose, moist soil and water gently. Germination takes about 7–15 days depending on the seed, sunlight and watering. See the <a href=\"/guides/how-to-plant-a-seed-pencil.html\">step-by-step planting guide</a>."
+        },
+        {
+          "q": "What is the lead time?",
+          "a": "Lead time is 3–10 days depending on order quantity. We confirm the exact schedule on WhatsApp before production."
+        },
+        {
+          "q": "Can I order a sample?",
+          "a": "Samples are chargeable at minimum charges. Courier charges are payable by the customer within India. Seed products are supplied within India only and are not exported."
+        },
+        {
+          "q": "Can you export seed pencils?",
+          "a": "No. Seed pencils are supplied within India only and are not exported, as seeds are subject to phytosanitary restrictions."
         }
       ],
       "tax": {
@@ -293,6 +401,34 @@
         "paper-pencil",
         "newspaper-pencil",
         "seed-paper-pen"
+      ],
+      "schema_properties": [
+        {
+          "name": "Length with capsule",
+          "value": "180–185 mm"
+        },
+        {
+          "name": "Thickness",
+          "value": "7.9–8.1 mm"
+        },
+        {
+          "name": "Graphite",
+          "value": "2B"
+        },
+        {
+          "name": "Seed varieties",
+          "value": "Chilli, tomato, brinjal, spinach, tulsi"
+        }
+      ],
+      "related_guides": [
+        [
+          "Seed pencils for corporate gifting",
+          "/guides/seed-pencils-for-corporate-gifting.html"
+        ],
+        [
+          "Wholesale paper pencils buying guide",
+          "/guides/wholesale-paper-pencils-buying-guide.html"
+        ]
       ]
     },
     {
@@ -302,10 +438,10 @@
       "category": "Pencils",
       "group": "pencils",
       "badge": "Event favourite",
-      "meta_title": "Custom Sticker Pencils for Events | GreenMate Pencils",
-      "meta_description": "Custom sticker pencils for events, parties and brands. ₹5.63 plain sticker, ₹6.88 with seed, MOQ 150 pcs per design. No GST on pencils. Order on WhatsApp.",
+      "meta_title": "Custom Printed Sticker Pencils | GreenMate Sivakasi",
+      "meta_description": "Full-colour sticker pencils on recycled paper for events, return gifts and brands. From ₹5.63, MOQ 150 pcs, custom design. Sivakasi manufacturer.",
       "summary": "A full-colour printed sticker wrapped around a recycled paper pencil, for events, parties and brand promotions.",
-      "description": "Full-colour custom sticker pencil for events, parties and brand promotions, available with a seed option and printed with your design.",
+      "description": "Full-colour printed sticker wrapped around a recycled paper pencil for events, parties and brand promotions. Sticker print area 25 mm width × 174 mm length. Seed option available. MOQ 150 pcs per design. Price excludes GST; no GST applies on pencils.",
       "from_unit": "per pencil",
       "images": [
         {
@@ -336,10 +472,11 @@
       ],
       "specs": [
         "Full-colour sticker print",
-        "Seed option available",
+        "Sticker print area: 25 mm width × 174 mm length",
+        "Artwork accepted: CDR and PDF",
         "Round shape, 2B graphite",
+        "Seed option available",
         "Custom logo, theme or any design",
-        "Sticker size and finish available on request",
         "MOQ 150 pcs per design"
       ],
       "details": [
@@ -353,7 +490,7 @@
         },
         {
           "title": "Packing, GST and delivery",
-          "body": "Pencils have no GST. Packaging and courier charges are extra. We confirm packing and dispatch details on WhatsApp."
+          "body": "Pencils have no GST. Packaging and courier charges are extra. Lead time is 3–10 days depending on order quantity. Courier charges are payable by the customer at actuals. We confirm packing and dispatch details on WhatsApp."
         }
       ],
       "faq": [
@@ -372,6 +509,18 @@
         {
           "q": "Is there GST on sticker pencils?",
           "a": "No GST on pencils. All prices shown exclude GST. Packaging and courier charges are extra."
+        },
+        {
+          "q": "What artwork file do you need?",
+          "a": "Please send your artwork as CDR or PDF. The sticker print area is 25 mm width × 174 mm length."
+        },
+        {
+          "q": "What is the lead time?",
+          "a": "Lead time is 3–10 days depending on order quantity. We confirm the exact schedule on WhatsApp before production."
+        },
+        {
+          "q": "Can I order a sample?",
+          "a": "Samples are chargeable at minimum charges. Courier charges are payable by the customer at actuals. For orders outside India, courier charges are confirmed with you before booking."
         }
       ],
       "tax": {
@@ -383,6 +532,26 @@
         "paper-pencil",
         "seed-pencil",
         "paper-pen"
+      ],
+      "schema_properties": [
+        {
+          "name": "Sticker print area",
+          "value": "25 mm width × 174 mm length"
+        },
+        {
+          "name": "Graphite",
+          "value": "2B"
+        }
+      ],
+      "related_guides": [
+        [
+          "Seed pencils for corporate gifting",
+          "/guides/seed-pencils-for-corporate-gifting.html"
+        ],
+        [
+          "Wholesale paper pencils buying guide",
+          "/guides/wholesale-paper-pencils-buying-guide.html"
+        ]
       ]
     },
     {
@@ -392,10 +561,10 @@
       "category": "Pens",
       "group": "pens",
       "badge": "Everyday",
-      "meta_title": "Biodegradable Paper Pen Manufacturer | GreenMate Pencils",
-      "meta_description": "Buy biodegradable paper pens from Sivakasi. From ₹4.75, logo print ₹4.88, MOQ 150 pcs. No GST on pens. Blue, black or red refill. Order on WhatsApp.",
+      "meta_title": "Paper Pen Manufacturer in Sivakasi | GreenMate Pencils",
+      "meta_description": "Eco-friendly paper pens with paper body and cap, blue, black or red refill. From ₹4.75, MOQ 150 pcs, logo printing. Sivakasi manufacturer.",
       "summary": "A pen with a paper body and paper cap, fitted with a quality blue, black or red refill.",
-      "description": "Biodegradable paper pen with a paper body and paper cap, filled with a quality blue, black or red refill, available with custom logo, name or theme printing.",
+      "description": "Paper pen with a paper body and cap, 155 mm long with cap and 8 mm thick, fitted with a 0.5 mm refill in blue, black or red. Custom logo printing available. MOQ 150 pcs per design. Price excludes GST; no GST applies on pens.",
       "from_unit": "per pen",
       "images": [
         {
@@ -425,9 +594,10 @@
       ],
       "specs": [
         "Paper body and paper cap",
-        "High quality refill in blue, black or red",
-        "Round shape",
-        "About 90% degradable",
+        "Length with cap: 155 mm",
+        "Thickness: 8 mm; custom thickness available on request",
+        "0.5 mm refill tip in blue, black or red",
+        "About 90% degradable — the paper body and cap are degradable; the refill is not",
         "Custom logo, name or theme printing",
         "MOQ 150 pcs per design"
       ],
@@ -438,7 +608,7 @@
         },
         {
           "title": "Packing, GST and delivery",
-          "body": "Paper pens have no GST. Prices shown exclude GST. Packaging and courier charges are extra. We confirm packing and dispatch details on WhatsApp."
+          "body": "Paper pens have no GST. Prices shown exclude GST. Packaging and courier charges are extra. Lead time is 3–10 days depending on order quantity. Courier charges are payable by the customer at actuals. We confirm packing and dispatch details on WhatsApp."
         }
       ],
       "faq": [
@@ -457,6 +627,18 @@
         {
           "q": "Is there GST on paper pens?",
           "a": "No GST on pens. All prices shown exclude GST. Packaging and courier charges are extra."
+        },
+        {
+          "q": "What does “about 90% degradable” mean?",
+          "a": "The paper body and cap are made of degradable material. Only the refill is not degradable, which is why the pen is described as about 90% degradable."
+        },
+        {
+          "q": "What is the lead time?",
+          "a": "Lead time is 3–10 days depending on order quantity. We confirm the exact schedule on WhatsApp before production."
+        },
+        {
+          "q": "Can I order a sample?",
+          "a": "Samples are chargeable at minimum charges. Courier charges are payable by the customer at actuals. For orders outside India, courier charges are confirmed with you before booking."
         }
       ],
       "tax": {
@@ -468,6 +650,30 @@
         "seed-paper-pen",
         "paper-pencil",
         "pencil-packaging-box"
+      ],
+      "schema_properties": [
+        {
+          "name": "Length with cap",
+          "value": "155 mm"
+        },
+        {
+          "name": "Thickness",
+          "value": "8 mm"
+        },
+        {
+          "name": "Refill tip",
+          "value": "0.5 mm"
+        }
+      ],
+      "related_guides": [
+        [
+          "Wholesale paper pencils buying guide",
+          "/guides/wholesale-paper-pencils-buying-guide.html"
+        ],
+        [
+          "Paper pen making machine guide",
+          "/guides/paper-pen-making-machine-guide.html"
+        ]
       ]
     },
     {
@@ -477,12 +683,18 @@
       "category": "Pens",
       "group": "pens",
       "badge": "Plantable",
-      "meta_title": "Plantable Seed Paper Pen | GreenMate Pencils",
-      "meta_description": "Buy plantable seed paper pens from Sivakasi. From ₹5.94, logo ₹6.06, sticker + seed ₹8.56, MOQ 150 pcs. No GST on pens. Order on WhatsApp.",
+      "meta_title": "Plantable Seed Paper Pen for Gifting | GreenMate",
+      "meta_description": "Plantable seed paper pens for corporate gifting and brand promotion. Chilli, tomato, brinjal, spinach, tulsi seeds. From ₹5.94, MOQ 150 pcs.",
       "summary": "A paper pen with a seed option, made for plantable corporate gifting and brand promotions.",
-      "description": "Plantable seed paper pen with a paper body and paper cap, available with chilli, tomato, brinjal, spinach, tulsi or other seeds on request, and custom logo printing.",
+      "description": "Plantable paper pen with a paper body and cap, 160–165 mm long with seed cover and 8 mm thick, fitted with a refill in blue, black or red. Chilli, tomato, brinjal, spinach and tulsi seeds available. MOQ 150 pcs per design. Price excludes GST; no GST applies on pens.",
       "from_unit": "per pen",
-      "seed_options": ["Chilli", "Tomato", "Brinjal", "Spinach", "Tulsi"],
+      "seed_options": [
+        "Chilli",
+        "Tomato",
+        "Brinjal",
+        "Spinach",
+        "Tulsi"
+      ],
       "images": [
         {
           "src": "images/seed-paper-pen-1.jpg?v=2",
@@ -520,11 +732,12 @@
         }
       ],
       "specs": [
-        "Paper body and paper cap, with a seed option",
+        "Paper body and paper cap with seed cover at the end",
+        "Length with seed cover: 160–165 mm (depends on seed variety)",
+        "Thickness: 8 mm",
+        "Refill in blue, black or red",
+        "About 90% degradable — the paper body and cap are degradable; the refill is not",
         "Chilli, tomato, brinjal, spinach, tulsi and other seeds on request",
-        "High quality refill in blue, black or red",
-        "Round shape",
-        "About 90% degradable",
         "Custom logo, name or theme printing",
         "MOQ 150 pcs per design"
       ],
@@ -539,7 +752,11 @@
         },
         {
           "title": "Packing, GST and delivery",
-          "body": "Paper pens have no GST. Prices shown exclude GST. Packaging and courier charges are extra. We confirm packing and dispatch details on WhatsApp."
+          "body": "Paper pens have no GST. Prices shown exclude GST. Packaging and courier charges are extra. Lead time is 3–10 days depending on order quantity. Courier charges are payable by the customer at actuals. We confirm packing and dispatch details on WhatsApp."
+        },
+        {
+          "title": "Supply within India",
+          "body": "Seed paper pens are supplied within India only and are not exported, as seeds are subject to phytosanitary restrictions."
         }
       ],
       "faq": [
@@ -558,6 +775,27 @@
         {
           "q": "Is there GST on seed paper pens?",
           "a": "No GST on pens. All prices shown exclude GST. Packaging and courier charges are extra."
+        },
+        {
+          "q": "How do I plant a seed paper pen?",
+          "a": "Plant the seed end of the pen 1–2 cm deep in loose, moist soil and water gently, following the same steps as for a seed pencil. Germination takes about 7–15 days depending on the seed, sunlight and watering. See the step-by-step planting guide.",
+          "a_html": "Plant the seed end of the pen 1–2 cm deep in loose, moist soil and water gently, following the same steps as for a seed pencil. Germination takes about 7–15 days depending on the seed, sunlight and watering. See the <a href=\"/guides/how-to-plant-a-seed-pencil.html\">step-by-step planting guide</a>."
+        },
+        {
+          "q": "What does “about 90% degradable” mean?",
+          "a": "The paper body and cap are made of degradable material. Only the refill is not degradable, which is why the pen is described as about 90% degradable."
+        },
+        {
+          "q": "What is the lead time?",
+          "a": "Lead time is 3–10 days depending on order quantity. We confirm the exact schedule on WhatsApp before production."
+        },
+        {
+          "q": "Can I order a sample?",
+          "a": "Samples are chargeable at minimum charges. Courier charges are payable by the customer within India. Seed products are supplied within India only and are not exported."
+        },
+        {
+          "q": "Can you export seed paper pens?",
+          "a": "No. Seed paper pens are supplied within India only and are not exported, as seeds are subject to phytosanitary restrictions."
         }
       ],
       "tax": {
@@ -569,6 +807,22 @@
         "paper-pen",
         "seed-pencil",
         "pencil-packaging-box"
+      ],
+      "schema_properties": [
+        {
+          "name": "Length with seed cover",
+          "value": "160–165 mm"
+        },
+        {
+          "name": "Thickness",
+          "value": "8 mm"
+        }
+      ],
+      "related_guides": [
+        [
+          "Seed pencils for corporate gifting",
+          "/guides/seed-pencils-for-corporate-gifting.html"
+        ]
       ]
     },
     {
@@ -578,10 +832,10 @@
       "category": "Packaging",
       "group": "packaging",
       "badge": "18% GST",
-      "meta_title": "Pencil Packaging Boxes and Cards | GreenMate Pencils",
-      "meta_description": "Pencil packaging boxes and cards from Sivakasi. 10-pencil box ₹3.69, 10-seed-pencil box ₹3.75, cards from ₹1.50. MOQ 150 pcs per design. 18% GST extra.",
-      "summary": "Recycled grey-board boxes and printed cards for packing pencils and pens, with single or multi-colour printing.",
-      "description": "Recycled grey-board pencil packaging boxes and printed cards, including 10-pencil boxes, 10-seed-pencil boxes, 1-pencil cards and 2-piece cards, with custom printing.",
+      "meta_title": "Custom Eco Pencil Packaging Box | GreenMate Sivakasi",
+      "meta_description": "Recycled grey-board pencil packaging boxes and cards, 260–320 GSM, interlock design with no glue. Cards from ₹1.50, 10-pencil box ₹3.69. Single or multi-colour printing. MOQ 150 pcs. 18% GST extra.",
+      "summary": "Recycled grey-board boxes and printed cards for packing pencils and pens. Cards from ₹1.50; 10-pencil box ₹3.69, plus GST.",
+      "description": "Recycled grey-board pencil packaging boxes and printed cards, 260–320 GSM, interlock design with no glue. Single or multi-colour printing. MOQ 150 pcs per design. Prices exclude 18% GST.",
       "from_unit": "per piece",
       "bulk_options": [
         "Single colour box",
@@ -637,10 +891,12 @@
       ],
       "specs": [
         "260 to 320 GSM recycled grey board",
-        "Single colour or multi colour printing",
         "Interlock design with no glue pasting, so the box can be reused",
-        "10-pencil and 10-seed-pencil boxes",
-        "1-pencil cards and 2-piece cards",
+        "Single strip package: 30 mm width × 205 mm length",
+        "2-piece package: 45 mm width × 205 mm length",
+        "10-pencil box: 120 mm width × 162 mm length",
+        "10-seed-pencil box: 120 mm width × 172 mm length",
+        "Single colour or multi colour printing",
         "Custom design printing",
         "MOQ 150 pcs per design"
       ],
@@ -651,7 +907,7 @@
         },
         {
           "title": "GST and delivery",
-          "body": "Packaging attracts 18% GST. Prices shown exclude GST. Packaging and courier charges are extra. We confirm the final specification and dispatch on WhatsApp."
+          "body": "Packaging attracts 18% GST. Prices shown exclude GST. Packaging and courier charges are extra. Courier charges are payable by the customer at actuals. We confirm the final specification and dispatch on WhatsApp."
         }
       ],
       "faq": [
@@ -670,6 +926,14 @@
         {
           "q": "Can the box be printed with my design?",
           "a": "Yes. Single-colour and multi-colour printing are available. Send your artwork and quantity to confirm the final specification."
+        },
+        {
+          "q": "Is the box reusable?",
+          "a": "Yes. The interlock design needs no glue pasting, so the box can be opened and reused."
+        },
+        {
+          "q": "Can I order a sample?",
+          "a": "Samples are chargeable at minimum charges. Courier charges are payable by the customer at actuals. For orders outside India, courier charges are confirmed with you before booking."
         }
       ],
       "tax": {
@@ -681,6 +945,34 @@
         "paper-pencil",
         "seed-pencil",
         "paper-pen"
+      ],
+      "schema_properties": [
+        {
+          "name": "Board",
+          "value": "260 to 320 GSM recycled grey board"
+        },
+        {
+          "name": "Single strip package",
+          "value": "30 mm width × 205 mm length"
+        },
+        {
+          "name": "2-piece package",
+          "value": "45 mm width × 205 mm length"
+        },
+        {
+          "name": "10-pencil box",
+          "value": "120 mm width × 162 mm length"
+        },
+        {
+          "name": "10-seed-pencil box",
+          "value": "120 mm width × 172 mm length"
+        }
+      ],
+      "related_guides": [
+        [
+          "Wholesale paper pencils buying guide",
+          "/guides/wholesale-paper-pencils-buying-guide.html"
+        ]
       ]
     }
   ]

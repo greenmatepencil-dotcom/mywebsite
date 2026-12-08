@@ -1204,6 +1204,12 @@ footer .copy {
 .review-actions{color:var(--leaf)!important;font-weight:600;margin-top:4px}
 .review-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;max-width:720px}
 .review-links a{color:var(--leaf);font-weight:600;text-decoration:underline}
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+.review-textcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow-md)}
+.review-textcard .review-stars{color:#f5a623;letter-spacing:2px;margin:0 0 8px}
+.review-textcard blockquote{margin:0;color:var(--ink);line-height:1.55}
+.review-textcard blockquote p{margin:0 0 10px}
+.review-textcard footer{margin-top:10px;color:var(--soft);font-size:.9rem}
 .gm-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px}
 .gm-modal[hidden]{display:none}
 .gm-backdrop{position:absolute;inset:0;background:rgba(7,32,19,.72);backdrop-filter:blur(3px)}
