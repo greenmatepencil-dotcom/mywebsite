@@ -160,38 +160,38 @@
         {
           "image": "images/step-1-cut-paper.webp",
           "alt": "Step 1: cutting recycled paper for paper pencils",
-          "title": "Paper cutting",
+          "title": "Step 1 — Paper cutting",
           "text": "Recycled industrial waste paper is cut to the size required for rolling."
         },
         {
           "image": "images/step-2-apply-glue.webp",
           "alt": "Step 2: applying glue to the paper sheet",
-          "title": "Glue application",
-          "text": "Our synthetic glue is applied in a thin layer so the rolled paper layers bond tightly."
+          "title": "Step 2 — Glue application",
+          "text": "Synthetic glue is applied in a thin layer so the rolled paper layers bond tightly."
         },
         {
           "image": "images/step-3-feed-machine.webp",
           "alt": "Step 3: rolling paper around a graphite core",
-          "title": "Rolling",
+          "title": "Step 3 — Rolling",
           "text": "The sheet is rolled around a 2B graphite core on the rolling machine."
         },
         {
           "image": "images/step-5-polish.webp",
-          "alt": "Step 5: polishing the pencil barrel",
-          "title": "Cutting & polishing",
-          "text": "Rods are cut to length and polished to a smooth, uniform barrel."
+          "alt": "Step 4 — Cutting & polishing",
+          "title": "Step 4 — Cutting & polishing",
+          "text": "Rolled rods are cut to length and polished to a smooth, uniform barrel."
         },
         {
           "image": "images/step-6-add-colour.webp",
-          "alt": "Step 6: adding colour to paper pencils",
-          "title": "Colour & printing",
+          "alt": "Step 5: adding colour to paper pencils",
+          "title": "Step 5 — Colour & printing",
           "text": "Clean white or custom colours are applied, with logo, name or theme printing where ordered."
         },
         {
           "image": "images/step-8-pack-send.webp",
-          "alt": "Step 8: packing paper pencils for dispatch",
-          "title": "Packing & dispatch",
-          "text": "Pencils are packed and dispatched to order. Lead time is 3–10 days depending on quantity."
+          "alt": "Step 6: packing paper pencils for dispatch",
+          "title": "Step 6 — Packing & dispatch",
+          "text": "Pencils are packed and dispatched to order. Lead time is typically 3–10 days depending on quantity."
         }
       ]
     },
@@ -326,26 +326,26 @@
         {
           "image": "images/step-1-cut-paper.webp",
           "alt": "Step 1: cutting newspaper for rolling",
-          "title": "Paper preparation",
+          "title": "Step 1 — Paper preparation",
           "text": "Old newspaper or printed waste paper is cut to size for rolling. The printed texture remains visible on the finished pencil."
         },
         {
           "image": "images/step-3-feed-machine.webp",
-          "alt": "Step 3: rolling newspaper around a graphite core",
-          "title": "Rolling",
+          "alt": "Step 2: rolling newspaper around a graphite core",
+          "title": "Step 2 — Rolling",
           "text": "The sheet is rolled around a 2B graphite core on the rolling machine."
         },
         {
           "image": "images/step-5-polish.webp",
-          "alt": "Step 5: polishing the pencil barrel",
-          "title": "Cutting & polishing",
+          "alt": "Step 3: polishing the pencil barrel",
+          "title": "Step 3 — Cutting & polishing",
           "text": "Rods are cut to length and polished to a smooth, uniform barrel."
         },
         {
           "image": "images/step-8-pack-send.webp",
-          "alt": "Step 8: packing newspaper pencils for dispatch",
-          "title": "Packing & dispatch",
-          "text": "Pencils are packed and dispatched to order. Lead time is 3–10 days depending on quantity."
+          "alt": "Step 4: packing newspaper pencils for dispatch",
+          "title": "Step 4 — Packing & dispatch",
+          "text": "Pencils are packed and dispatched to order. Lead time is typically 3–10 days depending on quantity."
         }
       ]
     },
@@ -501,26 +501,44 @@
         {
           "image": "images/step-1-cut-paper.webp",
           "alt": "Step 1: cutting paper for the pencil body",
-          "title": "Paper cutting",
+          "title": "Step 1 — Paper cutting",
           "text": "Paper or newspaper sheet is cut to the size required for rolling the pencil body."
+        },
+        {
+          "image": "images/step-2-apply-glue.webp",
+          "alt": "Step 2: applying glue to the paper sheet",
+          "title": "Step 2 — Glue application",
+          "text": "Synthetic glue is applied so layers bond firmly during rolling."
         },
         {
           "image": "images/step-3-feed-machine.webp",
           "alt": "Step 3: rolling the pencil body",
-          "title": "Rolling",
+          "title": "Step 3 — Rolling",
           "text": "The sheet is rolled around a 2B graphite core on the rolling machine."
         },
         {
+          "image": "images/step-5-polish.webp",
+          "alt": "Step 4: cutting and polishing",
+          "title": "Step 4 — Cutting & polishing",
+          "text": "Rods are cut to length and polished to a smooth, uniform barrel."
+        },
+        {
+          "image": "images/step-6-add-colour.webp",
+          "alt": "Step 5: colour and printing",
+          "title": "Step 5 — Colour & printing",
+          "text": "Clean white or custom colours are applied, with logo, name or theme printing where ordered."
+        },
+        {
           "image": "images/step-7-seed-capsule.webp",
-          "alt": "Step 7: fixing the seed capsule",
-          "title": "Seed capsule fixing",
+          "alt": "Step 6: fixing the seed capsule",
+          "title": "Step 6 — Seed capsule fixing",
           "text": "A seed capsule containing your chosen seeds is fixed at the back of the pencil. Length with capsule is 180–185 mm depending on seed variety."
         },
         {
           "image": "images/step-8-pack-send.webp",
-          "alt": "Step 8: packing seed pencils for dispatch",
-          "title": "Packing & dispatch",
-          "text": "Custom colour or logo printing is applied where ordered, then pencils are packed for dispatch within India."
+          "alt": "Step 7: packing seed pencils for dispatch",
+          "title": "Step 7 — Packing & dispatch",
+          "text": "Finished pencils are packed and dispatched within India. Seed pencils are supplied within India only."
         }
       ]
     },
@@ -650,27 +668,27 @@
       "process_steps": [
         {
           "image": "images/step-3-feed-machine.webp",
-          "alt": "Step 3: rolling the base paper pencil",
-          "title": "Base pencil",
+          "alt": "Base pencil rolling step",
+          "title": "Step 1 — Base pencil",
           "text": "A wood-free recycled paper pencil forms the base of the sticker pencil."
         },
         {
-          "image": "images/sticker-pencil-2.webp",
-          "alt": "Custom sticker design printed in full colour",
-          "title": "Sticker printing",
-          "text": "Your full-colour design is printed as a sticker. Please send artwork as CDR or PDF; the print area is 25 mm width × 174 mm length."
+          "image": "images/sticker-printing.webp",
+          "alt": "Sticker printing and creasing process",
+          "title": "Step 2 — Sticker printing & creasing",
+          "text": "Your full-colour design is printed and prepared as a sticker. Please send artwork as CDR or PDF; the print area is 25 mm width × 174 mm length."
         },
         {
-          "image": "images/sticker-pencil-1.webp",
-          "alt": "Full-colour sticker wrapped around a pencil",
-          "title": "Sticker wrapping",
+          "image": "images/sticker-wrapping.webp",
+          "alt": "Wrapping sticker around the pencil",
+          "title": "Step 3 — Sticker wrapping",
           "text": "The printed sticker is wrapped neatly around the pencil body."
         },
         {
           "image": "images/step-8-pack-send.webp",
-          "alt": "Step 8: packing sticker pencils for dispatch",
-          "title": "Packing & dispatch",
-          "text": "Finished sticker pencils are packed and dispatched. Lead time is 3–10 days depending on order quantity."
+          "alt": "Packing sticker pencils for dispatch",
+          "title": "Step 4 — Packing & dispatch",
+          "text": "Finished sticker pencils are packed and dispatched. Lead time is typically 3–10 days depending on order quantity."
         }
       ]
     },
@@ -1000,31 +1018,49 @@
         {
           "image": "images/pen-step-1-paper-cutting.webp",
           "alt": "Step 1 illustration: cutting 60–80 GSM craft paper from a reel",
-          "title": "Paper cutting",
+          "title": "Step 1 — Paper cutting",
           "text": "60–80 GSM craft paper is cut from the reel to the size required for pen bodies and caps."
+        },
+        {
+          "image": "images/pen-step-2-die-cutting-creasing.webp",
+          "alt": "Step 2 illustration: die-cutting and creasing the paper sheet",
+          "title": "Step 2 — Die-cutting & creasing",
+          "text": "Sheets are die-cut to the pen pattern and creased ready for rolling."
+        },
+        {
+          "image": "images/pen-step-3-refill-pasting.webp",
+          "alt": "Step 3 illustration: pasting a ballpoint refill onto the sheet",
+          "title": "Step 3 — Refill pasting",
+          "text": "A ballpoint refill is pasted in position on the sheet before rolling."
         },
         {
           "image": "images/pen-step-4-rolling.webp",
           "alt": "Step 4 illustration: machine rolling the sheet into a pen body",
-          "title": "Rolling",
+          "title": "Step 4 — Rolling",
           "text": "The sheet is fed into the pen making machine, which rolls it into the pen body around the refill."
+        },
+        {
+          "image": "images/pen-step-5-cap-making.webp",
+          "alt": "Step 5 illustration: crimping and gluing the paper cap",
+          "title": "Step 5 — Cap making",
+          "text": "The paper cap tube is crimped and glued at one end. Cap-making tools are included with the machine."
         },
         {
           "image": "images/pen-step-6-printing.webp",
           "alt": "Step 6 illustration: brand printing and custom sticker wrap",
-          "title": "Printing",
+          "title": "Step 6 — Printing",
           "text": "Brand or artwork printing is applied, or a custom sticker wrap where ordered."
         },
         {
           "image": "images/pen-step-7-seed-fixing.webp",
           "alt": "Step 7 illustration: fixing a seed capsule on the end of a pen",
-          "title": "Seed fixing",
+          "title": "Step 7 — Seed fixing",
           "text": "After printing, a seed capsule is fixed at the back end of the pen. Length with seed cover is 160–165 mm depending on seed variety."
         },
         {
           "image": "images/pen-step-8-packing-dispatch.webp",
           "alt": "Step 8 illustration: packing pens for dispatch",
-          "title": "Packing & dispatch",
+          "title": "Step 8 — Packing & dispatch",
           "text": "Pens are custom packed and dispatched within India. Seed paper pens are supplied within India only."
         }
       ]
