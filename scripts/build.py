@@ -221,12 +221,12 @@ def render_slab_table(product):
             f'<tr><td>{qty:,}+</td><td>{pct}% off</td>'
             f'<td>{money(base * (1 - pct / 100))}</td></tr>'
         )
-    rows.append("<tr><td>50,000+</td><td>On request</td><td>Call / WhatsApp</td></tr>")
+    rows.append("<tr><td>Above 60,000</td><td>On request</td><td>Call / WhatsApp</td></tr>")
     return (
         "<h3>Bulk quantity slabs</h3>"
         '<p class="note">Slab is based on the combined pencil and pen quantity in one order; packaging is excluded. '
         "Prices below are discounted from the From price at the same percentage and remain exclusive of GST. "
-        "Orders above 50,000 pcs are confirmed on call.</p>"
+        "Orders above 60,000 pcs are confirmed on call.</p>"
         '<div class="price-table-wrap"><table class="price-table">'
         "<caption>Bulk discount slabs for pencils and pens (combined quantity).</caption>"
         '<thead><tr><th scope="col">Combined quantity</th><th scope="col">Discount</th>'
