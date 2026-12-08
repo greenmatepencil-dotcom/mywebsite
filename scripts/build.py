@@ -790,12 +790,14 @@ def catalogue_tokens():
 
 
 def render(text, page_cfg, page):
+    skip_href = f"/{page}#main" if page != "index.html" else "#main"
     values = {
         "P": page_cfg["prefix"],
         "CSS_VERSION": cfg["css_version"],
         "CTA": page_cfg["cta"],
         "HOURS": page_cfg.get("hours", cfg["defaults"]["hours"]),
         "WA_ATTRS": page_cfg.get("wa_attrs", cfg["defaults"]["wa_attrs"]),
+        "SKIP_HREF": skip_href,
         "CUR_HOME": "",
         "CUR_PRODUCTS": "",
         "CUR_MACHINERY": "",
