@@ -590,6 +590,7 @@ for page, (price, video_id, hs_code, upload_date) in MACHINE_PAGES.items():
     html = path.read_text(encoding="utf-8")
     check(page, price in html, f"machine price {price} missing from detail page")
     check(page, price in hub_html, f"machine price {price} missing from machinery hub (spec drift)")
+    check(page, f'<h3><a href="/{page}">' in hub_html, "machinery hub title is not linked to its detail page")
     check(page, '"@type": "VideoObject"' in html, "VideoObject schema missing")
     check(page, f"embed/{video_id}" in html, "video embed ID missing from schema or player")
     check(page, f'"uploadDate": "{upload_date}"' in html, "VideoObject uploadDate missing or incorrect")
