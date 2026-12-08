@@ -325,27 +325,39 @@
       "process_steps": [
         {
           "image": "images/step-1-cut-paper.webp",
-          "alt": "Step 1: cutting newspaper for rolling",
-          "title": "Step 1 — Paper preparation",
-          "text": "Old newspaper or printed waste paper is cut to size for rolling. The printed texture remains visible on the finished pencil."
+          "alt": "Cutting recycled newspaper sheets to size for eco-friendly newspaper pencils in Sivakasi",
+          "title": "Step 1 — Cut paper",
+          "text": "Recycled newspaper sheets are cut to the required size before rolling into wooden-free newspaper pencils."
+        },
+        {
+          "image": "images/step-2-apply-glue.webp",
+          "alt": "Applying adhesive to newspaper sheet to bind layers around the graphite core for newspaper pencils",
+          "title": "Step 2 — Paste graphite",
+          "text": "Adhesive is applied to the prepared newspaper sheet so it bonds firmly around the graphite core during rolling."
         },
         {
           "image": "images/step-3-feed-machine.webp",
-          "alt": "Step 2: rolling newspaper around a graphite core",
-          "title": "Step 2 — Rolling",
-          "text": "The sheet is rolled around a 2B graphite core on the rolling machine."
+          "alt": "Feeding newspaper sheet into rolling machine to wrap graphite core for sustainable newspaper pencils",
+          "title": "Step 3 — Feed rolling machine",
+          "text": "The sheet is fed into the rolling machine, wrapping the graphite core into a tight newspaper pencil barrel."
+        },
+        {
+          "image": "images/step-4-dry-in-sun.webp",
+          "alt": "Sun drying rolled newspaper pencil rods to set the bond before polishing and packing",
+          "title": "Step 4 — Sun dry",
+          "text": "Rolled rods are sun dried so the adhesive sets properly before cutting, polishing and finishing."
         },
         {
           "image": "images/step-5-polish.webp",
-          "alt": "Step 3: polishing the pencil barrel",
-          "title": "Step 3 — Cutting & polishing",
-          "text": "Rods are cut to length and polished to a smooth, uniform barrel."
+          "alt": "Polishing newspaper pencil barrels to a smooth finish after sun drying in the production line",
+          "title": "Step 5 — Polish",
+          "text": "Cut rods are polished to a smooth, uniform finish, ready for branding or plain dispatch."
         },
         {
           "image": "images/step-8-pack-send.webp",
-          "alt": "Step 4: packing newspaper pencils for dispatch",
-          "title": "Step 4 — Packing & dispatch",
-          "text": "Pencils are packed and dispatched to order. Lead time is typically 3–10 days depending on quantity."
+          "alt": "Packing finished newspaper pencils for wholesale dispatch from Sivakasi manufacturer",
+          "title": "Step 6 — Pack and send",
+          "text": "Finished newspaper pencils are packed to order and dispatched. Lead time is typically 3–10 days depending on quantity."
         }
       ]
     },
