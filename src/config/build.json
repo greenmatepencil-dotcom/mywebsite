@@ -1,5 +1,5 @@
 {
-  "css_version": "59",
+  "css_version": "60",
   "defaults": {
     "hours": "9 AM to 6 PM, except govt holidays",
     "wa_attrs": "",

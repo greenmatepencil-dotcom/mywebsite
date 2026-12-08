@@ -1171,6 +1171,12 @@ footer .copy {
 .review-textcard blockquote{margin:0;color:var(--ink);line-height:1.55}
 .review-textcard blockquote p{margin:0 0 10px}
 .review-textcard footer{margin-top:10px;color:var(--soft);font-size:.9rem}
+.process-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px}
+.process-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-md)}
+.process-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.process-card-illustration img{aspect-ratio:1/1}
+.process-card h3{font-size:1.05rem;margin:14px 16px 6px}
+.process-card p{margin:0 16px 16px;color:var(--soft);line-height:1.5;font-size:.95rem}
 /* Social follow strip */
 .follow-wrap {
   margin-top: 12px;

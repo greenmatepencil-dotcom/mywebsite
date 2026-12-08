@@ -573,6 +573,28 @@ if redirect_path.exists():
           "the redirect page needs a canonical products URL")
 
 # ---------------------------------------------------------------------------
+# Product process sections and products comparison table
+# ---------------------------------------------------------------------------
+for product in PRODUCTS:
+    steps = product.get("process_steps") or []
+    page = f"products/{product['slug']}.html"
+    if not steps:
+        continue
+    html = (ROOT / page).read_text(encoding="utf-8") if (ROOT / page).exists() else ""
+    check(page, product.get("process_title", "") in html, "process section title missing")
+    for step in steps:
+        check(page, (ROOT / step["image"]).exists(), f"process image missing: {step['image']}")
+        check(page, step["image"] in html, f"process image not rendered: {step['image']}")
+
+pen_machine_html = (ROOT / "machinery/paper-pen-making-machine.html").read_text(encoding="utf-8") if (ROOT / "machinery/paper-pen-making-machine.html").exists() else ""
+check("machinery/paper-pen-making-machine.html", "How a paper pen is made" in pen_machine_html, "pen making process section missing")
+for n in range(1, 9):
+    check("machinery/paper-pen-making-machine.html", f"pen-step-{n}-" in pen_machine_html, f"pen process step {n} image missing")
+
+products_html = (ROOT / "products.html").read_text(encoding="utf-8") if (ROOT / "products.html").exists() else ""
+check("products.html", "Compare our pencils and pens" in products_html, "product comparison table missing")
+
+# ---------------------------------------------------------------------------
 # Machinery detail pages (hybrid hub + per-machine pages)
 # ---------------------------------------------------------------------------
 MACHINE_PAGES = {

@@ -245,6 +245,30 @@ def render_related_guides(product):
     return f'<div class="product-guides"><h3>Related guides</h3><ul class="guide-links">{items}</ul></div>'
 
 
+def render_process_steps(product):
+    steps = product.get("process_steps") or []
+    if not steps:
+        return ""
+
+    def card(step):
+        cls = (
+            "process-card process-card-illustration"
+            if step["image"].startswith(("images/step-", "images/pen-step-"))
+            else "process-card"
+        )
+        return (
+            f'<article class="{cls}"><img src="{esc(step["image"])}" alt="{esc(step["alt"])}" width="480" height="360" loading="lazy">'
+            f'<h3>{esc(step["title"])}</h3><p>{esc(step["text"])}</p></article>'
+        )
+
+    cards = "".join(card(step) for step in steps)
+    title = esc(product.get("process_title", "How it is made"))
+    return (
+        f'<section class="wrap product-process"><h2>{title}</h2>'
+        f'<div class="process-grid">{cards}</div></section>'
+    )
+
+
 def render_related(product):
     cards = []
     for slug in product["related"]:
@@ -713,6 +737,7 @@ def product_tokens(product):
         "PRODUCT_PRICE_ROWS": render_price_rows(product),
         "PRODUCT_SLABS": render_slab_table(product),
         "PRODUCT_GUIDES": render_related_guides(product),
+        "PRODUCT_PROCESS": render_process_steps(product),
         "PRODUCT_SPECS": render_specs(product),
         "PRODUCT_DETAILS": render_details(product),
         "PRODUCT_FAQS": render_faq(product),
