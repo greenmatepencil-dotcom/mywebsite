@@ -81,6 +81,30 @@
       "wa_attrs": " target=\"_blank\" rel=\"noopener\"",
       "footer_gap": "\n"
     },
+    "machinery/paper-pencil-rolling-machine.html": {
+      "prefix": "/",
+      "active": "machinery",
+      "cta": "contact.html#enquiry",
+      "footer_gap": "\n"
+    },
+    "machinery/dual-end-cutting-machine.html": {
+      "prefix": "/",
+      "active": "machinery",
+      "cta": "contact.html#enquiry",
+      "footer_gap": "\n"
+    },
+    "machinery/pencil-polishing-machine.html": {
+      "prefix": "/",
+      "active": "machinery",
+      "cta": "contact.html#enquiry",
+      "footer_gap": "\n"
+    },
+    "machinery/paper-pen-making-machine.html": {
+      "prefix": "/",
+      "active": "machinery",
+      "cta": "contact.html#enquiry",
+      "footer_gap": "\n"
+    },
     "export.html": {
       "prefix": "",
       "active": "export",

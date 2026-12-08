@@ -41,6 +41,12 @@ import build_catalogue  # noqa: E402
 
 OUT = ROOT / "machinery-catalogue.pdf"
 SOURCE = SRC / "pages" / "machinery.html"
+DETAIL_SLUGS = {
+    "rolling-machine": "paper-pencil-rolling-machine",
+    "cutting-machine": "dual-end-cutting-machine",
+    "polishing-machine": "pencil-polishing-machine",
+    "paper-pen-machine": "paper-pen-making-machine",
+}
 
 
 # ------------------------------------------------------------------- machinery
@@ -337,7 +343,7 @@ def machine_detail(machine: dict, eyebrow: str) -> str:
   <h3 class="block-title">Technical specifications</h3>
   <table class="spec-table">{spec_rows(machine)}</table>
 
-  <p class="footnote">Video demo and current specifications: <b>www.greenmatepencil.in/machinery.html#{escape(machine["id"])}</b>. Price is ex-works Sivakasi; GST, crate packing, freight and local transportation at actuals.</p>
+  <p class="footnote">Video demo and current specifications: <b>www.greenmatepencil.in/machinery/{DETAIL_SLUGS[machine["id"]]}.html</b>. Price is ex-works Sivakasi; GST, crate packing, freight and local transportation at actuals.</p>
 </section>
 """
 

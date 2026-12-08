@@ -573,6 +573,31 @@ if redirect_path.exists():
           "the redirect page needs a canonical products URL")
 
 # ---------------------------------------------------------------------------
+# Machinery detail pages (hybrid hub + per-machine pages)
+# ---------------------------------------------------------------------------
+MACHINE_PAGES = {
+    "machinery/paper-pencil-rolling-machine.html": ("₹1,40,000", "ubLkr7IJlE0", "8441 40 00"),
+    "machinery/dual-end-cutting-machine.html": ("₹75,000", "32MafYbFaVk", "8441 10 00"),
+    "machinery/pencil-polishing-machine.html": ("₹1,85,000", "WXgvqcEzmwI", "8460 12 00"),
+    "machinery/paper-pen-making-machine.html": ("₹58,000", "-SBYG18pyxY", "8439 30 90"),
+}
+hub_html = (ROOT / "machinery.html").read_text(encoding="utf-8") if (ROOT / "machinery.html").exists() else ""
+for page, (price, video_id, hs_code) in MACHINE_PAGES.items():
+    path = ROOT / page
+    check(page, path.exists(), "machinery detail page is missing")
+    if not path.exists():
+        continue
+    html = path.read_text(encoding="utf-8")
+    check(page, price in html, f"machine price {price} missing from detail page")
+    check(page, price in hub_html, f"machine price {price} missing from machinery hub (spec drift)")
+    check(page, '"@type": "VideoObject"' in html, "VideoObject schema missing")
+    check(page, f"embed/{video_id}" in html, "video embed ID missing from schema or player")
+    check(page, hs_code in html, f"HS code {hs_code} missing")
+    check(page, "30 days" in html and "18-month warranty" in html,
+          "lead time / warranty information missing")
+    check(page, 'href="/machinery.html"' in html, "breadcrumb link back to machinery hub missing")
+
+# ---------------------------------------------------------------------------
 # Generated output
 # ---------------------------------------------------------------------------
 build_check = subprocess.run(
