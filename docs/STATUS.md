@@ -164,10 +164,10 @@ or rename the files and update every reference in `src/pages/`, JSON-LD and
 Placeholder groups:
 
 - "How we make a paper pencil" on `index.html` now uses eight square photos for
-  all steps: `step-1-cut-paper.jpg?v=3`, `step-2-apply-glue.jpg?v=2`,
-  `step-3-feed-machine.jpg?v=2`, `step-4-dry-in-sun.jpg?v=2`,
-  `step-5-polish.jpg?v=2`, `step-6-add-colour.jpg?v=2`,
-  `step-7-seed-capsule.jpg?v=2` and `step-8-pack-send.jpg?v=2`. Each full square
+  all steps: `step-1-cut-paper.webp?v=3`, `step-2-apply-glue.webp?v=2`,
+  `step-3-feed-machine.webp?v=2`, `step-4-dry-in-sun.webp?v=2`,
+  `step-5-polish.webp?v=2`, `step-6-add-colour.webp?v=2`,
+  `step-7-seed-capsule.webp?v=2` and `step-8-pack-send.webp?v=2`. Each full square
   source is fitted into a square card with no baked-in padding, so the photo
   fills the container and the printed number stays fully visible. The original
   titles and descriptions are kept as `sr-only` text and each `alt` is
@@ -177,22 +177,22 @@ Placeholder groups:
   OG and structured data are unchanged.
 - Why choose GreenMate on `index.html` now shows four 4:3 photos loaded with
   `?v=3` after a further zoom-out: the full square source is fitted with padding
-  so no text is cropped. Files: `why-wood-free.jpg`, `why-safe-for-children.jpg`,
-  `why-own-machines-glue.jpg` and `why-made-in-sivakasi.jpg`. The original four
+  so no text is cropped. Files: `why-wood-free.webp`, `why-safe-for-children.webp`,
+  `why-own-machines-glue.webp` and `why-made-in-sivakasi.webp`. The original four
   headings and descriptions are kept as `sr-only` text and in each image's
   `alt`, so the SEO/accessibility content is preserved while the cards show
   images (CSS `v41`).
 - "How the order works" on `export.html` now shows four 4:3 step images loaded
-  with `?v=2`: `how-order-enquiry.jpg`, `how-order-proposal.jpg`,
-  `how-order-sample-factory-test.jpg` and `how-order-packing-dispatch.jpg`. The
+  with `?v=2`: `how-order-enquiry.webp`, `how-order-proposal.webp`,
+  `how-order-sample-factory-test.webp` and `how-order-packing-dispatch.webp`. The
   upload order matches the visible step numbers 1–4. Original step headings and
   descriptions are kept as `sr-only` text and each image has an SEO-optimised
   `alt` beginning with its step number (CSS `v42`). Title, description,
   canonical, OG and FAQ JSON-LD are unchanged.
 - "What we can supply" on `export.html` now uses four full square photos loaded
-  with `?v=2`: `supply-paper-pencils-pens.jpg`,
-  `supply-pencil-making-machines.jpg`, `supply-paper-pen-machines.jpg` and
-  `supply-raw-materials.jpg`. Each full square source is fitted with no baked-in
+  with `?v=2`: `supply-paper-pencils-pens.webp`,
+  `supply-pencil-making-machines.webp`, `supply-paper-pen-machines.webp` and
+  `supply-raw-materials.webp`. Each full square source is fitted with no baked-in
   padding, so the photo fills its card and the printed number stays fully
   visible. Every image already carries the number, title and description, so the
   original headings and paragraphs are kept as `sr-only` text and each link
@@ -226,26 +226,26 @@ Placeholder groups:
   machine alt was skipped because no such image exists yet. Image URLs, `?v=`
   values, title, description, canonical, OG, JSON-LD and CSS `v46` are
   unchanged.
-- Real photos now: `newspaper-pencil-1.jpg` (main), `newspaper-pencil-2.jpg` and
-  `newspaper-pencil-3.jpg` (extra gallery thumbnails on `products.html`). All
+- Real photos now: `newspaper-pencil-1.webp` (main), `newspaper-pencil-2.webp` and
+  `newspaper-pencil-3.webp` (extra gallery thumbnails on `products.html`). All
   three are 4:3 crops loaded with `?v=2` to bypass cached placeholders. They
   are also used as the `og:image` on the public pages.
-- Real photos now: `paper-pencil-1.jpg` (main), `paper-pencil-2.jpg` and
-  `paper-pencil-3.jpg` (extra gallery thumbnails on `products.html`). All three
+- Real photos now: `paper-pencil-1.webp` (main), `paper-pencil-2.webp` and
+  `paper-pencil-3.webp` (extra gallery thumbnails on `products.html`). All three
   are 4:3 crops loaded with `?v=3`.
-- Real photos now: `seed-pencil-1.jpg` (main), `seed-pencil-2.jpg` and
-  `seed-pencil-3.jpg` (extra gallery thumbnails on `products.html`). All three
+- Real photos now: `seed-pencil-1.webp` (main), `seed-pencil-2.webp` and
+  `seed-pencil-3.webp` (extra gallery thumbnails on `products.html`). All three
   are 4:3 crops; the first two load with `?v=2`, the rotated third with `?v=3`.
-- Real photos now: `sticker-pencil-1.jpg` (main) and `sticker-pencil-2.jpg`
+- Real photos now: `sticker-pencil-1.webp` (main) and `sticker-pencil-2.webp`
   (extra gallery thumbnail on `products.html`), both 4:3 crops loaded with
   `?v=3` after a 90° left rotation. Two pixel-identical uploads were reduced
   to one photo.
-- Real photos now: `pencil-packaging-box-1.jpg` (main),
-  `pencil-packaging-box-2.jpg` and `pencil-packaging-box-3.jpg` (extra gallery
+- Real photos now: `pencil-packaging-box-1.webp` (main),
+  `pencil-packaging-box-2.webp` and `pencil-packaging-box-3.webp` (extra gallery
   thumbnails on `products.html`), all 4:3 crops using the zoom-out padded style;
   the first two load with `?v=3` after a 90° left rotation, the third with `?v=2`.
   Two lower-detail uploads were dropped.
-- Real photo now: `rolling-machine.jpg` loaded with `?v=2` using the zoom-out
+- Real photo now: `rolling-machine.webp` loaded with `?v=2` using the zoom-out
   padded style. It is also the `og:image` on `machinery.html`, so that page's
   social preview changed.
 - All four machine images are video thumbnails: white circle with a black play
@@ -257,20 +257,20 @@ Placeholder groups:
   description and spec grid above the media figure; no separate
   `.machine-video-box` buttons remain.
 - One shared placeholder: `og-image.jpg`.
-- Real photos now: `paper-pen-1.jpg` (main), `paper-pen-2.jpg` and
-  `paper-pen-3.jpg` (extra gallery thumbnails on `products.html`), all 4:3
+- Real photos now: `paper-pen-1.webp` (main), `paper-pen-2.webp` and
+  `paper-pen-3.webp` (extra gallery thumbnails on `products.html`), all 4:3
   crops loaded with `?v=3` after zooming out with a padded border background.
-- Real photos now: `seed-paper-pen-1.jpg` (main), `seed-paper-pen-2.jpg` and
-  `seed-paper-pen-3.jpg` (extra gallery thumbnails on `products.html`), all 4:3
+- Real photos now: `seed-paper-pen-1.webp` (main), `seed-paper-pen-2.webp` and
+  `seed-paper-pen-3.webp` (extra gallery thumbnails on `products.html`), all 4:3
   crops using the zoom-out padded style; the first two load with `?v=2`, the
   rotated third with `?v=3`.
-- Real photo now: `paper-pen-machine.jpg` loaded with `?v=2` using the zoom-out
+- Real photo now: `paper-pen-machine.webp` loaded with `?v=2` using the zoom-out
   padded style. The JSON-LD machine image was updated too; the page `og:image`
   stays on the rolling machine photo.
-- Real photo now: `dual-end-cutting.jpg` loaded with `?v=2` using the zoom-out
+- Real photo now: `dual-end-cutting.webp` loaded with `?v=2` using the zoom-out
   padded style. The JSON-LD machine image was updated too; the page `og:image`
   stays on the rolling machine photo.
-- Real photo now: `polishing-machine.jpg` loaded with `?v=3` using the zoom-out
+- Real photo now: `polishing-machine.webp` loaded with `?v=3` using the zoom-out
   padded style. The first upload was the wrong image and was replaced at the
   same path; the JSON-LD machine image was updated too. The page `og:image`
   stays on the rolling machine photo.

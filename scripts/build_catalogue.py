@@ -36,7 +36,8 @@ for candidate in ("/root/.pdfenv", str(Path.home() / ".pdfenv")):
         if Path(candidate).is_dir() and candidate not in sys.path:
             sys.path.insert(0, candidate)
 
-from weasyprint import HTML  # noqa: E402
+from weasyprint import HTML
+from pdf_images import html_with_jpeg_images  # noqa: E402
 
 OUT = ROOT / "wholesale-catalogue.pdf"
 WATERMARK_SOFT = PDF_DIR / "watermark-soft.png"
@@ -242,7 +243,7 @@ def pack_block(product: dict) -> str:
     return (
         '<div class="pack">'
         '<div class="pack-photo">'
-        '<img src="../../images/pencil-packaging-box-1.jpg" alt="Recycled pencil packaging box">'
+        '<img src="../../images/pencil-packaging-box-1.webp" alt="Recycled pencil packaging box">'
         "</div>"
         f'<div class="pack-side"><ul>{bullets}</ul></div>'
         "</div>"
@@ -283,15 +284,15 @@ def main() -> None:
         "MIN_PENCIL": money(min(pencil_prices)),
         "MIN_PEN": money(min(pen_prices)),
         "PENCIL_PHOTOS": photos([
-            ("paper-pencil-1.jpg", "Paper pencil"),
-            ("newspaper-pencil-1.jpg", "Newspaper pencil"),
-            ("seed-pencil-1.jpg", "Seed pencil"),
-            ("sticker-pencil-1.jpg", "Sticker pencil"),
+            ("paper-pencil-1.webp", "Paper pencil"),
+            ("newspaper-pencil-1.webp", "Newspaper pencil"),
+            ("seed-pencil-1.webp", "Seed pencil"),
+            ("sticker-pencil-1.webp", "Sticker pencil"),
         ]),
         "PENCIL_TABLE": table_rows(by_group["pencils"]),
         "PEN_PHOTOS": photos([
-            ("paper-pen-1.jpg", "Paper pen"),
-            ("seed-paper-pen-1.jpg", "Seed paper pen"),
+            ("paper-pen-1.webp", "Paper pen"),
+            ("seed-paper-pen-1.webp", "Seed paper pen"),
         ]),
         "PEN_TABLE": table_rows(by_group["pens"]),
         "PACK_BLOCK": pack_block(by_group["packaging"][0]) + table_rows(by_group["packaging"]),
@@ -299,7 +300,7 @@ def main() -> None:
     for key, value in replacements.items():
         html = html.replace("{{" + key + "}}", value)
 
-    document = HTML(string=html, base_url=str(PDF_DIR)).render()
+    document = HTML(string=html_with_jpeg_images(html), base_url=str(PDF_DIR)).render()
     document.write_pdf(str(OUT))
     print(f"OK: {OUT.name} — {len(document.pages)} pages, {OUT.stat().st_size // 1024} KB")
 

@@ -345,51 +345,6 @@ nav a.nav-cta {
   flex-wrap: wrap;
 }
 
-.pencil {
-  display: flex;
-  align-items: center;
-  margin: 46px -40px 0;
-  transform: rotate(-3deg);
-  height: 60px;
-  position: relative;
-  top: 20px;
-}
-
-.pencil .body {
-  flex: 1;
-  height: 100%;
-  border-radius: 4px 0 0 4px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 35%, rgba(0, 0, 0, 0.22)),
-              repeating-linear-gradient(90deg, #e6e9e2 0 14px, #d3d8cf 14px 16px, #e6e9e2 16px 30px);
-}
-
-.pencil .tip {
-  width: 90px;
-  height: 100%;
-  background: #e8c9a0;
-  clip-path: polygon(100% 0, 0 50%, 100% 100%);
-}
-
-.pencil .lead-tip {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 30px;
-  height: 24px;
-  background: #2b2f2c;
-  clip-path: polygon(100% 0, 0 50%, 100% 100%);
-  z-index: 2;
-}
-
-.pencil .seed {
-  width: 52px;
-  height: 100%;
-  background: var(--leaf);
-  border-radius: 0 30px 30px 0;
-  box-shadow: inset 0 -10px 12px rgba(0, 0, 0, 0.2);
-}
-
 /* CARDS & GRIDS */
 .grid {
   display: grid;
@@ -1196,33 +1151,12 @@ footer .copy {
 }
 
 /* Google reviews card + modal */
-.review-card{display:flex;flex-direction:column;gap:8px;width:100%;max-width:720px;text-align:left;background:#fff;border:2px solid var(--leaf);border-radius:16px;padding:20px 22px;cursor:pointer;box-shadow:var(--shadow-md);font:inherit;color:var(--ink);transition:transform .2s ease,box-shadow .2s ease}
-.review-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(18,64,44,.18)}
-.review-badge{align-self:flex-start;background:var(--leaf);color:#fff;border-radius:999px;padding:4px 10px;font-size:.72rem;font-weight:700;letter-spacing:.08em}
-.review-card>strong{font-family:var(--head);font-size:1.25rem}
-.review-card>span:not(.review-badge){color:var(--soft);font-size:.95rem;line-height:1.5}
-.review-actions{color:var(--leaf)!important;font-weight:600;margin-top:4px}
-.review-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;max-width:720px}
-.review-links a{color:var(--leaf);font-weight:600;text-decoration:underline}
 .review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
 .review-textcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow-md)}
 .review-textcard .review-stars{color:#f5a623;letter-spacing:2px;margin:0 0 8px}
 .review-textcard blockquote{margin:0;color:var(--ink);line-height:1.55}
 .review-textcard blockquote p{margin:0 0 10px}
 .review-textcard footer{margin-top:10px;color:var(--soft);font-size:.9rem}
-.gm-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px}
-.gm-modal[hidden]{display:none}
-.gm-backdrop{position:absolute;inset:0;background:rgba(7,32,19,.72);backdrop-filter:blur(3px)}
-.gm-box{position:relative;width:min(900px,100%);background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);display:flex;flex-direction:column}
-.gm-head,.gm-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
-.gm-head{background:var(--leaf);color:#fff}
-.gm-head strong{font-family:var(--head)}
-.gm-head button,.gm-foot button{background:transparent;border:1px solid rgba(46,125,79,.4);color:var(--leaf);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
-.gm-head button{border-color:rgba(255,255,255,.5);color:#fff}
-.gm-foot{background:var(--leaf-light);color:var(--leaf)}
-.gm-foot a{color:var(--leaf);font-weight:600}
-.gm-foot .read-all-reviews{background:var(--leaf);color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700}
-.gm-box iframe{width:100%;height:min(82vh,680px);border:0;display:block}
 /* Social follow strip */
 .follow-wrap {
   margin-top: 12px;
@@ -1310,7 +1244,6 @@ footer .copy {
 
   .hero { padding-top: 34px; }
   .hero p { font-size: 1rem; margin: 0.85rem 0 1.3rem; }
-  .pencil { height: 44px; margin: 36px -24px 0; top: 12px; }
 
   .rail { padding: 2px 16px 10px; gap: 10px; }
   .pi { flex-basis: 175px; padding: 8px; }
@@ -1403,8 +1336,6 @@ footer .copy {
   .ico-ig { font-size: 0.68rem; }
   .ico-fb { font-size: 1.1rem; }
 
-  .review-card { padding: 16px; }
-  .review-links { gap: 10px; }
 }
 
 /* FAQ groups: two columns on desktop, stacked on phone/tablet */
@@ -1457,10 +1388,10 @@ section > h2::after {
 .lead { max-width: 70ch; }
 
 /* Uniform card behaviour across all pages */
-.card, .pi, .why div, .opts div, .review-card {
+.card, .pi, .why div, .opts div {
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
-.card:hover, .pi:hover, .why div:hover, .opts div:hover, .review-card:hover {
+.card:hover, .pi:hover, .why div:hover, .opts div:hover:hover {
   border-color: var(--leaf);
 }
 .pi:hover, .why div:hover, .opts div:hover {
@@ -1581,7 +1512,7 @@ section > h2::after {
   background: linear-gradient(90deg, rgba(27, 67, 50, 0.95), rgba(180, 83, 9, 0.82));
 }
 
-.card, .pi, .review-card {
+.card, .pi {
   border-color: rgba(180, 83, 9, 0.16);
 }
 
@@ -1677,7 +1608,7 @@ footer {
   }
 }
 
-.card, .pi, .why div, .opts div, .review-card {
+.card, .pi, .why div, .opts div {
   border: 1px solid rgba(180, 83, 9, 0.16);
 }
 
@@ -1731,11 +1662,6 @@ img, video, iframe {
   }
   .hero p {
     margin: 0.7rem 0 1.05rem;
-  }
-  .pencil {
-    height: 34px;
-    margin: 22px -24px 0;
-    top: 10px;
   }
   .mainph {
     aspect-ratio: 3 / 2;
@@ -1931,11 +1857,6 @@ body {
   color: var(--soft);
   font-size: 0.9rem;
   margin-top: 5px;
-}
-.tax-note {
-  color: var(--soft);
-  font-size: 0.84rem;
-  margin-top: 4px;
 }
 .order-note {
   color: var(--kraft);
@@ -2360,13 +2281,6 @@ body {
   }
 }
 
-.hero-note {
-  font-size: 0.86rem;
-  font-weight: 500;
-  color: #b7d2c1 !important;
-  margin: 0.9rem 0 0 !important;
-  max-width: 70ch;
-}
 
 /* Bulk order floating form (products page) */
 .bulk-fab {
@@ -2825,9 +2739,6 @@ nav a.nav-cta:hover {
 .trust-chips span::before {
   color: var(--leaf);
 }
-.pencil {
-  display: none;
-}
 
 .hero-inner {
   display: grid;
@@ -2945,7 +2856,6 @@ section > h2::after {
 .pi,
 .why div,
 .opts div,
-.review-card,
 .product-card,
 .related-card {
   border: 1px solid var(--line);

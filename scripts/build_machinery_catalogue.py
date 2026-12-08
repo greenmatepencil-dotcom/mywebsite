@@ -34,7 +34,8 @@ for candidate in ("/root/.pdfenv", str(Path.home() / ".pdfenv")):
         if Path(candidate).is_dir() and candidate not in sys.path:
             sys.path.insert(0, candidate)
 
-from weasyprint import HTML  # noqa: E402
+from weasyprint import HTML
+from pdf_images import html_with_jpeg_images  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_catalogue  # noqa: E402
@@ -399,7 +400,7 @@ def main() -> None:
     for key, value in replacements.items():
         html = html.replace("{{" + key + "}}", value)
 
-    document = HTML(string=html, base_url=str(PDF_DIR)).render()
+    document = HTML(string=html_with_jpeg_images(html), base_url=str(PDF_DIR)).render()
     document.write_pdf(str(OUT))
     print(f"OK: {OUT.name} — {len(document.pages)} pages, {OUT.stat().st_size // 1024} KB")
 

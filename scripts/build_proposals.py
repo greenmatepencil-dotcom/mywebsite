@@ -34,7 +34,8 @@ for candidate in ("/root/.pdfenv", str(Path.home() / ".pdfenv")):
         if Path(candidate).is_dir() and candidate not in sys.path:
             sys.path.insert(0, candidate)
 
-from weasyprint import HTML  # noqa: E402
+from weasyprint import HTML
+from pdf_images import html_with_jpeg_images  # noqa: E402
 
 # ---------------------------------------------------------------- assumptions
 DAYS_PER_MONTH = 26
@@ -85,7 +86,7 @@ PENCIL = {
     "consumables_rate": 0.02,
     "wastage_rate": 0.02,
     "packaging": [("Pencil box (₹2.10 per box ÷ 10 pencils)", 0.21)],
-    "photo": "paper-pencil-1.jpg",
+    "photo": "paper-pencil-1.webp",
     "photo_alt": "GreenMate recycled paper pencil",
     "unit": "pencil",
     "opportunity": (
@@ -137,7 +138,7 @@ PEN = {
     "consumables_rate": 0.0,
     "wastage_rate": 0.02,
     "packaging": [],
-    "photo": "paper-pen-1.jpg",
+    "photo": "paper-pen-1.webp",
     "photo_alt": "GreenMate recycled paper pen",
     "unit": "pen",
     "opportunity": (
@@ -614,7 +615,7 @@ def main() -> None:
     ]
     for d, body in jobs:
         html = fill(template, d, body)
-        document = HTML(string=html, base_url=str(PDF_DIR)).render()
+        document = HTML(string=html_with_jpeg_images(html), base_url=str(PDF_DIR)).render()
         out = ROOT / d["out"]
         document.write_pdf(str(out))
         print(f"OK: {out.name} - {len(document.pages)} pages, {out.stat().st_size // 1024} KB")
