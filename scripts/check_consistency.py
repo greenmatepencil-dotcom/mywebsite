@@ -576,13 +576,13 @@ if redirect_path.exists():
 # Machinery detail pages (hybrid hub + per-machine pages)
 # ---------------------------------------------------------------------------
 MACHINE_PAGES = {
-    "machinery/paper-pencil-rolling-machine.html": ("₹1,40,000", "ubLkr7IJlE0", "8441 40 00"),
-    "machinery/dual-end-cutting-machine.html": ("₹75,000", "32MafYbFaVk", "8441 10 00"),
-    "machinery/pencil-polishing-machine.html": ("₹1,85,000", "WXgvqcEzmwI", "8460 12 00"),
-    "machinery/paper-pen-making-machine.html": ("₹58,000", "-SBYG18pyxY", "8439 30 90"),
+    "machinery/paper-pencil-rolling-machine.html": ("₹1,40,000", "ubLkr7IJlE0", "8441 40 00", "2025-01-12T18:18:27-08:00"),
+    "machinery/dual-end-cutting-machine.html": ("₹75,000", "32MafYbFaVk", "8441 10 00", "2025-01-12T18:22:42-08:00"),
+    "machinery/pencil-polishing-machine.html": ("₹1,85,000", "WXgvqcEzmwI", "8460 12 00", "2026-11-18T22:17:50-08:00"),
+    "machinery/paper-pen-making-machine.html": ("₹58,000", "-SBYG18pyxY", "8439 30 90", "2025-07-04T03:12:17-07:00"),
 }
 hub_html = (ROOT / "machinery.html").read_text(encoding="utf-8") if (ROOT / "machinery.html").exists() else ""
-for page, (price, video_id, hs_code) in MACHINE_PAGES.items():
+for page, (price, video_id, hs_code, upload_date) in MACHINE_PAGES.items():
     path = ROOT / page
     check(page, path.exists(), "machinery detail page is missing")
     if not path.exists():
@@ -592,6 +592,7 @@ for page, (price, video_id, hs_code) in MACHINE_PAGES.items():
     check(page, price in hub_html, f"machine price {price} missing from machinery hub (spec drift)")
     check(page, '"@type": "VideoObject"' in html, "VideoObject schema missing")
     check(page, f"embed/{video_id}" in html, "video embed ID missing from schema or player")
+    check(page, f'"uploadDate": "{upload_date}"' in html, "VideoObject uploadDate missing or incorrect")
     check(page, hs_code in html, f"HS code {hs_code} missing")
     check(page, "30 days" in html and "18-month warranty" in html,
           "lead time / warranty information missing")
