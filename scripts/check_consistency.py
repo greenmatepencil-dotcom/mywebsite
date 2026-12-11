@@ -617,7 +617,8 @@ for page, (price, video_id, hs_code, upload_date) in MACHINE_PAGES.items():
     check(page, f"embed/{video_id}" in html, "video embed ID missing from schema or player")
     check(page, f'"uploadDate": "{upload_date}"' in html, "VideoObject uploadDate missing or incorrect")
     check(page, hs_code in html, f"HS code {hs_code} missing")
-    check(page, "30 days" in html and "18-month warranty" in html,
+    lead_time = "7 days" if page.endswith("paper-pen-making-machine.html") else "30 days"
+    check(page, lead_time in html and "18-month warranty" in html,
           "lead time / warranty information missing")
     check(page, 'href="/machinery.html"' in html, "breadcrumb link back to machinery hub missing")
 
