@@ -196,3 +196,22 @@
 .order-page .steps td.step { padding: 2.6mm 3.2mm; }
 .order-page .basis td { padding: 1.9mm 2.6mm; }
 .order-page .contact-band { margin-top: 3mm; }
+
+/* rupee glyph fallback + set-page fit */
+.mprice, .duo-price { font-family: 'Poppins', 'Inter', sans-serif; }
+.set-photos img { height: 30mm; }
+.request-note span { line-height: 1.4; }
+/* fit round 2: set page + pen kit note */
+.set-photos img { height: 24mm; }
+.set-photos { margin-bottom: 2.5mm; }
+.set-band td { padding: 3.5mm 6mm; }
+.set-table td { padding: 1.9mm 2.4mm; }
+.request-note { margin-top: 2.5mm; }
+.mh-photo img { height: 48mm; }
+.spec-table td { padding: 1.6mm 3mm; }
+.chip { padding: 1.1mm 0; }
+.mh-photo img { height: 44mm; }
+.footnote { font-size: 6.5pt; margin-top: 1.5mm; }
+.spec-table td { padding: 1.4mm 3mm; }
+.mh-tag { padding-bottom: 1mm; }
+.chips { margin-top: 1.5mm; }

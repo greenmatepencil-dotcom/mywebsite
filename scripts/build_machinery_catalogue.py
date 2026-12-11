@@ -343,8 +343,12 @@ def pencil_set_page(machines: dict[str, dict], line_balance: str = "", sun_dryin
   </div>
 
   <div class="request-note">
-    <strong>Logo printing / brand printing machine — available on request</strong>
-    <span>Hot-foil or pad printing attachment for pencil branding. Quoted separately with your artwork and production requirement.</span>
+    <strong>Standard kit with the pencil line set</strong>
+    <span>Extra sanding belts (2 pieces), graphite leads (5,000 pieces), paper (5,000 pieces), cutting blades, Allen keys and extra pulleys are included.</span>
+  </div>
+  <div class="request-note">
+    <strong>Pencil printing machine + die-making machine (1 set)</strong>
+    <span>Semi-automatic set — ₹1,25,000 · 1,500 pencils/hr · 0.25 HP, 50 Hz, single phase<br>Full-automatic with batch counter — ₹1,50,000 · 1 pencil/1.2 sec (approx. 3,000/hr) · 0.5 HP, 50 Hz, single phase</span>
   </div>
 
   <p class="footnote">Set price is the sum of the three machines, ex-works Sivakasi. GST, wooden crate packing, local transportation and freight are charged at actuals.</p>
@@ -362,6 +366,12 @@ def machine_detail(machine: dict, eyebrow: str) -> str:
         f'<div class="chip"><b>{escape(label)}</b><span>{escape(value)}</span></div>'
         for label, value in highlights
     )
+    kit_note = ""
+    if machine["id"] == "paper-pen-machine":
+        kit_note = (
+            '<div class="request-note"><strong>Standard kit included</strong>'
+            '<span>Allen key, spanner, tray, sprayer, brush, paper (500 pieces), refills (200), glue (1 kg) and paper caps (500).</span></div>'
+        )
     return f"""<!-- ============ {escape(machine["name"])} ============ -->
 <section class="page">
   <p class="eyebrow">{escape(eyebrow)}</p>
@@ -388,6 +398,7 @@ def machine_detail(machine: dict, eyebrow: str) -> str:
 
   <h3 class="block-title">Technical specifications</h3>
   <table class="spec-table">{spec_rows(machine)}</table>
+  {kit_note}
 
   <p class="footnote">Video demo and current specifications: <b>www.greenmatepencil.in/machinery/{DETAIL_SLUGS[machine["id"]]}.html</b>. Price is ex-works Sivakasi; GST, crate packing, freight and local transportation at actuals.</p>
 </section>
