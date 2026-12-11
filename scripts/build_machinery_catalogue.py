@@ -18,7 +18,7 @@ from __future__ import annotations
 import datetime as dt
 import re
 import sys
-from html import escape
+from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -170,7 +170,7 @@ def parse_detail_specs(slug: str) -> list[tuple[str, str]]:
             r'spec-label">(.*?)</span><span class="spec-val">(.*?)</span>', text, re.S
         )
     ]
-    return [(re.sub(r"<[^>]+>", "", label), re.sub(r"<[^>]+>", "", value)) for label, value in specs]
+    return [(unescape(re.sub(r"<[^>]+>", "", label)), unescape(re.sub(r"<[^>]+>", "", value))) for label, value in specs]
 
 
 def apply_detail_specs(machines: dict[str, dict]) -> None:
@@ -312,7 +312,7 @@ def pencil_set_page(machines: dict[str, dict], line_balance: str = "", sun_dryin
       <td class="sb-left">
         <p class="sb-kicker">Pencil line set &middot; 3 machines</p>
         <p class="sb-title">Rolling + Dual End Cutting + Polishing</p>
-        <p class="sb-sub">Approx. 3 CBM for the set, before wooden crate packing</p>
+        <p class="sb-sub">Approx. 2.7 CBM crated · Gross 374 kg (3 machines)</p>
       </td>
       <td class="sb-right">
         <span>Set price</span>

@@ -84,7 +84,7 @@
 .set-table td.money { font-size: 8.6pt; }
 
 .request-note {
-  margin-top: 4mm; padding: 3.6mm 4mm;
+  margin-top: 3mm; padding: 3mm 4mm;
   background: #fdf6e3; border-left: 2mm solid #f4c430; border-radius: 2mm;
 }
 .request-note strong {
@@ -96,11 +96,11 @@
 /* ---------- machine detail ---------- */
 .machine-hero { display: table; width: 100%; margin: 0 0 2mm; }
 .mh-photo { display: table-cell; width: 58%; vertical-align: top; padding-right: 6mm; }
-.mh-photo img { width: 100%; height: auto; border-radius: 2mm; border: 0.5pt solid #e4ded1; }
+.mh-photo img { width: 100%; height: 60mm; object-fit: cover; border-radius: 2mm; border: 0.5pt solid #e4ded1; }
 .mh-photo .cap { font-family: 'Poppins'; font-weight: 500; font-size: 7pt; color: #5f665d; margin-top: 1.4mm; }
 .mh-side { display: table-cell; width: 42%; vertical-align: top; }
 
-.price-tag { background: #1b4332; border-radius: 3mm; padding: 5mm; }
+.price-tag { background: #1b4332; border-radius: 3mm; padding: 4mm; }
 .price-tag span {
   display: block; font-family: 'Poppins'; font-weight: 600; font-size: 6.8pt;
   letter-spacing: 0.14em; text-transform: uppercase; color: #a8cbb6;
@@ -111,13 +111,13 @@
 }
 .price-tag em { font-style: normal; font-size: 7.2pt; color: #c9dbd0; }
 
-.chips { margin-top: 3mm; }
+.chips { margin-top: 2mm; }
 .mh-tag {
   font-family: 'Poppins'; font-weight: 600; font-size: 7pt;
   letter-spacing: 0.04em; text-transform: uppercase; color: #2e7d4f;
   padding-bottom: 2mm; border-bottom: 0.5pt solid #e4ded1;
 }
-.chip { padding: 1.8mm 0; border-bottom: 0.5pt solid #e4ded1; }
+.chip { padding: 1.3mm 0; border-bottom: 0.5pt solid #e4ded1; }
 .chip b {
   display: block; font-family: 'Poppins'; font-weight: 600; font-size: 6.8pt;
   letter-spacing: 0.06em; text-transform: uppercase; color: #5f665d;
@@ -126,7 +126,7 @@
 
 .spec-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 1mm; }
 .spec-table td {
-  padding: 2.4mm 3mm; border-bottom: 0.5pt solid #e4ded1;
+  padding: 1.9mm 3mm; border-bottom: 0.5pt solid #e4ded1;
   font-size: 8.8pt; vertical-align: top;
 }
 .spec-table td.lbl {
@@ -181,3 +181,18 @@
 
 /* keep small blocks together */
 .lineup tr, .chip, .fact, .countries3 td { break-inside: avoid; }
+
+.block-title { margin: 3mm 0 1.5mm; }
+.machine-hero { margin-bottom: 1mm; }
+/* fit: keep each machine + set page on one page */
+.mh-photo img { height: 54mm; }
+.spec-table td { padding: 1.7mm 3mm; }
+.set-photos img { height: 34mm; object-fit: cover; }
+.set-band td { padding: 4mm 6mm; }
+.footnote { font-size: 6.8pt; margin-top: 2mm; line-height: 1.4; }
+.order-page .block-title { margin: 3mm 0 1.5mm; }
+.basis td { padding: 1.8mm 2.4mm; }
+.order-page .steps { border-spacing: 2mm; }
+.order-page .steps td.step { padding: 2.6mm 3.2mm; }
+.order-page .basis td { padding: 1.9mm 2.6mm; }
+.order-page .contact-band { margin-top: 3mm; }

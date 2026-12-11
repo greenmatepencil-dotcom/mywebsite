@@ -123,7 +123,6 @@ def offer_json(product):
         "availability": "https://schema.org/InStock",
         "itemCondition": "https://schema.org/NewCondition",
         "seller": {"@id": f"{SITE}/#business"},
-        "priceValidUntil": "2027-12-31",
         "valueAddedTaxIncluded": False,
         "eligibleQuantity": {
             "@type": "QuantitativeValue",
