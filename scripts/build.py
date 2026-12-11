@@ -224,7 +224,7 @@ def render_slab_table(product):
         )
     rows.append("<tr><td>Above 60,000</td><td>On request</td><td>Call / WhatsApp</td></tr>")
     return (
-        "<h3>Bulk quantity slabs</h3>"
+        '<h3 class="slab-title">Bulk quantity slabs</h3>'
         '<p class="note">Slab is based on the combined pencil and pen quantity in one order; packaging is excluded. '
         "Prices below are discounted from the From price at the same percentage and remain exclusive of GST. "
         "Orders above 60,000 pcs are confirmed on call.</p>"

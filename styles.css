@@ -2858,6 +2858,15 @@ nav a.nav-cta:hover {
 section:not(.hero) {
   border-top: 1px solid rgba(27, 67, 50, 0.07);
 }
+section.wrap {
+  padding-block: 2rem;
+}
+section.wrap > p {
+  margin: 0 0 1rem;
+}
+.slab-title {
+  margin-top: 1.5rem;
+}
 section > .wrap > h2::after,
 section > h2::after {
   width: 42px;
