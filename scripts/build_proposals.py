@@ -298,6 +298,14 @@ def investment_page(d) -> str:
             '<div class="note-box"><b>Optional add-ons</b>'
             f'<ul class="checks" style="margin-top:1.5mm">{items}</ul></div>'
         )
+    polish_note = ""
+    if d["key"] == "pencil":
+        polish_note = (
+            '<div class="note-box warn"><b>Want full-speed rolling output?</b>'
+            '<p>This plan uses one polishing machine, so polishing (600-800 pcs/hr) sets the line speed. '
+            'An additional pencil polishing machine (₹1,85,000) or the automatic polishing model is available on request - '
+            "ask us and we will quote it separately. The ₹4,00,000 complete line investment above is unchanged.</p></div>"
+        )
     photo = (
         f'<div class="figure"><img src="../../images/{d["photo"]}" alt="{d["photo_alt"]}">'
         f'<div class="cap">{d["photo_alt"]} · made at GreenMate, Sivakasi</div></div>'
@@ -310,7 +318,7 @@ def investment_page(d) -> str:
         + '</div><div class="col">'
         + photo
         + f'<div class="note-box ok"><b>Capacity used in this plan</b><p>{d["capacity_note"]}.</p></div>'
-        + extras
+        + extras + polish_note
         + '</div></div>'
     )
 

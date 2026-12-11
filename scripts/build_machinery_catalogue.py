@@ -158,6 +158,40 @@ def parse_machines() -> dict[str, dict]:
     return machines
 
 
+DETAIL_DIR = SRC / "pages" / "machinery"
+
+
+def parse_detail_specs(slug: str) -> list[tuple[str, str]]:
+    """Full aligned spec grid from a machine detail page (single source of truth)."""
+    text = (DETAIL_DIR / f"{slug}.html").read_text(encoding="utf-8", errors="ignore")
+    specs = [
+        (re.sub(r"\s+", " ", label).strip(), re.sub(r"\s+", " ", value).strip())
+        for label, value in re.findall(
+            r'spec-label">(.*?)</span><span class="spec-val">(.*?)</span>', text, re.S
+        )
+    ]
+    return [(re.sub(r"<[^>]+>", "", label), re.sub(r"<[^>]+>", "", value)) for label, value in specs]
+
+
+def apply_detail_specs(machines: dict[str, dict]) -> None:
+    for mid, slug in DETAIL_SLUGS.items():
+        detail = parse_detail_specs(slug)
+        if len(detail) >= len(machines[mid]["specs"]):
+            machines[mid]["specs"] = detail
+
+
+def _clean_text(fragment: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", fragment)).strip()
+
+
+def rolling_notes() -> tuple[str, str]:
+    """Line-balancing paragraph and sun-drying step from the rolling detail page."""
+    text = (DETAIL_DIR / "paper-pencil-rolling-machine.html").read_text(encoding="utf-8", errors="ignore")
+    lb = re.search(r"Line balancing:</strong>(.*?)</p>", text, re.S)
+    dry = re.search(r"Sun drying\.</strong>(.*?)</li>", text, re.S)
+    return (_clean_text(lb.group(1)) if lb else "", _clean_text(dry.group(1)) if dry else "")
+
+
 # ---------------------------------------------------------------------- format
 def inr(value: int) -> str:
     """Indian digit grouping: 140000 -> ₹1,40,000."""
@@ -244,7 +278,7 @@ def lineup_table(machines: dict[str, dict]) -> str:
     )
 
 
-def pencil_set_page(machines: dict[str, dict]) -> str:
+def pencil_set_page(machines: dict[str, dict], line_balance: str = "", sun_drying: str = "") -> str:
     order = ["rolling-machine", "cutting-machine", "polishing-machine"]
     total = sum(price_value(machines[mid]) for mid in order)
     photos = "".join(
@@ -263,6 +297,8 @@ def pencil_set_page(machines: dict[str, dict]) -> str:
         "</tr>"
         for mid in order
     )
+    lb = escape(line_balance)
+    dry = escape(sun_drying)
     return f"""<!-- ============ PENCIL LINE SET ============ -->
 <section class="page">
   <p class="eyebrow">01 &middot; Pencil line</p>
@@ -296,6 +332,15 @@ def pencil_set_page(machines: dict[str, dict]) -> str:
     </tr></thead>
     <tbody>{rows}</tbody>
   </table>
+
+  <div class="request-note">
+    <strong>Line balancing</strong>
+    <span>{lb} An additional polishing machine, or the automatic polishing model, is available on request — ask us for a separate quote; the set price above is unchanged.</span>
+  </div>
+  <div class="request-note">
+    <strong>Sun drying — and rainy-day drying</strong>
+    <span>{dry}</span>
+  </div>
 
   <div class="request-note">
     <strong>Logo printing / brand printing machine — available on request</strong>
@@ -378,6 +423,8 @@ def cutting_polishing_page(machines: dict[str, dict]) -> str:
 
 def main() -> None:
     machines = parse_machines()
+    apply_detail_specs(machines)
+    line_balance, sun_drying = rolling_notes()
     build_catalogue.build_watermarks()
 
     issued = dt.date.today()
@@ -392,7 +439,7 @@ def main() -> None:
         "VALID_UNTIL": pretty(valid),
         "LINEUP_PHOTOS": lineup_photos(machines),
         "LINEUP_TABLE": lineup_table(machines),
-        "PENCIL_SET_PAGE": pencil_set_page(machines),
+        "PENCIL_SET_PAGE": pencil_set_page(machines, line_balance, sun_drying),
         "ROLLING_PAGE": machine_detail(machines["rolling-machine"], "01 · Pencil line"),
         "CUTTING_POLISHING_PAGE": cutting_polishing_page(machines),
         "PEN_PAGE": machine_detail(machines["paper-pen-machine"], "02 · Paper pens"),
