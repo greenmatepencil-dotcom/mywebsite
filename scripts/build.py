@@ -123,6 +123,7 @@ def offer_json(product):
         "availability": "https://schema.org/InStock",
         "itemCondition": "https://schema.org/NewCondition",
         "seller": {"@id": f"{SITE}/#business"},
+        "priceValidUntil": "2027-12-31",
         "valueAddedTaxIncluded": False,
         "eligibleQuantity": {
             "@type": "QuantitativeValue",
@@ -709,6 +710,15 @@ def contact_url(product, sample=False):
     return f"/contact.html?product={product['slug']}{suffix}#enquiry"
 
 
+def og_image_url(src):
+    # Share previews (WhatsApp/Facebook/LinkedIn) do not reliably render WebP;
+    # use the .jpg twin of the main image for og:/twitter: tags.
+    clean_src = src.split("?", 1)[0]
+    if clean_src.endswith(".webp"):
+        clean_src = clean_src[: -len(".webp")] + ".jpg"
+    return image_url(clean_src)
+
+
 def product_tokens(product):
     main = product["images"][0]
     price = from_price(product)
@@ -716,7 +726,7 @@ def product_tokens(product):
         "PRODUCT_META_TITLE": esc(product["meta_title"]),
         "PRODUCT_META_DESCRIPTION": esc(product["meta_description"]),
         "PRODUCT_CANONICAL": product_url(product),
-        "PRODUCT_OG_IMAGE": image_url(main["src"]),
+        "PRODUCT_OG_IMAGE": og_image_url(main["src"]),
         "PRODUCT_JSONLD": render_product_jsonld(product),
         "PRODUCT_BREADCRUMB_JSONLD": render_breadcrumb_jsonld(product),
         "PRODUCT_FAQ_JSONLD": render_faq_jsonld(product),
