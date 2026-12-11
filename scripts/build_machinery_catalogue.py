@@ -348,7 +348,7 @@ def pencil_set_page(machines: dict[str, dict], line_balance: str = "", sun_dryin
   </div>
   <div class="request-note">
     <strong>Pencil printing machine + die-making machine (1 set)</strong>
-    <span>Semi-automatic set — ₹1,25,000 · 1,500 pencils/hr · 0.25 HP, 50 Hz, single phase<br>Full-automatic with batch counter — ₹1,50,000 · 1 pencil/1.2 sec (approx. 3,000/hr) · 0.5 HP, 50 Hz, single phase</span>
+    <span>Semi-automatic set — ₹1,25,000 · 1,500 pencils/hr · 0.25 HP, 50 Hz, single phase<br>Full-automatic with batch counter — ₹1,50,000 · 1 pencil/1.2 sec (approx. 3,000/hr) · 0.5 HP, 50 Hz, single phase<br>Customisable to print pencils or pens.</span>
   </div>
 
   <p class="footnote">Set price is the sum of the three machines, ex-works Sivakasi. GST, wooden crate packing, local transportation and freight are charged at actuals.</p>
