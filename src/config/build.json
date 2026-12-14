@@ -1,7 +1,7 @@
 {
   "css_version": "63",
   "defaults": {
-    "hours": "9 AM to 6 PM, except govt holidays",
+    "hours": "9:59 AM to 6:00 PM (Mon–Sat), except govt holidays",
     "wa_attrs": "",
     "footer_gap": ""
   },
