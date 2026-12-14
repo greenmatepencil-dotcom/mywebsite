@@ -1,5 +1,5 @@
 {
-  "css_version": "62",
+  "css_version": "63",
   "defaults": {
     "hours": "9 AM to 6 PM, except govt holidays",
     "wa_attrs": "",
@@ -77,7 +77,6 @@
       "prefix": "",
       "active": "machinery",
       "cta": "contact.html#enquiry",
-      "hours": "9:00 AM – 6:00 PM (Mon – Sun)",
       "wa_attrs": " target=\"_blank\" rel=\"noopener\"",
       "footer_gap": "\n"
     },
