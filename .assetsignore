@@ -1,0 +1,19 @@
+# Files that must never be served as site content by Workers Static Assets.
+# Git-style patterns, one per line. See docs/cloudflare-migration.md.
+
+.git
+.gitignore
+.github
+
+# Sources and tooling, not deployable pages
+src
+scripts
+docs
+README.md
+
+# Platform and deployment config
+CNAME
+_headers
+_redirects
+wrangler.jsonc
+.assetsignore

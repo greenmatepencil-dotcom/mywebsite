@@ -5,8 +5,9 @@ The `CNAME` file in this directory binds that domain. There is no framework or
 backend: Pages serves the HTML files in this directory. All generated HTML
 pages come from `src/`; commit both the sources and the generated output. The
 hand-written `product.html` is a small noindex redirect to `products.html`.
-The repository is also ready for Cloudflare Pages (see `_headers`, `_redirects`
-and `docs/cloudflare-migration.md`).
+The repository is also deployed as a Cloudflare Worker with static assets (see
+`wrangler.jsonc`, `.assetsignore`, `_headers`, `_redirects` and
+`docs/cloudflare-migration.md`).
 
 ## Pages
 
@@ -57,8 +58,9 @@ The old catalogue anchors still work: `products.html#paper-pencil`,
 - `robots.txt`, `sitemap.xml` — search metadata; the sitemap lists every public
   page from `src/config/build.json` (everything except `404.html`), including
   the seven product details, with image entries for the product photos.
-- `_headers`, `_redirects` — Cloudflare Pages response headers (security and
-  cache) and redirects. GitHub Pages ignores both; see
+- `_headers`, `_redirects` — Cloudflare response headers (security and cache)
+  and redirects. `wrangler.jsonc` and `.assetsignore` configure the static
+  assets deployment. GitHub Pages ignores all four; see
   `docs/cloudflare-migration.md`.
 - `src/partials/` — shared head, nav, footer, analytics and SVG blocks.
 - `src/pages/` — one source file per page, plus

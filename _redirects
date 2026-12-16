@@ -1,5 +1,8 @@
-# Cloudflare Pages redirects. GitHub Pages ignores this file.
+# Cloudflare Workers Static Assets redirects. GitHub Pages ignores this file.
 # Redirect the apex domain to www with a zone-level Redirect Rule, not here:
 # _redirects cannot match on hostname. See docs/cloudflare-migration.md.
+
+# Serve the homepage explicitly (html_handling is "none", so nothing is rewritten).
+/ /index.html 200
 
 /product.html /products.html 301

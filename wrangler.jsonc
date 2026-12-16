@@ -1,0 +1,19 @@
+{
+  // Configuration for the Cloudflare Workers Static Assets deployment of this
+  // static site. GitHub Pages ignores this file; docs/cloudflare-migration.md
+  // explains the setup.
+  "name": "mywebsite",
+  "compatibility_date": "2026-12-10",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    // The deployable site files live at the repository root.
+    "directory": ".",
+    // Serve /products.html as-is instead of redirecting to /products,
+    // because canonicals, sitemap and internal links all use .html URLs.
+    "html_handling": "none",
+    // Serve 404.html with a 404 status for unknown paths.
+    "not_found_handling": "404-page"
+  }
+}
