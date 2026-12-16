@@ -1,0 +1,29 @@
+name: Deploy to Cloudflare
+
+# Deploys the site to the mywebsite Worker on every push to main.
+# Needs the repository secret CLOUDFLARE_API_TOKEN
+# (Account -> Workers Scripts -> Edit, scoped to this account).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 8e5ea2896da824ba4eb9882a5b5c0387
+          wranglerVersion: "4.174.0"
+          command: deploy
