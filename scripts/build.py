@@ -208,7 +208,7 @@ def render_faq(product):
     return f'<div class="faq-list">{items}</div>'
 
 
-SLABS = [(20_000, 5), (25_000, 7), (30_000, 9), (35_000, 11), (40_000, 13), (45_000, 15), (50_000, 17)]
+SLABS = [(1_000, 2), (2_500, 5), (5_000, 8), (10_000, 10)]
 
 
 def render_slab_table(product):
@@ -221,12 +221,15 @@ def render_slab_table(product):
             f'<tr><td>{qty:,}+</td><td>{pct}% off</td>'
             f'<td>{money(base * (1 - pct / 100))}</td></tr>'
         )
-    rows.append("<tr><td>Above 60,000</td><td>On request</td><td>Call / WhatsApp</td></tr>")
+    rows.append(
+        '<tr><td>Above 10,000</td><td>Bulk quote</td>'
+        '<td><a href="/bulk-orders.html">Request a quote</a></td></tr>'
+    )
     return (
         '<h3 class="slab-title">Bulk quantity slabs</h3>'
         '<p class="note">Slab is based on the combined pencil and pen quantity in one order; packaging is excluded. '
         "Prices below are discounted from the From price at the same percentage and remain exclusive of GST. "
-        "Orders above 60,000 pcs are confirmed on call.</p>"
+        'For more than 10,000 pcs, <a href="/bulk-orders.html">request a bulk quote</a>.</p>'
         '<div class="price-table-wrap"><table class="price-table">'
         "<caption>Bulk discount slabs for pencils and pens (combined quantity).</caption>"
         '<thead><tr><th scope="col">Combined quantity</th><th scope="col">Discount</th>'
@@ -601,14 +604,18 @@ BULK_SCRIPT = """
 """
 
 
+def render_bulk_fab(prefix):
+    return (
+        f'<a class="bulk-fab" href="{prefix}bulk-orders.html" id="bulk-order-open">'
+        '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">'
+        '<path fill="currentColor" d="M12 2 3 6.5v11L12 22l9-4.5v-11L12 2Zm0 2.2 6.6 3.3L12 10.8 5.4 7.5 12 4.2ZM5 9.2l6 3v7.4l-6-3V9.2Zm8 10.4v-7.4l6-3v7.4l-6 3Z"/>'
+        '</svg><span>Bulk order</span></a>'
+    )
+
+
 def render_bulk_order():
     items = "".join(render_bulk_item(product) for product in PRODUCTS)
     return (
-        '<button class="bulk-fab" type="button" id="bulk-order-open" '
-        'aria-haspopup="dialog" aria-controls="bulk-order" aria-expanded="false">'
-        '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">'
-        '<path fill="currentColor" d="M12 2 3 6.5v11L12 22l9-4.5v-11L12 2Zm0 2.2 6.6 3.3L12 10.8 5.4 7.5 12 4.2ZM5 9.2l6 3v7.4l-6-3V9.2Zm8 10.4v-7.4l6-3v7.4l-6 3Z"/>'
-        '</svg><span>Bulk order</span></button>'
         '<dialog class="bulk-order" id="bulk-order" aria-labelledby="bulk-order-title">'
         '<div class="bulk-head">'
         '<div><p class="product-kicker">Trade enquiry</p>'
@@ -765,7 +772,7 @@ def product_tokens(product):
         "PRODUCT_ORDER_NOTE": esc(ORDER_NOTE),
         "PRODUCT_PRICE_UNIT": esc(product["from_unit"]),
         "PRODUCT_IMAGE_ALT": esc(main["alt"]),
-        "BULK_ORDER": render_bulk_order(),
+        "BULK_FAB": render_bulk_fab("/"),
     }
 
 
@@ -794,7 +801,7 @@ def catalogue_tokens():
         "PRODUCT_GRID_PENS": render_product_grid("pens"),
         "PRODUCT_GRID_PACKAGING": render_product_grid("packaging"),
         "PRODUCT_DIALOGS": '<div class="quickviews">' + "".join(render_quickview(product) for product in PRODUCTS) + "</div>",
-        "BULK_ORDER": render_bulk_order(),
+        "BULK_FAB": render_bulk_fab(""),
     }
 
 
@@ -842,6 +849,8 @@ def build_page(page):
         tokens = catalogue_tokens()
     elif page == "contact.html":
         tokens = contact_tokens()
+    elif page == "bulk-orders.html":
+        tokens = {"BULK_ORDER": render_bulk_order()}
     for key in sorted(tokens, key=len, reverse=True):
         out = out.replace("{{" + key + "}}", tokens[key])
 

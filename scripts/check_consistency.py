@@ -19,6 +19,7 @@ cfg = json.loads((ROOT / "src/config/build.json").read_text(encoding="utf-8"))
 catalogue = json.loads((ROOT / "src/config/products.json").read_text(encoding="utf-8"))
 PAGES = list(cfg["pages"])
 PUBLIC_PAGES = [page for page in PAGES if page != "404.html"]
+BULK_PAGE = "bulk-orders.html"
 PRODUCTS = catalogue["products"]
 PRODUCT_BY_SLUG = {product["slug"]: product for product in PRODUCTS}
 PRODUCT_PAGES = {
@@ -448,97 +449,103 @@ if catalogue_path.exists():
     check("products.html", f"* {ORDER_NOTE}" in html,
           "catalogue packaging and courier note is missing")
 
-    check("products.html", html.count('id="bulk-order"') == 1,
+    # The bulk order form lives on the bulk orders page; the catalogue and
+    # product pages link to it with the sticky button.
+    bulk_path = ROOT / BULK_PAGE
+    bulk_html = bulk_path.read_text(encoding="utf-8") if bulk_path.exists() else ""
+    check(BULK_PAGE, bulk_html.count('id="bulk-order"') == 1,
           "bulk order dialog should appear exactly once")
-    check("products.html", html.count('class="bulk-fab"') == 1,
-          "bulk order floating button should appear exactly once")
-    check("products.html", f'id="bulk-confirm"' in html and
-          f'href="https://wa.me/{catalogue["whatsapp"]}"' in html,
+    check(BULK_PAGE, 'id="bulk-order-open"' in bulk_html,
+          "bulk order trigger button is missing")
+    check(BULK_PAGE, 'class="bulk-fab"' not in bulk_html,
+          "the bulk page should not show the sticky bulk button")
+    check(BULK_PAGE, f'id="bulk-confirm"' in bulk_html and
+          f'href="https://wa.me/{catalogue["whatsapp"]}"' in bulk_html,
           "bulk order WhatsApp confirm link is missing")
-    check("products.html", "encodeURIComponent(result.text)" in html,
+    check(BULK_PAGE, "encodeURIComponent(result.text)" in bulk_html,
           "bulk order message should be URL-encoded")
-    check("products.html", "Please confirm price, GST, packaging and courier." in html,
+    check(BULK_PAGE, "Please confirm price, GST, packaging and courier." in bulk_html,
           "bulk order message should ask for price, GST, packing and courier")
 
-    bulk_slugs = re.findall(r'data-bulk-product="([^"]+)"', html)
-    check("products.html", bulk_slugs == [product["slug"] for product in PRODUCTS],
+    bulk_slugs = re.findall(r'data-bulk-product="([^"]+)"', bulk_html)
+    check(BULK_PAGE, bulk_slugs == [product["slug"] for product in PRODUCTS],
           "bulk form should list every product once, in catalogue order")
     expected_option_rows = 0
     for product in PRODUCTS:
         slug = product["slug"]
-        check("products.html", f'data-bulk-product="{slug}"' in html,
+        check(BULK_PAGE, f'data-bulk-product="{slug}"' in bulk_html,
               f"bulk form is missing {slug}")
-        check("products.html", f'data-bulk-name="{product["name"]}"' in html,
+        check(BULK_PAGE, f'data-bulk-name="{product["name"]}"' in bulk_html,
               f"bulk form name is wrong for {slug}")
         options = product.get("seed_options") or product.get("bulk_options") or []
         if options:
             kind = "seed" if product.get("seed_options") else "packaging"
-            check("products.html", f'data-bulk-kind="{kind}"' in html,
+            check(BULK_PAGE, f'data-bulk-kind="{kind}"' in bulk_html,
                   f"bulk form option kind is missing for {slug}")
-            check("products.html", f'aria-controls="bulk-options-{slug}"' in html,
+            check(BULK_PAGE, f'aria-controls="bulk-options-{slug}"' in bulk_html,
                   f"bulk form option toggle is missing for {slug}")
-            check("products.html", f'id="bulk-options-{slug}"' in html,
+            check(BULK_PAGE, f'id="bulk-options-{slug}"' in bulk_html,
                   f"bulk form option panel is missing for {slug}")
-            check("products.html",
+            check(BULK_PAGE,
                   re.search(
                       rf'<div[^>]*class="bulk-options"[^>]*data-bulk-options[^>]*id="bulk-options-{re.escape(slug)}"',
-                      html,
+                      bulk_html,
                   ) is not None,
                   f"bulk form option panel needs its data hook for {slug}")
             for option in options:
                 option_slug = re.sub(r"[^a-z0-9]+", "-", option.lower()).strip("-")
-                check("products.html", f'data-bulk-option="{option_slug}"' in html,
+                check(BULK_PAGE, f'data-bulk-option="{option_slug}"' in bulk_html,
                       f"bulk form is missing {option} for {slug}")
-                check("products.html", f'data-bulk-option-name="{option}"' in html,
+                check(BULK_PAGE, f'data-bulk-option-name="{option}"' in bulk_html,
                       f"bulk form option name is wrong for {slug}: {option}")
             expected_option_rows += len(options)
 
-    check("products.html", len(re.findall(r'data-bulk-option="', html)) == expected_option_rows,
+    check(BULK_PAGE, len(re.findall(r'data-bulk-option="', bulk_html)) == expected_option_rows,
           "bulk form should render one row per seed or packaging option")
     expected_qty_inputs = (
         len([product for product in PRODUCTS
              if not (product.get("seed_options") or product.get("bulk_options"))])
         + expected_option_rows
     )
-    qty_tags = re.findall(r'<input[^>]*data-bulk-qty[^>]*>', html)
-    check("products.html", len(qty_tags) == expected_qty_inputs,
+    qty_tags = re.findall(r'<input[^>]*data-bulk-qty[^>]*>', bulk_html)
+    check(BULK_PAGE, len(qty_tags) == expected_qty_inputs,
           f"expected {expected_qty_inputs} bulk quantity inputs, found {len(qty_tags)}")
     for tag in qty_tags:
-        check("products.html", 'type="number"' in tag,
+        check(BULK_PAGE, 'type="number"' in tag,
               "bulk quantity input should be numeric")
-        check("products.html", 'min="1"' in tag,
+        check(BULK_PAGE, 'min="1"' in tag,
               "bulk quantity input should allow any positive number")
-        check("products.html", 'min="150"' not in tag,
+        check(BULK_PAGE, 'min="150"' not in tag,
               "bulk quantity input must not enforce the MOQ")
-        check("products.html", 'placeholder="Qty"' in tag,
+        check(BULK_PAGE, 'placeholder="Qty"' in tag,
               "bulk quantity input should prompt the user")
-        check("products.html", "disabled" in tag,
+        check(BULK_PAGE, "disabled" in tag,
               "bulk quantity input should start disabled")
-        check("products.html", "value=" not in tag,
+        check(BULK_PAGE, "value=" not in tag,
               "bulk quantity input should start empty")
+
+    check("products.html", html.count('class="bulk-fab"') == 1,
+          "catalogue should show the sticky bulk button")
+    check("products.html", 'href="bulk-orders.html"' in html,
+          "catalogue sticky bulk button should link to the bulk page")
+    check("products.html", 'id="bulk-order"' not in html,
+          "catalogue should link to the bulk page instead of embedding the form")
 
     for page in PRODUCT_PAGES:
         product_html = (ROOT / page).read_text(encoding="utf-8")
-        check(page, product_html.count('id="bulk-order"') == 1,
-              "bulk order dialog should appear exactly once on product pages")
         check(page, product_html.count('class="bulk-fab"') == 1,
-              "bulk order button should appear exactly once on product pages")
-        check(page, 'id="bulk-order-form"' in product_html,
-              "bulk order form is missing on the product page")
-        detail_slugs = re.findall(r'data-bulk-product="([^"]+)"', product_html)
-        check(page, detail_slugs == [product["slug"] for product in PRODUCTS],
-              "product page bulk form should list every product once, in catalogue order")
-        check(page, 'encodeURIComponent(result.text)' in product_html,
-              "product page bulk order message should be URL-encoded")
-        check(page, len(re.findall(r'<input[^>]*data-bulk-qty', product_html)) == expected_qty_inputs,
-              "product page bulk form should have one quantity input per product or option")
+              "product page should show the sticky bulk button")
+        check(page, 'href="/bulk-orders.html"' in product_html,
+              "product page sticky bulk button should link to the bulk page")
+        check(page, 'id="bulk-order"' not in product_html,
+              "product pages should link to the bulk page instead of embedding the form")
 
     for page in PAGES:
-        if page == "products.html" or page in PRODUCT_PAGES:
+        if page in ("products.html", BULK_PAGE) or page in PRODUCT_PAGES:
             continue
         page_html = (ROOT / page).read_text(encoding="utf-8")
         check(page, 'id="bulk-order"' not in page_html,
-              "bulk order form should only appear on the catalogue and product pages")
+              "bulk order form should only appear on the bulk orders page")
         check(page, 'class="bulk-fab"' not in page_html,
               "bulk order button should only appear on the catalogue and product pages")
 

@@ -13,10 +13,10 @@ The repository is also deployed as a Cloudflare Worker with static assets (see
 
 - `index.html` — home: hero, product rail, making process, reviews modal, FAQ.
 - `products.html` — product catalogue with price/MOQ cards, grouped sections,
-  a native quick view for every product and a floating bulk order form.
+  a native quick view for every product and the sticky bulk order link.
 - `products/<slug>.html` — seven product detail pages with gallery, prices,
   specifications, FAQs, related products, `Product` structured data and the same
-  floating bulk order form.
+  sticky bulk order link.
 - `machinery.html` — machines, specs and inline YouTube demos.
 - `export.html` — export information and buyer FAQ.
 - `bulk-orders.html` — wholesale and bulk order landing page: who buys in bulk,
@@ -113,9 +113,10 @@ have no GST; packaging has 18% GST. All listed prices exclude GST. Products
 without a confirmed variant price use an `Ask us` row instead of inventing a
 number.
 
-The floating **Bulk order** form is generated from the same file and appears on
-the catalogue and on every product detail page. Every product gets a checkbox;
-quantity starts empty and disabled until
+The **Bulk order** form is generated from the same file and lives on the bulk
+orders page, opened from the hero button. The sticky **Bulk order** button on
+the catalogue and on every product detail page links there. Every product gets
+a checkbox; quantity starts empty and disabled until
 the product is ticked. `seed-pencil` and `seed-paper-pen` use their
 `seed_options` list, so each seed gets its own checkbox and quantity. The
 packaging product uses `bulk_options`, so single-colour box, multi-colour box,
@@ -138,8 +139,9 @@ pill on `products.html` and all seven product pages opens it in a new tab, where
 the browser's PDF viewer shows it and offers download/save.
 
 - Every price comes from `products.json`. Each line shows the list rate plus the
-  10% (20,000+ pcs) and 20% (50,000+ pcs) tiers, calculated on the total order
-  quantity across all products combined.
+  5,000+ (8% off) and 10,000+ (10% off) tiers, calculated on the total order
+  quantity across all products combined. Above 10,000 pcs the card points to
+  `greenmatepencil.in/bulk-orders.html`.
 - The cover states the issue date and the 14-day validity, filled in at build
   time. The terms page covers the combined-quantity rule, 0% GST on pencils and
   pens, 18% GST on packaging, the ₹550 pencil die valid up to 1,00,000 prints,

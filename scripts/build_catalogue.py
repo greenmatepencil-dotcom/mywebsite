@@ -210,8 +210,8 @@ def table_rows(products: list[dict]) -> str:
             else:
                 value = row["price"]
                 cells.append(f'<td class="money list">{money(value)}</td>')
-                cells.append(f'<td class="money">{tier_price(value, "0.05")}</td>')
-                cells.append(f'<td class="money best">{tier_price(value, "0.17")}</td>')
+                cells.append(f'<td class="money">{tier_price(value, "0.08")}</td>')
+                cells.append(f'<td class="money best">{tier_price(value, "0.10")}</td>')
             rows.append("<tr>" + "".join(cells) + "</tr>")
     return (
         '<table class="rate">'
@@ -222,8 +222,8 @@ def table_rows(products: list[dict]) -> str:
         "<thead><tr>"
         "<th>Product</th><th>Variant</th>"
         '<th class="num">List rate</th>'
-        '<th class="num">20,000+<small>5% off</small></th>'
-        '<th class="num">50,000<small>17% off</small></th>'
+        '<th class="num">5,000+<small>8% off</small></th>'
+        '<th class="num">10,000+<small>10% off</small></th>'
         "</tr></thead>"
         "<tbody>" + "".join(rows) + "</tbody></table>"
     )

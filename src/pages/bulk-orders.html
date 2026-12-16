@@ -22,7 +22,7 @@
       "name": "What is the minimum order quantity?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "MOQ is 150 pcs per design for pencils and pens. Volume rates apply from 20,000 pcs and 50,000 pcs of combined quantity, as shown in the current rate card."
+        "text": "MOQ is 150 pcs per design for pencils and pens. Volume rates start at 1,000 pcs and rise to 10% off at 10,000 pcs of combined quantity; above 10,000 pcs we quote individually."
       }
     },
     {
@@ -99,7 +99,7 @@
 <p class="eyebrow">Wholesale &middot; Corporate gifting &middot; Export</p>
 <h1>Bulk Orders, Factory-Direct</h1>
 <p>Paper pencils, plantable seed pencils, paper pens and packaging in wholesale quantities &mdash; with your logo, your colours and your packing. Made in our own factory in Sivakasi, Tamil Nadu.</p>
-<div class="btns"><a class="btn btn-sun" href="contact.html#enquiry">Send your requirement</a><a class="btn btn-line" href="wholesale-catalogue.pdf" target="_blank" rel="noopener">Get the rate card</a></div>
+<div class="btns"><button class="btn btn-sun" type="button" id="bulk-order-open" aria-haspopup="dialog" aria-controls="bulk-order" aria-expanded="false">Build your bulk order</button><a class="btn btn-line" href="contact.html#enquiry">Send your requirement</a><a class="btn btn-line" href="wholesale-catalogue.pdf" target="_blank" rel="noopener">Get the rate card</a></div>
 </div></section>
 
 <section><div class="wrap">
@@ -130,7 +130,7 @@
 <p class="lead">The short version. Your quotation confirms everything in writing.</p>
 <div class="opts">
 <div><h3>MOQ</h3><p>150 pcs per design. You can mix products in one order.</p></div>
-<div><h3>Volume rates</h3><p>Tier rates from 20,000 pcs and 50,000 pcs of combined quantity. The <a href="wholesale-catalogue.pdf" target="_blank" rel="noopener">rate card</a> shows the current tiers.</p></div>
+<div><h3>Volume rates</h3><p>1,000+ 2%, 2,500+ 5%, 5,000+ 8%, 10,000+ 10% off, on the combined pencil and pen quantity. Above 10,000 pcs we quote individually. The <a href="wholesale-catalogue.pdf" target="_blank" rel="noopener">rate card</a> shows the same slabs.</p></div>
 <div><h3>GST</h3><p>No GST on pencils and pens. Packaging attracts 18% GST. Listed prices exclude GST.</p></div>
 <div><h3>Packing &amp; courier</h3><p>Packaging is extra. Courier charges are paid by the customer at actuals.</p></div>
 <div><h3>Custom printing</h3><p>Logo, name or theme on the pencil body, pen and box. Artwork and quantity decide the price.</p></div>
@@ -153,7 +153,7 @@
 <div class="faqs">
 <div>
 <h3>Ordering</h3>
-<details><summary>What is the minimum order quantity?</summary><p>MOQ is 150 pcs per design for pencils and pens. Volume rates apply from 20,000 pcs and 50,000 pcs of combined quantity, as shown in the current rate card.</p></details>
+<details><summary>What is the minimum order quantity?</summary><p>MOQ is 150 pcs per design for pencils and pens. Volume rates start at 1,000 pcs and rise to 10% off at 10,000 pcs of combined quantity; above 10,000 pcs we quote individually.</p></details>
 <details><summary>How long does a bulk order take?</summary><p>Lead time depends on the product, quantity and printing, and is confirmed in your written quotation before you pay anything.</p></details>
 <details><summary>Can I mix products in one order?</summary><p>Yes. The volume tiers count the total quantity across all products in the order.</p></details>
 </div>
@@ -178,6 +178,8 @@
 <div class="btns" style="justify-content:center"><a class="btn btn-sun" href="contact.html#enquiry">Send an enquiry</a><a class="btn btn-line" href="https://wa.me/919994393711">Chat on WhatsApp</a><a class="btn btn-line" href="products.html">Use the bulk order form</a></div>
 </div></section>
 </main>
+
+{{BULK_ORDER}}
 
 {{FOOTER}}
 {{CLOSE}}
