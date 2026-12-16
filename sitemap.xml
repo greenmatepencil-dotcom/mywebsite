@@ -1,20 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 <url><loc>https://www.greenmatepencil.in/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://www.greenmatepencil.in/products.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://www.greenmatepencil.in/products/paper-pencil.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://www.greenmatepencil.in/products/newspaper-pencil.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://www.greenmatepencil.in/products/seed-pencil.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://www.greenmatepencil.in/products/sticker-pencil.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://www.greenmatepencil.in/products/paper-pen.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://www.greenmatepencil.in/products/seed-paper-pen.html</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://www.greenmatepencil.in/products/pencil-packaging-box.html</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://www.greenmatepencil.in/products/paper-pencil.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://www.greenmatepencil.in/images/paper-pencil-1.webp?v=3</image:loc><image:title>Paper pencil</image:title><image:caption>Recycled paper pencil by GreenMate Pencils, Sivakasi</image:caption></image:image></url>
+<url><loc>https://www.greenmatepencil.in/products/newspaper-pencil.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://www.greenmatepencil.in/images/newspaper-pencil-1.jpg</image:loc><image:title>Newspaper pencil</image:title><image:caption>Rolled newspaper pencil showing printed paper texture</image:caption></image:image></url>
+<url><loc>https://www.greenmatepencil.in/products/seed-pencil.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://www.greenmatepencil.in/images/seed-pencil-1.webp?v=2</image:loc><image:title>Seed pencil</image:title><image:caption>Plantable seed pencil showing transparent seed capsule</image:caption></image:image></url>
+<url><loc>https://www.greenmatepencil.in/products/sticker-pencil.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://www.greenmatepencil.in/images/sticker-pencil-1.webp?v=3</image:loc><image:title>Sticker pencil</image:title><image:caption>Custom branded multi-colour printed sticker pencil</image:caption></image:image></url>
+<url><loc>https://www.greenmatepencil.in/products/paper-pen.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://www.greenmatepencil.in/images/paper-pen-1.webp?v=3</image:loc><image:title>Paper pen</image:title><image:caption>Recycled kraft paper body ball pen with cap</image:caption></image:image></url>
+<url><loc>https://www.greenmatepencil.in/products/seed-paper-pen.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://www.greenmatepencil.in/images/seed-paper-pen-1.webp?v=2</image:loc><image:title>Seed paper pen</image:title><image:caption>Plantable paper pen with seeds capsule view</image:caption></image:image></url>
+<url><loc>https://www.greenmatepencil.in/products/pencil-packaging-box.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://www.greenmatepencil.in/images/pencil-packaging-box-1.webp?v=3</image:loc><image:title>Pencil packaging box</image:title><image:caption>Recycled grey board 10 pencil packaging box</image:caption></image:image></url>
 <url><loc>https://www.greenmatepencil.in/machinery.html</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://www.greenmatepencil.in/machinery/paper-pencil-rolling-machine.html</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://www.greenmatepencil.in/machinery/dual-end-cutting-machine.html</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://www.greenmatepencil.in/machinery/pencil-polishing-machine.html</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://www.greenmatepencil.in/machinery/paper-pen-making-machine.html</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://www.greenmatepencil.in/export.html</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://www.greenmatepencil.in/bulk-orders.html</loc><lastmod>2026-12-16</lastmod></url>
 <url><loc>https://www.greenmatepencil.in/contact.html</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://www.greenmatepencil.in/guides.html</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://www.greenmatepencil.in/guides/paper-pencil-vs-wooden-pencil.html</loc><lastmod>2026-12-11</lastmod></url>

@@ -12,5 +12,10 @@ document.addEventListener('DOMContentLoaded',function(){
  document.querySelectorAll('a[href="export.html"],a[href="/export.html"]').forEach(function(el){el.addEventListener('click',function(){trackGM('export_link_click');});});
  document.querySelectorAll('.inline-video').forEach(function(el){el.addEventListener('click',function(){trackGM('machine_video_play',{video_id:this.getAttribute('data-yt')||''});});});
  document.querySelectorAll('a[href*="instagram.com"],a[href*="facebook.com"],a[href*="youtube.com"]').forEach(function(el){el.addEventListener('click',function(){var h=this.href,p=h.indexOf('instagram')>-1?'instagram':(h.indexOf('facebook')>-1?'facebook':'youtube');trackGM('social_click',{platform:p});});});
+ document.querySelectorAll('form[id]').forEach(function(form){var started=false;form.addEventListener('focusin',function(){if(started)return;started=true;trackGM('form_start',{form_id:form.id});});});
+ var bulkOpen=document.getElementById('bulk-order-open');
+ if(bulkOpen){bulkOpen.addEventListener('click',function(){trackGM('bulk_order_open');});}
+ var bulkConfirm=document.getElementById('bulk-confirm');
+ if(bulkConfirm){bulkConfirm.addEventListener('click',function(){var form=document.getElementById('bulk-order-form');if(!form)return;var items=0,total=0;form.querySelectorAll('[data-bulk-qty]').forEach(function(q){var n=parseInt(q.value,10);if(!q.disabled&&n>0){items++;total+=n;}});if(items>0)trackGM('generate_lead',{method:'whatsapp_bulk',items:items,qty:total});});}
 });
 </script>

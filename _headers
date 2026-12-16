@@ -1,0 +1,16 @@
+# Response headers for Cloudflare Pages.
+# GitHub Pages ignores this file; nothing changes until the site is served by Cloudflare.
+# The CSP allows what the site actually loads: inline scripts, GA4, Google Fonts,
+# the Google Form enquiry endpoint and YouTube embeds on the machinery pages.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Frame-Options: SAMEORIGIN
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' https://docs.google.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://stats.g.doubleclick.net https://www.googletagmanager.com; connect-src 'self' https://docs.google.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net; frame-src https://www.youtube-nocookie.com; upgrade-insecure-requests
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+
+/images/*
+  Cache-Control: public, max-age=86400

@@ -2,9 +2,11 @@
 
 Static site deployed with GitHub Pages at https://www.greenmatepencil.in.
 The `CNAME` file in this directory binds that domain. There is no framework or
-backend: Pages serves the HTML files in this directory. All 13 generated HTML
+backend: Pages serves the HTML files in this directory. All generated HTML
 pages come from `src/`; commit both the sources and the generated output. The
 hand-written `product.html` is a small noindex redirect to `products.html`.
+The repository is also ready for Cloudflare Pages (see `_headers`, `_redirects`
+and `docs/cloudflare-migration.md`).
 
 ## Pages
 
@@ -16,6 +18,8 @@ hand-written `product.html` is a small noindex redirect to `products.html`.
   floating bulk order form.
 - `machinery.html` — machines, specs and inline YouTube demos.
 - `export.html` — export information and buyer FAQ.
+- `bulk-orders.html` — wholesale and bulk order landing page: who buys in bulk,
+  order terms, how a bulk order works and a bulk FAQ.
 - `contact.html` — enquiry form; posts the enquiry to a Google Form that is
   linked to a private Google Sheet, then opens WhatsApp or the visitor's mail
   app.
@@ -39,7 +43,7 @@ The old catalogue anchors still work: `products.html#paper-pencil`,
 
 - `styles.css` — the single shared stylesheet. Every page loads it as
   `styles.css?v=N`; bump `N` once in `src/config/build.json` when CSS changes,
-  then regenerate (currently `52`).
+  then regenerate (currently `63`).
 - `images/` — shared product and machine photos. Keep the filenames stable;
   several are still placeholders (see `docs/STATUS.md`).
 - `wholesale-catalogue.pdf` — printable wholesale rate card linked from the
@@ -50,8 +54,12 @@ The old catalogue anchors still work: `products.html#paper-pencil`,
   beside `Get Machine Quote`.
 - `penandpencil.pdf` — the legacy export catalogue, still linked from
   `export.html`.
-- `robots.txt`, `sitemap.xml` — search metadata; the sitemap lists the 12 public
-  pages (everything except `404.html`), including the seven product details.
+- `robots.txt`, `sitemap.xml` — search metadata; the sitemap lists every public
+  page from `src/config/build.json` (everything except `404.html`), including
+  the seven product details, with image entries for the product photos.
+- `_headers`, `_redirects` — Cloudflare Pages response headers (security and
+  cache) and redirects. GitHub Pages ignores both; see
+  `docs/cloudflare-migration.md`.
 - `src/partials/` — shared head, nav, footer, analytics and SVG blocks.
 - `src/pages/` — one source file per page, plus
   `src/pages/products/_template.html` for product detail pages.

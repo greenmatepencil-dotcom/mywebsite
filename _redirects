@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects. GitHub Pages ignores this file.
+# Redirect the apex domain to www with a zone-level Redirect Rule, not here:
+# _redirects cannot match on hostname. See docs/cloudflare-migration.md.
+
+/product.html /products.html 301
