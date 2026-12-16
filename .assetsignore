@@ -17,3 +17,9 @@ _headers
 _redirects
 wrangler.jsonc
 .assetsignore
+
+# Installed by the GitHub Action at deploy time
+node_modules
+package.json
+package-lock.json
+.wrangler
