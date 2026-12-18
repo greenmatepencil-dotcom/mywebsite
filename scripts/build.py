@@ -604,6 +604,20 @@ BULK_SCRIPT = """
 """
 
 
+def render_bulk_slab_summary():
+    rows = "".join(
+        f"<tr><td>{qty:,}+</td><td>{pct}% off</td></tr>" for qty, pct in SLABS
+    )
+    rows += "<tr><td>Above 10,000</td><td>Bulk quote</td></tr>"
+    return (
+        '<div class="price-table-wrap"><table class="price-table">'
+        "<caption>Bulk discount slabs for pencils and pens (combined quantity).</caption>"
+        '<thead><tr><th scope="col">Combined quantity</th>'
+        '<th scope="col">Discount</th></tr></thead>'
+        f"<tbody>{rows}</tbody></table></div>"
+    )
+
+
 def render_bulk_fab(prefix):
     return (
         f'<a class="bulk-fab" href="{prefix}bulk-orders.html" id="bulk-order-open">'
@@ -850,7 +864,10 @@ def build_page(page):
     elif page == "contact.html":
         tokens = contact_tokens()
     elif page == "bulk-orders.html":
-        tokens = {"BULK_ORDER": render_bulk_order()}
+        tokens = {
+            "BULK_ORDER": render_bulk_order(),
+            "BULK_SLABS": render_bulk_slab_summary(),
+        }
     for key in sorted(tokens, key=len, reverse=True):
         out = out.replace("{{" + key + "}}", tokens[key])
 
