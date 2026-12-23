@@ -57,10 +57,13 @@ window.addEventListener("error",e=>{try{msg("JS Error: "+e.message);}catch(_){}}
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"item";
 const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function msg(t){$("msg").classList.remove("hide");$("msg").textContent=t;}
-async function gh(path,opts={}){const r=await fetch(API+path,{...opts,headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json"}});if(!r.ok)throw new Error(path+" "+r.status+" "+(await r.text()).slice(0,300));return r.json();}
+async function gh(path,opts={}){const r=await fetch(API+path,{...opts,headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json"}});if(!r.ok){let hint=r.status===401?"Token thappu / expire aayiduchu. Pudhu token create pannunga.":r.status===403?"Token-ku permission illa. Contents: Read+Write, repo=mywebsite irukanum.":r.status===404?"Repo/file kedayaadhu (mywebsite repo check pannunga).":"";throw new Error("GitHub "+r.status+" "+hint+" "+(await r.text()).slice(0,200));}return r.json();}
 const b64e=s=>btoa(unescape(encodeURIComponent(s))), b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,""))));
 async function load(){
-  token=$("tok").value.trim()||token; if(!token)return msg("Token paste pannunga");
+  try{await loadInner();}catch(e){msg("❌ Login fail: "+e.message);}
+}
+async function loadInner(){
+  token=($("tok").value||"").replace(/\s+/g,"")||token; if(!token)return msg("Token paste pannunga (trim aayidum)");
   localStorage.setItem("gm_tok",token);
   const draft=localStorage.getItem("gm_draft");
   const r=await gh(DATA+"?ref="+BRANCH+"&t="+Date.now()); sha=r.sha; data=JSON.parse(b64d(r.content));
@@ -166,7 +169,7 @@ $("search").oninput=renderList; $("fcat").onchange=renderList;
 $("draftBtn").onclick=()=>{localStorage.setItem("gm_draft",JSON.stringify(data));msg("Draft save aanadhu (intha browser).");};
 $("loginBtn").onclick=load; $("login2").onclick=load;
 $("logoutBtn").onclick=()=>{localStorage.removeItem("gm_tok");localStorage.removeItem("gm_draft");location.reload();};
-if(token)$("tok").value=token;
+if(token){$("tok").value=token;load();}
 function bufB64(buf){let s="";const b=new Uint8Array(buf);for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s);}
 $("publishBtn").onclick=async()=>{
   try{
