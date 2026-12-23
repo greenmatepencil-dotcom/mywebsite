@@ -39,11 +39,13 @@ def gallery(p):
             f'<div class="thumbs">{thumbs}</div></div>')
 
 def attr_items(p):
-    labels = {"customize":"Customize","moq":"MOQ","graphite":"Graphite","seed":"Seed variety","size":"Size","colours":"Colours",
+    labels = {"customize":"Customizable","moq":"MOQ","graphite":"Graphite","seed":"Seed","seedVariety":"Seed variety","size":"Size","colours":"Colours",
               "ink":"Ink colour","refill":"Refill","motorHp":"Motor HP","power":"Power input","speed":"Speed","automation":"Automation",
-              "drive":"Drive","gsm":"GSM","board":"Board type","print":"Print"}
+              "drive":"Drive","gsm":"GSM","board":"Board type","print":"Print","material":"Base material","shape":"Shape",
+              "body":"Paper body & cap","degradable":"Degradable","interlock":"Interlock (no glue)"}
     out = []
     for k, v in (p.get("attrs") or {}).items():
+        if k == "seed" and v != "Yes": continue
         val = ", ".join(v) if isinstance(v, list) else str(v)
         if val.strip(): out.append(f"{labels.get(k,k)}: {val}")
     return out
