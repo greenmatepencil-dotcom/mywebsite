@@ -53,6 +53,7 @@ const OWNER="greenmatepencil-dotcom", REPO="mywebsite", BRANCH="main", DATA="dat
 const API="https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/";
 let token=localStorage.getItem("gm_tok")||"", data=null, sha=null, cur=-1, newFiles={}, delPaths=new Set();
 const $=id=>document.getElementById(id);
+window.addEventListener("error",e=>{try{msg("JS Error: "+e.message);}catch(_){}});
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"item";
 const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function msg(t){$("msg").classList.remove("hide");$("msg").textContent=t;}
@@ -75,7 +76,7 @@ function renderList(){
     if(cat&&p.category!==cat)return; if(q&&!p.name.toLowerCase().includes(q))return;
     const tr=document.createElement("tr");
     tr.innerHTML=`<td>${firstPhoto(p)?`<img class="thumb" src="https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${esc(firstPhoto(p))}">`:"—"}</td>
-    <td><b>${esc(p.name)}</b><br><span class="muted">${esc(p.slug)}</span></td><td>${esc(p.category)}</td>
+    <td><b>${esc(p.name)}</b><br><span class="muted">${esc(p.slug)}</span><br><span style="font-size:13px">${esc(p.description||"")}</span>${(p.features&&p.features.length)?`<br><span class="muted">${p.features.length} feature(s) · ${(p.photos||[]).length} photo(s)</span>`:""}</td><td>${esc(p.category)}</td>
     <td>${esc(p.status)}</td><td>${p.featured?"⭐":""}</td><td>${p.order||""}</td>
     <td style="white-space:nowrap"><button data-a="edit" data-i="${i}">Edit</button> <button data-a="dup" data-i="${i}">Copy</button> <button data-a="up" data-i="${i}">↑</button> <button data-a="dn" data-i="${i}">↓</button> <button data-a="del" data-i="${i}" class="danger">Delete</button></td>`;
     tb.appendChild(tr);
@@ -109,7 +110,7 @@ function editorHTML(p){
   <div class="row"><div><label>Category</label><select id="e_cat">${["pencil","pen","packaging","machine"].map(c=>`<option ${p.category===c?"selected":""}>${c}</option>`).join("")}</select></div>
   <div><label>Status</label><select id="e_status">${["published","draft","hidden"].map(c=>`<option ${p.status===c?"selected":""}>${c}</option>`).join("")}</select></div>
   <div><label>Order</label><input id="e_order" type="number" value="${p.order||1}"></div></div>
-  <label><input type="checkbox" id="e_feat" ${p.featured?"checked":""} style="width:auto"> Featured (home page rail)</label>
+  <label>Featured (home page rail-la kaatum)</label><select id="e_feat"><option value="yes" ${p.featured?"selected":""}>Yes — home page-la kaatu</option><option value="no" ${p.featured?"":"selected"}>No — home page-la vendam</option></select>
   <label>Description</label><textarea id="e_desc" rows="3">${esc(p.description||"")}</textarea>
   <label>Features (oru line-ku onnu)</label><textarea id="e_featlist" rows="5">${esc((p.features||[]).join("\n"))}</textarea>
   <label>Machine specs (Label: Value — oru line-ku onnu)</label><textarea id="e_specs" rows="4">${esc((p.specs||[]).map(s=>s.label+": "+s.value).join("\n"))}</textarea>
@@ -121,7 +122,7 @@ function editorHTML(p){
   <div id="e_photos">${(p.photos||[]).map((x,i)=>`<div class="ph"><img src="https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${esc(x.file)}" onerror="this.style.opacity=.3">
     <div style="flex:1"><b>${esc(x.file.split("/").pop())}</b><br><span class="muted">${esc(x.type)} · ${esc(x.caption||"")}</span></div>
     <button data-ph="up" data-i="${i}">↑</button><button data-ph="dn" data-i="${i}">↓</button><button data-ph="main" data-i="${i}">Main</button><button data-ph="del" data-i="${i}" class="danger">Delete</button></div>`).join("")}</div>
-  <div class="row" style="margin-top:12px"><button id="e_save" class="primary auto">Save product</button><button id="e_preview" class="auto">Preview</button><button id="e_close" class="auto">Close</button></div>`;
+  <div class="row" style="margin-top:12px"><button id="e_save" class="primary auto">💾 Save</button><button id="e_publish" class="primary auto">🚀 Save & Publish</button><button id="e_preview" class="auto">Preview</button><button id="e_close" class="auto">Close</button></div>`;
 }
 function openEditor(i){cur=i;$("editor").classList.remove("hide");$("editor").innerHTML=editorHTML(data.products[i]);$("editor").scrollIntoView({behavior:"smooth"});bindEditor();}
 function bindEditor(){
@@ -138,7 +139,7 @@ function bindEditor(){
   $("e_save").onclick=()=>{
     const oldSlug=p.slug;
     Object.assign(p,{name:$("e_name").value.trim(),slug:slug($("e_slug").value||$("e_name").value),category:$("e_cat").value,status:$("e_status").value,
-      order:+$("e_order").value||1,featured:$("e_feat").checked,description:$("e_desc").value,
+      order:+$("e_order").value||1,featured:$("e_feat").value==="yes",description:$("e_desc").value,
       features:$("e_featlist").value.split("\n").map(s=>s.trim()).filter(Boolean),
       specs:$("e_specs").value.split("\n").map(s=>s.trim()).filter(Boolean).map(s=>{const k=s.indexOf(":");return k>0?{label:s.slice(0,k).trim(),value:s.slice(k+1).trim()}:null;}).filter(Boolean),
       tagline:$("e_tag").value,video:$("e_video").value.trim()});
@@ -146,6 +147,7 @@ function bindEditor(){
     localStorage.setItem("gm_draft",JSON.stringify(data)); renderList(); msg("Saved locally as draft. Website-ku poga 'Publish' kudunga.");
   };
   $("e_close").onclick=()=>$("editor").classList.add("hide");
+  $("e_publish").onclick=()=>{$("e_save").click();$("publishBtn").click();};
   $("e_preview").onclick=()=>{
     const ph=firstPhoto(p); $("preview").classList.remove("hide");
     $("preview").innerHTML=`<h3>Preview (publisher mudinja)</h3><div class="ph">${ph?`<img src="https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${esc(ph)}">`:""}<div><b>${esc($("e_name").value)}</b><p>${esc($("e_desc").value)}</p><p class="muted">${esc($("e_cat").value)} · ${esc($("e_status").value)} · photos: ${(p.photos||[]).length}</p></div></div>`;
