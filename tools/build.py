@@ -7,6 +7,18 @@ from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 data = json.load(open(os.path.join(ROOT, "data/products.json"), encoding="utf-8"))
+# validation: duplicate slug / empty name / missing photo -> fail loudly
+_errs = []
+_seen = set()
+for _p in data["products"]:
+    if _p.get("slug") in _seen: _errs.append("duplicate slug: " + str(_p.get("slug")))
+    _seen.add(_p.get("slug"))
+    if not str(_p.get("name", "")).strip(): _errs.append("empty name: " + str(_p.get("slug")))
+    for _ph in _p.get("photos", []):
+        if not os.path.exists(os.path.join(ROOT, _ph.get("file", ""))):
+            _errs.append(f"missing photo for {_p.get('slug')}: {_ph.get('file')}")
+if _errs:
+    print("VALIDATION FAILED:\n" + "\n".join(_errs), file=sys.stderr); sys.exit(1)
 items = [p for p in data["products"] if p.get("status") == "published"]
 items.sort(key=lambda p: (p.get("category",""), p.get("order", 99)))
 WA = data["site"]["whatsapp"]; BASE = data["site"]["baseUrl"]
