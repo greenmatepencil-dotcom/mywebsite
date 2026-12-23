@@ -235,3 +235,5 @@ def build_pdf():
 
 build_pdf()
 print("OK", len(items), "published items")
+
+# trigger: verify workflow after add -A fix
