@@ -38,11 +38,25 @@ def gallery(p):
     return (f'<div class="gal"><div class="mainph"><img src="{esc(main)}" alt="{name} by GreenMate Pencils, Sivakasi" loading="lazy"></div>'
             f'<div class="thumbs">{thumbs}</div></div>')
 
+def attr_items(p):
+    labels = {"customize":"Customize","moq":"MOQ","graphite":"Graphite","seed":"Seed variety","size":"Size","colours":"Colours",
+              "ink":"Ink colour","refill":"Refill","motorHp":"Motor HP","power":"Power input","speed":"Speed","automation":"Automation",
+              "drive":"Drive","gsm":"GSM","board":"Board type","print":"Print"}
+    out = []
+    for k, v in (p.get("attrs") or {}).items():
+        val = ", ".join(v) if isinstance(v, list) else str(v)
+        if val.strip(): out.append(f"{labels.get(k,k)}: {val}")
+    return out
+
 def product_card(p):
-    feats = "".join(f"<li>{esc(f)}</li>" for f in p.get("features", []))
+    feats = "".join(f"<li>{esc(f)}</li>" for f in p.get("features", []) + attr_items(p))
     ul = f'<ul class="specs">{feats}</ul>' if feats else ""
+    price = ""
+    if p.get("price") not in (None, ""):
+        try: price = f'<p class="price"><b>₹{float(p["price"]):,.2f}</b></p>'
+        except Exception: pass
     return (f'<article class="prod" id="{esc(p["slug"])}">{gallery(p)}<div class="pt">'
-            f'<h3>{esc(p["name"])}</h3><p>{esc(p.get("description",""))}</p>{ul}'
+            f'<h3>{esc(p["name"])}</h3><p>{esc(p.get("description",""))}</p>{price}{ul}'
             f'<p class="btns"><a class="btn btn-green" href="{wa_link(p["name"])}">Order now</a>'
             f'<a class="btn btn-ghost" href="contact.html?product={quote(p["name"])}#enquiry">Send enquiry</a>'
             f'<a class="btn btn-ghost" href="tel:+{WA}">Call</a></p>'
@@ -72,6 +86,9 @@ def machine_card(p):
            f'aria-label="Play {esc(p["name"])} video"><span class="play"></span><small>Watch Machine Demo</small></button></div>') if p.get("video") else ""
     specs = "".join(f'<div class="spec-item"><span class="spec-label">{esc(s["label"])}</span><span class="spec-val">{esc(s["value"])}</span></div>'
                     for s in p.get("specs", []))
+    for _a in attr_items(p):
+        _l, _, _v = _a.partition(": ")
+        specs += f'<div class="spec-item"><span class="spec-label">{esc(_l)}</span><span class="spec-val">{esc(_v)}</span></div>'
     return (f'<div class="prod" id="{esc(p["slug"])}"><div class="mainph">{img}<span>{esc(p["name"])}</span></div>'
             f'<div class="pt">{tag}<h3>{esc(p["name"])}</h3><p>{esc(p.get("description",""))}</p>{vid}'
             f'<div class="spec-grid">{specs}</div>'
