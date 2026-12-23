@@ -40,6 +40,7 @@ table{width:100%;border-collapse:collapse;background:#fff}td,th{border-bottom:1p
 <button id="addBtn" class="primary auto">+ Add product</button>
 <button id="publishBtn" class="primary auto">🚀 Publish</button>
 <button id="draftBtn" class="auto">Save draft (local)</button>
+<button id="rollbackBtn" class="auto">↩ Rollback last publish</button>
 </div>
 <p class="muted">Publish kudutha: photos + products.json GitHub repo-kku commit aagum → workflow website + catalog PDF auto-update pannum (1–2 mins). Draft = intha browser-laye save, website-la varadhu.</p>
 <div class="card"><table><thead><tr><th>Photo</th><th>Name</th><th>Category</th><th>Status</th><th>Featured</th><th>Order</th><th></th></tr></thead><tbody id="list"></tbody></table></div>
@@ -51,7 +52,8 @@ table{width:100%;border-collapse:collapse;background:#fff}td,th{border-bottom:1p
 <script>
 const OWNER="greenmatepencil-dotcom", REPO="mywebsite", BRANCH="main", DATA="data/products.json";
 const API="https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/";
-let token=localStorage.getItem("gm_tok")||"", data=null, sha=null, cur=-1, newFiles={}, delPaths=new Set();
+let token=localStorage.getItem("gm_tok")||"", data=null, sha=null, cur=-1, newFiles={}, delPaths=new Set(), renames=[];
+(function(){const m=location.hash.match(/tok=([^&]+)/);if(m){localStorage.setItem("gm_tok",decodeURIComponent(m[1]));token=decodeURIComponent(m[1]);history.replaceState(null,"",location.pathname);}})();
 const $=id=>document.getElementById(id);
 window.addEventListener("error",e=>{try{msg("JS Error: "+e.message);}catch(_){}});
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"item";
@@ -81,7 +83,7 @@ function renderList(){
     tr.innerHTML=`<td>${firstPhoto(p)?`<img class="thumb" src="https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${esc(firstPhoto(p))}">`:"—"}</td>
     <td><b>${esc(p.name)}</b><br><span class="muted">${esc(p.slug)}</span><br><span style="font-size:13px">${esc(p.description||"")}</span>${(p.features&&p.features.length)?`<br><span class="muted">${p.features.length} feature(s) · ${(p.photos||[]).length} photo(s)</span>`:""}</td><td>${esc(p.category)}</td>
     <td>${esc(p.status)}</td><td>${p.featured?"⭐":""}</td><td>${p.order||""}</td>
-    <td style="white-space:nowrap"><button data-a="edit" data-i="${i}">Edit</button> <button data-a="dup" data-i="${i}">Copy</button> <button data-a="up" data-i="${i}">↑</button> <button data-a="dn" data-i="${i}">↓</button> <button data-a="del" data-i="${i}" class="danger">Delete</button></td>`;
+    <td style="white-space:nowrap"><button data-a="edit" data-i="${i}">Edit</button> <button data-a="link" data-i="${i}">🔗 Link</button> <button data-a="dup" data-i="${i}">Copy</button> <button data-a="up" data-i="${i}">↑</button> <button data-a="dn" data-i="${i}">↓</button> <button data-a="del" data-i="${i}" class="danger">Delete</button></td>`;
     tb.appendChild(tr);
   });
 }
@@ -146,7 +148,7 @@ function bindEditor(){
       features:$("e_featlist").value.split("\n").map(s=>s.trim()).filter(Boolean),
       specs:$("e_specs").value.split("\n").map(s=>s.trim()).filter(Boolean).map(s=>{const k=s.indexOf(":");return k>0?{label:s.slice(0,k).trim(),value:s.slice(k+1).trim()}:null;}).filter(Boolean),
       tagline:$("e_tag").value,video:$("e_video").value.trim()});
-    if(p.slug!==oldSlug){(p.photos||[]).forEach(x=>{x.file=x.file.replace("/"+oldSlug+"/","/"+p.slug+"/").replace(oldSlug+"-",p.slug+"-");});}
+    if(p.slug!==oldSlug){(p.photos||[]).forEach(x=>{if(!x._new){const nf=x.file.replace("/"+oldSlug+"/","/"+p.slug+"/").replace(oldSlug+"-",p.slug+"-");renames.push({old:x.file,new:nf});x.file=nf;}});}
     localStorage.setItem("gm_draft",JSON.stringify(data)); renderList(); msg("Saved locally as draft. Website-ku poga 'Publish' kudunga.");
   };
   $("e_close").onclick=()=>$("editor").classList.add("hide");
@@ -173,7 +175,17 @@ if(token){$("tok").value=token;load();}
 function bufB64(buf){let s="";const b=new Uint8Array(buf);for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s);}
 $("publishBtn").onclick=async()=>{
   try{
-    msg("Publishing…");
+    // validation
+    const seen=new Set(), errs=[];
+    (data.products||[]).forEach(p=>{if(!p.name||!p.name.trim())errs.push("Name empty: "+p.slug);if(seen.has(p.slug))errs.push("Duplicate slug: "+p.slug);seen.add(p.slug);});
+    if(errs.length)throw new Error("Validation fail:\n"+errs.join("\n"));
+    msg("Publishing… (photos first, JSON last)");
+    for(const rn of renames){
+      const old=await gh(rn.old+"?ref="+BRANCH);
+      await gh(rn.new,{method:"PUT",body:JSON.stringify({message:"Admin: rename photo "+rn.new,branch:BRANCH,content:old.content.replace(/\n/g,"")})});
+      await gh(rn.old,{method:"DELETE",body:JSON.stringify({message:"Admin: rename delete "+rn.old,branch:BRANCH,sha:old.sha})});
+    }
+    renames=[];
     for(const [path,f] of Object.entries(newFiles)){
       let existingSha=null; try{existingSha=(await gh(path+"?ref="+BRANCH)).sha;}catch(e){}
       await gh(path,{method:"PUT",body:JSON.stringify({message:"Admin: add photo "+path,branch:BRANCH,content:bufB64(f.buf),...(existingSha?{sha:existingSha}:{})})});
@@ -185,8 +197,40 @@ $("publishBtn").onclick=async()=>{
     data.products.sort((a,b)=>(a.category<b.category?-1:a.category>b.category?1:(a.order||99)-(b.order||99)));
     await gh(DATA,{method:"PUT",body:JSON.stringify({message:"Admin: publish products",branch:BRANCH,content:b64e(JSON.stringify(data,null,2)+"\n"),sha})});
     newFiles={};delPaths.clear();localStorage.removeItem("gm_draft");
-    msg("✅ Published! GitHub Actions website + catalog PDF update pannum (1–2 mins). Live check: greenmatepencil.in/products.html");
+    msg("✅ Published! Website + catalog PDF update aagudhu… status check panren…");
     await load();
+    pollStatus();
   }catch(e){msg("Error: "+e.message);}
 };
+async function ghAbs(url,opts={}){const r=await fetch(url,{...opts,headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json"}});if(!r.ok)throw new Error(url+" "+r.status);return r.json();}
+async function pollStatus(){
+  for(let i=0;i<24;i++){
+    try{const r=await ghAbs("https://api.github.com/repos/"+OWNER+"/"+REPO+"/actions/runs?per_page=1");
+      const run=r.workflow_runs&&r.workflow_runs[0];
+      if(run){msg("Workflow: "+run.name+" — "+run.status+(run.conclusion?" ("+run.conclusion+")":""));
+        if(run.status==="completed"){msg(run.conclusion==="success"?"✅ Website + catalog LIVE! greenmatepencil.in/products.html":"❌ Workflow fail: "+run.conclusion);return;}}
+    }catch(e){}
+    await new Promise(res=>setTimeout(res,10000));
+  }
+  msg("Workflow status theriyala — 2 mins-la live check pannunga: greenmatepencil.in");
+}
+$("rollbackBtn").onclick=async()=>{
+  try{
+    if(!confirm("Last publish-ku rollback panava? (products.json mattum)"))return;
+    const cs=await ghAbs("https://api.github.com/repos/"+OWNER+"/"+REPO+"/commits?path="+DATA+"&per_page=2&sha="+BRANCH);
+    if(!cs||cs.length<2)throw new Error("Previous version illa");
+    const prev=await gh(DATA+"?ref="+cs[1].sha);
+    const cur=await gh(DATA+"?ref="+BRANCH);
+    await gh(DATA,{method:"PUT",body:JSON.stringify({message:"Admin: rollback products.json",branch:BRANCH,content:prev.content.replace(/\n/g,""),sha:cur.sha})});
+    msg("↩ Rolled back! Website update aagum (1–2 mins)"); await load();
+  }catch(e){msg("Rollback fail: "+e.message);}
+};
+// copy product link in list
+$("list").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-a='link']"); if(!b)return;
+  const p=data.products[+b.dataset.i]; const page=p.category==="machine"?"machinery.html":"products.html";
+  const url="https://www.greenmatepencil.in/"+page+"#"+p.slug;
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>msg("Link copy aanadhu: "+url)).catch(()=>prompt("Link:",url));
+  else prompt("Link:",url);
+});
 </script></body></html>
