@@ -66,6 +66,13 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #e8f0e8;
 .wheel::-webkit-scrollbar{display:none}
 .price-row{display:grid;grid-template-columns:34px 1.4fr 1fr 24px 1fr;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #e8f0e8}
 .price-row .nm{font-weight:700;font-size:14px}
+details.sec{border:1px solid #e0eadf;border-radius:14px;margin:10px 0;background:#fff;overflow:hidden}
+details.sec>summary{cursor:pointer;list-style:none;padding:13px 16px;font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px;background:#f7faf6}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary:after{content:"▾";margin-left:auto;color:#16a34a;transition:transform .15s}
+details.sec[open]>summary:after{transform:rotate(180deg)}
+details.sec>summary .cnt{background:#16a34a;color:#fff;border-radius:999px;font-size:12px;padding:2px 9px}
+details.sec .secbody{padding:4px 16px 16px}
 .price-row .oldm{display:none;color:#8a998a;font-weight:700;font-size:13px}
 @media(max-width:640px){.price-row{grid-template-columns:30px 1fr 1fr}.price-row .arr,.price-row .old{display:none}.price-row .oldm{display:block}}
 .phfallback{display:none;align-items:center;justify-content:center;background:#e8f3e8;color:#94a3b8;font-size:22px;border-radius:8px;width:72px;height:54px}
@@ -358,32 +365,58 @@ function collectAttrs(p){
 }
 function editorHTML(p){
   const sch=SCHEMA[p.category]||[];
+  const logKeys=new Set(LOGISTICS.map(l=>l.k));
+  const hasSeed=sch.some(f=>f.t==="seedblock");
+  const schMain=sch.filter(f=>f.t!=="seedblock"&&!logKeys.has(f.k));
+  const extras=extraAttrs(p);
+  const grouped={Pricing:[],Packing:[],FAQ:[],Specs:[],Other:[]};
+  extras.forEach(k=>{
+    const lab=((p.attrLabels&&p.attrLabels[k])||k).toLowerCase();
+    if(/pric|₹|rate/.test(lab))grouped.Pricing.push(k);
+    else if(/pack|gst|delivery|courier|dispatch|ship/.test(lab))grouped.Packing.push(k);
+    else if(lab.includes("?")||/^(what|can|is|how|which|does|do|why)\b/.test(lab))grouped.FAQ.push(k);
+    else if(/power|speed|size|motor|weight|capacity|voltage|hp|dimension|operator/.test(lab))grouped.Specs.push(k);
+    else grouped.Other.push(k);
+  });
+  const sec=(title,body,open,cnt)=>`<details class="sec" ${open?"open":""}><summary>${title}${cnt!==undefined?` <span class="cnt">${cnt}</span>`:""}</summary><div class="secbody">${body}</div></details>`;
+  const extraRow=k=>pairRow((p.attrLabels&&p.attrLabels[k])||k.replace(/^page_/,"").replace(/_/g," "),p.attrs[k],"x_"+k,p.attrs[k],"text");
+  const groups=Object.entries(grouped).filter(([g,ks])=>ks.length);
+  const gIcon={Pricing:"💰",Packing:"📦",FAQ:"❓",Specs:"⚙️",Other:"📑"};
   return `<h3 style="margin-top:0">✏️ Edit — ${esc(p.name)}</h3>
-  <p class="muted">⬅️ Left = website-la irukkuradhu (uneditable) &nbsp; ➡️ Right = new value (editable)</p>
-  <div class="pair"><label>Product name</label><input value="${esc(p.name)}" readonly><span class="arrow">→</span><input id="e_name" value="${esc(p.name)}"></div>
-  <div class="pair"><label>Slug (folder)</label><input value="${esc(p.slug)}" readonly><span class="arrow">→</span><input id="e_slug" value="${esc(p.slug)}"></div>
-  <div class="pair"><label>Category</label><input value="${esc(p.category)}" readonly><span class="arrow">→</span><select id="e_cat">${["pencil","pen","packaging","machine","notebooks"].map(c=>`<option ${p.category===c?"selected":""}>${c}</option>`).join("")}</select></div>
-  <div class="pair"><label>Status</label><input value="${esc(p.status)}" readonly><span class="arrow">→</span><select id="e_status">${["published","draft","hidden"].map(c=>`<option ${p.status===c?"selected":""}>${c}</option>`).join("")}</select></div>
-  <div class="pair"><label>Featured (home)</label><input value="${p.featured?"Yes":"No"}" readonly><span class="arrow">→</span><select id="e_feat"><option value="yes" ${p.featured?"selected":""}>Yes — home page</option><option value="no" ${p.featured?"":"selected"}>No</option></select></div>
-  <div class="pair"><label>Order</label><input value="${esc(p.order||"")}" readonly><span class="arrow">→</span><input id="e_order" type="number" value="${esc(p.order||1)}"></div>
-  <div class="field"><label>Description</label><textarea id="e_desc" rows="3">${esc(p.description||"")}</textarea></div>
-  <div class="field"><label>Features (oru line = oru point)</label><textarea id="e_featlist" rows="5">${esc((p.features||[]).join("\n"))}</textarea></div>
-  ${p.category==="machine"?`<div class="field"><label>Machine specs (Label: Value per line)</label><textarea id="e_specs" rows="4">${esc((p.specs||[]).map(s=>s.label+": "+s.value).join("\n"))}</textarea></div>
-  <div class="pair"><label>Tagline</label><input value="${esc(p.tagline||"—")}" readonly><span class="arrow">→</span><input id="e_tag" value="${esc(p.tagline||"")}"></div>
-  <div class="pair"><label>YouTube video ID</label><input value="${esc(p.video||"—")}" readonly><span class="arrow">→</span><input id="e_video" value="${esc(p.video||"")}"></div>`:""}
-  ${sch.length?`<h4 style="margin:18px 0 4px">📋 ${esc(p.category)} attributes <span class="muted">(website specs — suitable control)</span></h4>`+sch.map(f=>{
-      if(f.t==="seedblock")return seedBlockHTML(p);
+  <p class="muted">Old value label-a (uneditable) varum, new value editable control-la. Section tap panni open/close pannalam.</p>
+  ${sec("📋 Basic info",
+    `<div class="pair"><label>Product name</label><div class="oldval"><b>Website:</b> ${esc(p.name)}</div><span class="arrow">→</span><input id="e_name" value="${esc(p.name)}"></div>
+     <div class="pair"><label>Slug (folder)</label><div class="oldval"><b>Website:</b> ${esc(p.slug)}</div><span class="arrow">→</span><input id="e_slug" value="${esc(p.slug)}"></div>
+     <div class="pair"><label>Category</label><div class="oldval"><b>Website:</b> ${esc(p.category)}</div><span class="arrow">→</span><select id="e_cat">${["pencil","pen","packaging","machine","notebooks"].map(c=>`<option ${p.category===c?"selected":""}>${c}</option>`).join("")}</select></div>
+     <div class="pair"><label>Status</label><div class="oldval"><b>Website:</b> ${esc(p.status)}</div><span class="arrow">→</span><select id="e_status">${["published","draft","hidden"].map(c=>`<option ${p.status===c?"selected":""}>${c}</option>`).join("")}</select></div>
+     <div class="pair"><label>Featured (home)</label><div class="oldval"><b>Website:</b> ${p.featured?"Yes":"No"}</div><span class="arrow">→</span><select id="e_feat"><option value="yes" ${p.featured?"selected":""}>Yes — home page</option><option value="no" ${p.featured?"":"selected"}>No</option></select></div>
+     <div class="pair"><label>Order</label><div class="oldval"><b>Website:</b> ${esc(p.order||"")}</div><span class="arrow">→</span><input id="e_order" type="number" value="${esc(p.order||1)}"></div>`, true)}
+  ${sec("📝 Content",
+    `<div class="field"><label>Description</label><textarea id="e_desc" rows="3">${esc(p.description||"")}</textarea></div>
+     <div class="field"><label>Features (oru line = oru point)</label><textarea id="e_featlist" rows="5">${esc((p.features||[]).join("\n"))}</textarea></div>`)}
+  ${schMain.length?sec(`📐 ${esc(p.category)} options`, schMain.map(f=>{
       const cur=(p.attrs&&p.attrs[f.k]!==undefined)?p.attrs[f.k]:(f.def??"");
       const old=Array.isArray(p.attrs?.[f.k])?(p.attrs[f.k].join(", ")):(p.attrs?.[f.k]??(f.def??""));
       return pairRow(f.l,old,"a_"+f.k,cur,f.t,f.o);
-    }).join(""):""}
-  ${extraAttrs(p).length?`<h4 style="margin:18px 0 4px">📄 Other details from website <span class="muted">(${extraAttrs(p).length})</span></h4>`+extraAttrs(p).map(k=>pairRow((p.attrLabels&&p.attrLabels[k])||k.replace(/^page_/,"").replace(/_/g," "),p.attrs[k],"x_"+k,p.attrs[k],"text")).join(""):""}
-  <h4 style="margin:18px 0 4px">🖼️ Photos</h4>
-  <div class="row"><label style="flex:0 0 auto;align-self:center">Photo type:</label><select id="e_ptype" class="auto">${(data.photoTypes||["full-shot","close-up","in-use","packing","bulk"]).map(t=>`<option>${t}</option>`).join("")}</select>
-  <input id="e_files" type="file" accept="image/*" multiple style="flex:2"></div>
-  <div id="e_photos">${(p.photos||[]).map((x,i)=>`<div class="phrow"><img src="${esc(photoURL(x))}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="phfallback">📷</div>
-    <div style="flex:1"><b>${esc(x.file.split("/").pop())}</b><br><span class="muted">${esc(x.type)}</span><br><input class="pcap" data-i="${i}" value="${esc(x.caption||"")}" placeholder="Caption / alt text" style="font-size:13px;padding:5px 8px;margin-top:4px"></div>
-    <button data-ph="up" data-i="${i}">↑</button><button data-ph="dn" data-i="${i}">↓</button><button data-ph="main" data-i="${i}">Main</button><button data-ph="del" data-i="${i}" class="danger">Delete</button></div>`).join("")}</div>
+    }).join(""), false, schMain.length):""}
+  ${hasSeed?sec("🌱 Seed", seedBlockHTML(p)):""}
+  ${p.category==="machine"?sec("⚙️ Machine specs",
+    `<div class="field"><label>Machine specs (Label: Value per line)</label><textarea id="e_specs" rows="4">${esc((p.specs||[]).map(s=>s.label+": "+s.value).join("\n"))}</textarea></div>
+     <div class="pair"><label>Tagline</label><div class="oldval"><b>Website:</b> ${esc(p.tagline||"illa")}</div><span class="arrow">→</span><input id="e_tag" value="${esc(p.tagline||"")}"></div>
+     <div class="pair"><label>YouTube video ID</label><div class="oldval"><b>Website:</b> ${esc(p.video||"illa")}</div><span class="arrow">→</span><input id="e_video" value="${esc(p.video||"")}"></div>`):""}
+  ${sec("🚚 Logistics",
+    LOGISTICS.map(f=>{
+      const cur=(p.attrs&&p.attrs[f.k]!==undefined)?p.attrs[f.k]:(f.def??"");
+      const old=Array.isArray(p.attrs?.[f.k])?(p.attrs[f.k].join(", ")):(p.attrs?.[f.k]??(f.def??""));
+      return pairRow(f.l,old,"a_"+f.k,cur,f.t,f.o);
+    }).join(""), false, LOGISTICS.length)}
+  ${groups.map(([g,ks])=>sec(`${gIcon[g]||"📑"} ${g}`, ks.map(extraRow).join(""), false, ks.length)).join("")}
+  ${sec("🖼️ Photos",
+    `<div class="row"><label style="flex:0 0 auto;align-self:center">Photo type:</label><select id="e_ptype" class="auto">${(data.photoTypes||["full-shot","close-up","in-use","packing","bulk"]).map(t=>`<option>${t}</option>`).join("")}</select>
+     <input id="e_files" type="file" accept="image/*" multiple style="flex:2"></div>
+     <div id="e_photos">${(p.photos||[]).map((x,i)=>`<div class="phrow"><img src="${esc(photoURL(x))}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="phfallback">📷</div>
+      <div style="flex:1"><b>${esc(x.file.split("/").pop())}</b><br><span class="muted">${esc(x.type)}</span><br><input class="pcap" data-i="${i}" value="${esc(x.caption||"")}" placeholder="Caption / alt text" style="font-size:13px;padding:5px 8px;margin-top:4px"></div>
+      <button data-ph="up" data-i="${i}">↑</button><button data-ph="dn" data-i="${i}">↓</button><button data-ph="main" data-i="${i}">Main</button><button data-ph="del" data-i="${i}" class="danger">Delete</button></div>`).join("")}</div>`, false, (p.photos||[]).length)}
   <div class="row" style="margin-top:14px"><button id="e_save" class="primary auto">💾 Save → Summary</button><button id="e_close" class="auto">Close</button></div>`;
 }
 function openEditor(i){cur=i;editorOrig=JSON.parse(JSON.stringify(data.products[i]));$("editor").classList.remove("hide");$("editor").innerHTML=editorHTML(data.products[i]);$("editor").scrollIntoView({behavior:"smooth"});bindEditor();}
@@ -411,6 +444,7 @@ function queueAutosave(){
 function bindEditor(){
   const p=data.products[cur];
   $("editor").oninput=queueAutosave;
+  $("editor").querySelectorAll("details.sec").forEach(s=>s.addEventListener("toggle",()=>{if(s.open)$("editor").querySelectorAll("details.sec").forEach(o=>{if(o!==s)o.open=false;});}));
   $("editor").querySelectorAll(".pcap").forEach(inp=>inp.addEventListener("change",()=>{p.photos[+inp.dataset.i].caption=inp.value;queueAutosave();}));
   document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{c.classList.toggle("on");queueAutosave();});
   const st=$("seedToggle");
