@@ -278,11 +278,12 @@ $("subtabs").addEventListener("click",e=>{const b=e.target.closest("[data-sub]")
 
 async function load(){
   try{
+    const typed=($("tok").value||"").replace(/\s+/g,"");
+    if(typed)token=typed;
     if(window.GMNative&&GMNative.setToken){
-      const typ=($("tok").value||"").replace(/\s+/g,"");
-      if(typ)GMNative.setToken(typ);
+      if(typed)GMNative.setToken(typed);
     }
-    if(!token && !nativeHasToken && !(window.GMNative&&GMNative.hasToken&&GMNative.hasToken())){ $("loginBox").classList.remove("hide"); return; }
+    if(!typed && !token && !nativeHasToken && !(window.GMNative&&GMNative.hasToken&&GMNative.hasToken())){ $("loginBox").classList.remove("hide"); msg("Token paste pannunga (full github_pat_... string)"); try{$("tok").focus();}catch(_){} return; }
     $("app").classList.remove("hide");
     $("loadBox").classList.remove("hide"); $("loadText").textContent="Loading products…";
     $("loginBox").classList.add("hide");
