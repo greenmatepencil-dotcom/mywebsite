@@ -80,6 +80,12 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #e8f0e8;
 <button id="login2" class="primary">Load products</button>
 </div>
 <div id="app" class="hide">
+  <div id="loadBox" class="card hide" style="text-align:center;padding:28px">
+    <div style="font-size:28px">🌿</div>
+    <h3 style="margin:8px 0" id="loadText">Loading products…</h3>
+    <p class="muted">GitHub-la irundhu product data load aagudhu…</p>
+    <button id="retryLoad" class="primary">Retry</button>
+  </div>
   <div class="tabs">
     <button class="tab on" id="tabProducts">📦 Products</button>
     <button class="tab" id="tabPrice">💲 Price Fix</button>
@@ -232,7 +238,22 @@ function renderSubtabs(){
 }
 $("subtabs").addEventListener("click",e=>{const b=e.target.closest("[data-sub]");if(!b)return;subtab=b.dataset.sub;renderSubtabs();renderList();});
 
-async function load(){try{await loadInner();}catch(e){msg("❌ Login fail: "+e.message);}}
+async function load(){
+  try{
+    if(!token && !window.GMNative){ $("loginBox").classList.remove("hide"); return; }
+    $("app").classList.remove("hide");
+    $("loadBox").classList.remove("hide"); $("loadText").textContent="Loading products…";
+    $("loginBox").classList.add("hide");
+    const cached=localStorage.getItem("gm_cache");
+    if(cached){try{const c=JSON.parse(cached);data=c.data;sha=c.sha;data.products.forEach(p=>{if(p.price==null)p.price="";p.attrs=p.attrs||{};});renderSubtabs();renderList();renderPrices();$("loadText").textContent="Cached products. Fresh data load aagudhu…";}catch(e){}}
+    await loadInner();
+    $("loadBox").classList.add("hide");
+  }catch(e){
+    $("loadText").textContent="Load fail";
+    msg("❌ Login fail: "+e.message);
+  }
+}
+$("retryLoad").onclick=()=>{ $("msg").classList.add("hide"); load(); };
 async function loadInner(){
   token=($("tok").value||"").replace(/\s+/g,"")||token;
   if(!window.GMNative&&!token)return msg("Token paste pannunga");
@@ -241,6 +262,7 @@ async function loadInner(){
   const r=await gh(DATA+"?ref="+BRANCH+"&t="+Date.now()); sha=r.sha; data=JSON.parse(b64d(r.content));
   data.products.forEach(p=>{if(p.price==null)p.price="";p.attrs=p.attrs||{};});
   if(draft){try{data=JSON.parse(draft);msg("Local draft load aanadhu. Publish kudutha live aagum.");}catch(e){}}
+  localStorage.setItem("gm_cache",JSON.stringify({data,sha,ts:Date.now()}));
   $("who").textContent="● Connected"; $("loginBox").classList.add("hide"); $("app").classList.remove("hide"); $("logoutBtn").classList.remove("hide"); $("tokWrap").style.display=window.GMNative?"none":"";
   renderSubtabs(); renderList(); renderPrices();
 }
