@@ -53,9 +53,18 @@ class CameraProvider : ContentProvider() {
     }
 }
 
-class NativeBridge(private val token: String, private val onExit: () -> Unit) {
+class NativeBridge(initialToken: String, private val prefs: android.content.SharedPreferences, private val onExit: () -> Unit) {
+    private var token: String = initialToken.ifEmpty { prefs.getString("token", "") ?: "" }
     @JavascriptInterface
     fun exitApp() { onExit() }
+    @JavascriptInterface
+    fun hasToken(): Boolean = token.isNotEmpty()
+    @JavascriptInterface
+    fun setToken(t: String): Boolean {
+        token = t.trim()
+        prefs.edit().putString("token", token).apply()
+        return token.isNotEmpty()
+    }
     @JavascriptInterface
     fun fetch(method: String, url: String, body: String?): String {
         return try {
@@ -184,7 +193,7 @@ class MainActivity : Activity() {
                 return true
             }
         }
-        web.addJavascriptInterface(NativeBridge(TOKEN) { runOnUiThread { finish() } }, "GMNative")
+        web.addJavascriptInterface(NativeBridge(TOKEN, getSharedPreferences("gm_auth", Context.MODE_PRIVATE)) { runOnUiThread { finish() } }, "GMNative")
         // Push content below the phone status bar so header icons never collide
         findViewById<View>(android.R.id.content).setOnApplyWindowInsetsListener { v, insets ->
             @Suppress("DEPRECATION") val top = insets.systemWindowInsetTop
