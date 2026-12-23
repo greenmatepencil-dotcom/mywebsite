@@ -44,10 +44,13 @@ def attr_items(p):
               "drive":"Drive","gsm":"GSM","board":"Board type","print":"Print","material":"Base material","shape":"Shape",
               "body":"Paper body & cap","degradable":"Degradable","interlock":"Interlock (no glue)"}
     out = []
+    own = p.get("attrLabels") or {}
     for k, v in (p.get("attrs") or {}).items():
+        if k.startswith("page_"): continue  # already shown on individual pages; admin-only reference
         if k == "seed" and v != "Yes": continue
         val = ", ".join(v) if isinstance(v, list) else str(v)
-        if val.strip(): out.append(f"{labels.get(k,k)}: {val}")
+        lab = own.get(k) or labels.get(k, k.replace("page_", "").replace("_", " "))
+        if val.strip(): out.append(f"{lab}: {val}")
     return out
 
 def product_card(p):
