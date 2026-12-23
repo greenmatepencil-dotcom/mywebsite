@@ -99,13 +99,14 @@ details.sec .secbody{padding:4px 16px 16px}
   </div>
   <div class="actionrow">
     <button id="tabPrice" class="tab2"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12V4a2 2 0 0 1 2-2h8l10 10-10 10L2 12zm5-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg> Price Fix</button>
+    <button id="historyBtn" class="tab2"><svg class="ic" viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l4 4 4-4H6a7 7 0 1 1 7 7c-1.9 0-3.6-.8-4.9-2l-1.4 1.4A9 9 0 1 0 13 3zm-1 5v5l4.2 2.5.8-1.3-3.5-2.1V8H12z"/></svg> History</button>
     <span style="flex:1"></span>
     <button id="publishBtn" class="pop"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2s5 3 5 10l2 2v3l-4-1-3 4-3-4-4 1v-3l2-2C7 5 12 2 12 2zm0 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg> Publish</button>
   </div>
 
   <section id="paneProducts">
     <div class="subtabs" id="subtabs"></div>
-    <div class="searchrow"><input id="search" placeholder="Search product..."><button id="addBtn" class="primary">+ Add product</button></div>
+    <div class="searchrow"><input id="search" placeholder="Search product..."><button id="addBtn" class="primary">+ Add product</button><button id="exportBtn" title="Download CSV backup">⬇ CSV</button><button id="importBtn" title="Import CSV">⬆ CSV</button><input id="importFile" type="file" accept=".csv,text/csv" class="hide"></div>
     <div id="notebooksBox" class="card hide" style="text-align:center;padding:36px">
       <div style="font-size:34px">📓</div><h3>Notebooks — Coming Soon</h3><p class="muted">Options later add pannuvom. Pencil / Pen / Machine / Packaging use pannunga.</p>
     </div>
@@ -412,7 +413,9 @@ function editorHTML(p){
      <div class="pair"><label>Category</label><div class="oldval"><b>Website:</b> ${esc(p.category)}</div><span class="arrow">→</span><select id="e_cat">${["pencil","pen","packaging","machine","notebooks"].map(c=>`<option ${p.category===c?"selected":""}>${c}</option>`).join("")}</select></div>
      <div class="pair"><label>Status</label><div class="oldval"><b>Website:</b> ${esc(p.status)}</div><span class="arrow">→</span><select id="e_status">${["published","draft","hidden"].map(c=>`<option ${p.status===c?"selected":""}>${c}</option>`).join("")}</select></div>
      <div class="pair"><label>Featured (home)</label><div class="oldval"><b>Website:</b> ${p.featured?"Yes":"No"}</div><span class="arrow">→</span><select id="e_feat"><option value="yes" ${p.featured?"selected":""}>Yes — home page</option><option value="no" ${p.featured?"":"selected"}>No</option></select></div>
-     <div class="pair"><label>Order</label><div class="oldval"><b>Website:</b> ${esc(p.order||"")}</div><span class="arrow">→</span><input id="e_order" type="number" value="${esc(p.order||1)}"></div>`, true)}
+     <div class="pair"><label>Order</label><div class="oldval"><b>Website:</b> ${esc(p.order||"")}</div><span class="arrow">→</span><input id="e_order" type="number" value="${esc(p.order||1)}"></div>
+     <div class="pair"><label>SEO title</label><div class="oldval"><b>Website:</b> ${esc(p.seoTitle||"illa")}</div><span class="arrow">→</span><input id="e_seotitle" value="${esc(p.seoTitle||"")}"></div>
+     <div class="pair"><label>SEO description</label><div class="oldval"><b>Website:</b> ${esc(p.seoDesc||"illa")}</div><span class="arrow">→</span><input id="e_seodesc" value="${esc(p.seoDesc||"")}"></div>`, true)}
   ${sec(IC.doc+" Content",
     `<div class="field"><label>Description</label><textarea id="e_desc" rows="3">${esc(p.description||"")}</textarea></div>
      <div class="field"><label>Features (oru line = oru point)</label><textarea id="e_featlist" rows="5">${esc((p.features||[]).join("\n"))}</textarea></div>`)}
@@ -439,7 +442,7 @@ function editorHTML(p){
      <div id="e_photos">${(p.photos||[]).map((x,i)=>`<div class="phrow"><img src="${esc(photoURL(x))}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="phfallback">${IC.camera}</div>
       <div style="flex:1"><b>${esc(x.file.split("/").pop())}</b><br><span class="muted">${esc(x.type)}</span><br><input class="pcap" data-i="${i}" value="${esc(x.caption||"")}" placeholder="Caption / alt text" style="font-size:13px;padding:5px 8px;margin-top:4px"></div>
       <button data-ph="up" data-i="${i}">${IC.up}</button><button data-ph="dn" data-i="${i}">${IC.dn}</button><button data-ph="main" data-i="${i}">Main</button><button data-ph="del" data-i="${i}" class="danger">${IC.trash}</button></div>`).join("")}</div>`, false, (p.photos||[]).length)}
-  <div class="row" style="margin-top:14px"><button id="e_save" class="primary auto">${IC.save} Save → Summary</button><button id="e_close" class="auto">Close</button></div>`;
+  <div class="row" style="margin-top:14px"><button id="e_save" class="primary auto">${IC.save} Save → Summary</button><button id="e_preview" class="auto">${IC.photo} Preview</button><button id="e_close" class="auto">${IC.x} Close</button></div>`;
 }
 function openEditor(i){cur=i;editorOrig=JSON.parse(JSON.stringify(data.products[i]));$("editor").classList.remove("hide");$("editor").innerHTML=editorHTML(data.products[i]);$("editor").scrollIntoView({behavior:"smooth"});bindEditor();}
 function applyEditor(p){
@@ -447,6 +450,7 @@ function applyEditor(p){
   const attrs=collectAttrs(p);
   Object.assign(p,{name:$("e_name").value.trim(),slug:slug($("e_slug").value||$("e_name").value),category:$("e_cat").value,status:$("e_status").value,
     order:+$("e_order").value||1,featured:$("e_feat").value==="yes",description:$("e_desc").value,
+    seoTitle:($("e_seotitle")||{}).value||"",seoDesc:($("e_seodesc")||{}).value||"",
     features:$("e_featlist").value.split("\n").map(s=>s.trim()).filter(Boolean),attrs});
   const sp=$("e_specs"); if(sp)p.specs=sp.value.split("\n").map(s=>s.trim()).filter(Boolean).map(s=>{const k=s.indexOf(":");return k>0?{label:s.slice(0,k).trim(),value:s.slice(k+1).trim()}:null;}).filter(Boolean);
   const tg=$("e_tag"); if(tg)p.tagline=tg.value; const vd=$("e_video"); if(vd)p.video=vd.value.trim();
@@ -490,6 +494,8 @@ function bindEditor(){
     const oa=orig.attrs||{};
     const diffs=[];
     if(orig.name!==p.name)diffs.push("Name: "+(orig.name||"")+" → "+p.name);
+    if((orig.seoTitle||"")!==(p.seoTitle||""))diffs.push("SEO title: "+(orig.seoTitle||"—")+" → "+(p.seoTitle||"—"));
+    if((orig.seoDesc||"")!==(p.seoDesc||""))diffs.push("SEO description: "+(orig.seoDesc||"—")+" → "+(p.seoDesc||"—"));
     (SCHEMA[p.category]||[]).forEach(f=>{
       if(f.t==="seedblock"){const nv=p.attrs.seed==="Yes"?("Yes — "+(p.attrs.seedVariety||[]).join(", ")): "No";const ov=oa.seed==="Yes"?("Yes — "+(oa.seedVariety||[]).join(", ")):"No";if(nv!==ov)diffs.push("Seed: "+ov+" → "+nv);return;}
       const nv=Array.isArray(p.attrs[f.k])?p.attrs[f.k].join(", "):p.attrs[f.k];const ov=Array.isArray(oa[f.k])?oa[f.k].join(", "):(oa[f.k]||"");if(nv!==ov)diffs.push(f.l+": "+(ov||"—")+" → "+(nv||"—"));});
@@ -506,6 +512,18 @@ function bindEditor(){
     $("m_discard").onclick=()=>{closeModal();if(editorOrig)data.products[cur]=JSON.parse(JSON.stringify(editorOrig));$("editor").innerHTML=editorHTML(data.products[cur]);bindEditor();msg("Changes discard panniten (editor reset).");};
   };
   $("e_close").onclick=()=>$("editor").classList.add("hide");
+  $("e_preview").onclick=()=>{
+    const ph=firstPhoto(p);
+    modal(`<h3 style="margin-top:0">${IC.photo} Preview</h3>
+      <div class="tile" style="max-width:340px;margin:0 auto">
+      <div class="catbar" style="background:${CATC[$("e_cat").value]||"#16a34a"}"></div>
+      ${ph?`<img class="ph" src="${esc(photoURL(p.photos[0]))}">`:'<div class="phfallback big" style="display:flex">No photo</div>'}
+      <div class="body"><h4>${esc($("e_name").value)}</h4><span class="muted">${esc(slug($("e_slug").value||$("e_name").value))}</span><br>
+      <span class="pill" style="background:${STC[$("e_status").value]||"#64748b"}">${esc($("e_status").value)}</span><span class="pill" style="background:${CATC[$("e_cat").value]||"#16a34a"}">${esc($("e_cat").value)}</span>
+      <p style="font-size:13px">${esc($("e_desc").value)}</p></div></div>
+      <div class="row" style="margin-top:12px"><button id="m_pclose" class="auto">${IC.x} Close</button></div>`);
+    $("m_pclose").onclick=closeModal;
+  };
 }
 function confirmDelete(p,i){
   modal(`<h3 style="margin-top:0">⚠️ Warning</h3><p><b>${esc(p.name)}</b> delete panava?<br><span class="muted">Product + ${(p.photos||[]).length} photos ellaame repo-la irundhu pogum. Publish pannina dhaan website-layum pogum.</span></p>
@@ -532,6 +550,61 @@ $("refreshBtn").onclick=refreshApp;
 let _ptY=null;
 document.addEventListener("touchstart",e=>{ if(window.scrollY<=0) _ptY=e.touches[0].clientY; },{passive:true});
 document.addEventListener("touchend",e=>{ if(_ptY!==null){ const dy=e.changedTouches[0].clientY-_ptY; if(dy>110) refreshApp(); } _ptY=null; },{passive:true});
+
+/* CSV export / import */
+function toCSV(){
+  const cols=["slug","name","category","status","featured","order","price","description","features","attrs"];
+  const q=v=>{v=v==null?"":String(v);return '"'+v.replace(/"/g,'""')+'"';};
+  const lines=[cols.join(",")];
+  data.products.forEach(p=>lines.push([p.slug,p.name,p.category,p.status,p.featured,p.order,p.price,p.description,(p.features||[]).join("|"),JSON.stringify(p.attrs||{})].map(q).join(",")));
+  return lines.join("\n");
+}
+$("exportBtn").onclick=()=>{const b=new Blob([toCSV()],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="greenmate-products-"+new Date().toISOString().slice(0,10)+".csv";a.click();};
+function parseCSV(t){const rows=[];let i=0,row=[],f="",inQ=false;while(i<t.length){const c=t[i];if(inQ){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else inQ=false;}else f+=c;}else{if(c==='"')inQ=true;else if(c===','){row.push(f);f="";}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f="";}else f+=c;}i++;}if(f||row.length){row.push(f);rows.push(row);}return rows;}
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").onchange=async e=>{
+  const file=e.target.files[0]; if(!file)return;
+  try{
+    const rows=parseCSV(await file.text()); const head=rows[0]; const idx={}; head.forEach((h,i)=>idx[h.trim()]=i);
+    let upd=0,add=0;
+    rows.slice(1).forEach(r=>{
+      const slug=(r[idx.slug]||"").trim(); if(!slug)return;
+      let p=data.products.find(x=>x.slug===slug);
+      if(!p){p={slug,name:slug,category:"pencil",status:"draft",featured:false,order:99,description:"",features:[],specs:[],video:"",tagline:"",photos:[],attrs:{},price:""};data.products.push(p);add++;}else upd++;
+      if(r[idx.name])p.name=r[idx.name]; if(r[idx.category])p.category=r[idx.category]; if(r[idx.status])p.status=r[idx.status];
+      if(r[idx.price]!==undefined&&r[idx.price]!=="")p.price=r[idx.price];
+      if(r[idx.description])p.description=r[idx.description];
+      if(r[idx.features])p.features=r[idx.features].split("|").map(s=>s.trim()).filter(Boolean);
+      if(r[idx.attrs]){try{p.attrs=JSON.parse(r[idx.attrs]);}catch(_){}}
+    });
+    localStorage.setItem("gm_draft",JSON.stringify(data)); renderList(); renderPrices();
+    msg(`CSV import: ${upd} updated, ${add} added (draft). Publish kudunga.`);
+  }catch(err){msg("CSV import fail: "+err.message);}
+  e.target.value="";
+};
+
+/* Publish history + restore */
+$("historyBtn").onclick=async()=>{
+  try{
+    const cs=await ghAbs("https://api.github.com/repos/"+OWNER+"/"+REPO+"/commits?path="+DATA+"&per_page=6&sha="+BRANCH);
+    modal(`<h3 style="margin-top:0">🕘 Publish history <span class="muted">(products.json)</span></h3>`+
+      cs.map(c=>`<div class="row" style="border-bottom:1px solid #eee;padding:8px 0;align-items:center"><div style="flex:2"><b>${esc(c.commit.message)}</b><br><span class="muted">${esc(c.commit.author.date)} · ${c.sha.slice(0,7)}</span></div><button class="auto" data-restore="${c.sha}">Restore</button></div>`).join("")+
+      `<div class="row" style="margin-top:12px"><button id="m_hclose" class="auto">${IC.x} Close</button></div>`);
+    $("m_hclose").onclick=closeModal;
+    document.querySelectorAll("[data-restore]").forEach(b=>b.onclick=async()=>{
+      try{
+        if(!confirm("Restore version "+b.dataset.restore.slice(0,7)+"? Current products.json replace aagum."))return;
+        const oldV=await gh(DATA+"?ref="+b.dataset.restore); const cur=await gh(DATA+"?ref="+BRANCH);
+        await gh(DATA,{method:"PUT",body:JSON.stringify({message:"Admin: restore products.json to "+b.dataset.restore.slice(0,7),branch:BRANCH,content:oldV.content.replace(/\n/g,""),sha:cur.sha})});
+        closeModal(); msg("Restored! Website update aagum (1–2 mins)"); await load();
+      }catch(err){msg("Restore fail: "+err.message);}
+    });
+  }catch(e){msg("History fail: "+e.message);}
+};
+
+/* Offline retry */
+let retryPublish=false;
+window.addEventListener("online",()=>{ if(retryPublish){ retryPublish=false; msg("Online! Publish retry panren…"); $("publishBtn").click(); } });
 $("logoutBtn").onclick=()=>{
   if(window.GMNative&&GMNative.exitApp){GMNative.exitApp();return;}
   localStorage.removeItem("gm_tok");localStorage.removeItem("gm_draft");location.reload();
@@ -639,7 +712,10 @@ $("publishBtn").onclick=async()=>{
     if(m.includes("409")||m.toLowerCase().includes("conflict")){
       msg("⚠️ Conflict: repo vera edathula update aayiduchu. Latest data load panren — thirumba Publish kudunga.\n"+m);
       try{await load();}catch(_){}
-    } else msg("Error: "+m);
+    } else {
+      msg("Error: "+m);
+      if(/fetch|network|GitHub 0|timeout/i.test(m)){ retryPublish=true; msg("Net problem-a irukku. Online aanadhum automatic retry aagum.\n"+m); }
+    }
   }
 };
 async function pollStatus(){
