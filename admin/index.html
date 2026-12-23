@@ -17,12 +17,15 @@ input,select,textarea{padding:9px 11px;border:1.5px solid #cbd8cb;border-radius:
 input:focus,select:focus,textarea:focus{outline:none;border-color:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.18)}
 input[readonly]{background:#eef3ee;color:#5b6b5b}
 label{font-size:12px;font-weight:700;color:#406040;display:block;margin:0 0 4px;letter-spacing:.02em}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
-.tab{border-radius:999px;padding:9px 18px;font-size:15px;border:2px solid transparent;background:#fff}
-.tab.on{background:#14532d;color:#fff;border-color:#14532d}
+.actionrow{display:flex;gap:10px;align-items:center;margin:14px 0 6px}
+.actionrow button{min-height:42px;display:inline-flex;align-items:center;gap:6px}
+.tab2{border-radius:999px;padding:9px 18px;font-size:15px;border:2px solid #d7e5d7;background:#fff;font-weight:800}
+.tab2.on2{background:#14532d;color:#fff;border-color:#14532d}
 .subtabs{display:flex;gap:2px;margin:10px 0 14px;border-bottom:2px solid #d7e5d7;overflow-x:auto}
-.stab{border:none;border-radius:0;box-shadow:none;background:transparent;padding:10px 14px;font-weight:800;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-2px}
+.stab{border:none;border-radius:0;box-shadow:none;background:transparent;padding:10px 14px;font-weight:800;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-2px;display:inline-flex;align-items:center;gap:6px}
 .stab.on{border-bottom-color:currentColor}
+.tbtns button{height:38px;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+details.sec>summary .ic{width:17px;height:17px}
 .searchrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .searchrow input{flex:2}.searchrow select{flex:1}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px}
@@ -93,11 +96,10 @@ details.sec .secbody{padding:4px 16px 16px}
     <p class="muted">GitHub-la irundhu product data load aagudhu…</p>
     <button id="retryLoad" class="primary">Retry</button>
   </div>
-  <div class="tabs">
-    <button class="tab on" id="tabProducts">📦 Products</button>
-    <button class="tab" id="tabPrice">💲 Price Fix</button>
+  <div class="actionrow">
+    <button id="tabPrice" class="tab2"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12V4a2 2 0 0 1 2-2h8l10 10-10 10L2 12zm5-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg> Price Fix</button>
     <span style="flex:1"></span>
-    <button id="publishBtn" class="pop">🚀 Publish</button>
+    <button id="publishBtn" class="pop"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2s5 3 5 10l2 2v3l-4-1-3 4-3-4-4 1v-3l2-2C7 5 12 2 12 2zm0 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg> Publish</button>
   </div>
 
   <section id="paneProducts">
@@ -112,7 +114,7 @@ details.sec .secbody{padding:4px 16px 16px}
 
   <section id="panePrice" class="hide">
     <div class="card">
-      <h3 style="margin-top:0">💲 Price Fix — Individual + Bulk %</h3>
+      <h3 style="margin-top:0">${IC.tag} Price Fix — Individual + Bulk %</h3>
       <p class="muted">Category select → tick products → individual new price type pannalam, illa wheel-la % select panni ticked products-kum apply pannalam. Ella price-um ₹ 2 decimal format-la.</p>
       <div class="subtabs" id="priceTabs"></div>
       <div class="wheelwrap">
@@ -229,7 +231,7 @@ function seedBlockHTML(p){
   const on=p.attrs?.seed==="Yes"||(Array.isArray(p.attrs?.seedVariety)&&p.attrs.seedVariety.length);
   const vars=p.attrs?.seedVariety||[];
   const all=[...SEED_VARIETIES,...vars.filter(v=>!SEED_VARIETIES.includes(v))];
-  return `<div class="field"><label>🌱 Seed — tick panna mattum variety enable aagum</label>
+  return `<div class="field"><label>${IC.leaf} Seed — tick panna mattum variety enable aagum</label>
   <div class="seedbox">
     <button type="button" class="chip ${on?"on":""}" id="seedToggle">🌱 Seed</button>
     <div id="seedVarBox" class="${on?"":"seed-disabled"}" style="margin-top:10px">
@@ -239,9 +241,9 @@ function seedBlockHTML(p){
     </div>
   </div></div>`;
 }
-const SUBTABS=[["pencil","✏️ Pencil","#16a34a"],["pen","🖊️ Pen","#f59e0b"],["machine","⚙️ Machine","#0ea5e9"],["packaging","📦 Packaging","#8b5cf6"],["notebooks","📓 Notebooks","#ec4899"]];
+const SUBTABS=[["pencil","Pencil","#16a34a","pencil"],["pen","Pen","#f59e0b","pen"],["machine","Machine","#0ea5e9","gear"],["packaging","Packaging","#8b5cf6","box"],["notebooks","Notebooks","#ec4899","book"]];
 function renderSubtabs(){
-  $("subtabs").innerHTML=SUBTABS.map(([k,l,c])=>`<button class="stab ${subtab===k?"on":""}" data-sub="${k}" style="${subtab===k?`background:${c};border-color:${c}`:""}">${l}</button>`).join("");
+  $("subtabs").innerHTML=SUBTABS.map(([k,l,c,ic])=>`<button class="stab ${subtab===k?"on":""}" data-sub="${k}" style="${subtab===k?`color:${c};border-bottom-color:${c}`:""}">${IC[ic]||""} ${l}</button>`).join("");
   $("notebooksBox").classList.toggle("hide",subtab!=="notebooks");
   $("list").classList.toggle("hide",subtab==="notebooks");
 }
@@ -289,7 +291,26 @@ const IC={
  trash:'<svg class="ic" viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>',
  up:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 5l7 7-1.4 1.4L12 7.8l-5.6 5.6L5 12l7-7z"/></svg>',
  dn:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 19L5 12l1.4-1.4L12 16.2l5.6-5.6L19 12l-7 7z"/></svg>',
- star:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg>'};
+ star:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg>',
+ pen:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 21l3.75-.75L20.63 6.37a1.25 1.25 0 0 0 0-1.77l-2.23-2.23a1.25 1.25 0 0 0-1.77 0L2.75 16.25 2 20l1 1z"/></svg>',
+ gear:'<svg class="ic" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>',
+ box:'<svg class="ic" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8zm-9-2.8L18.5 8.5 12 11.8 5.5 8.5 12 5.2zM5 10.4l6 3v5.8l-6-3v-5.8zm8 8.8v-5.8l6-3v5.8l-6 3z"/></svg>',
+ book:'<svg class="ic" viewBox="0 0 24 24"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v16h12V4H6zm2 3h8v2H8V7zm0 4h8v2H8v-2z"/></svg>',
+ rocket:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 2s5 3 5 10l2 2v3l-4-1-3 4-3-4-4 1v-3l2-2C7 5 12 2 12 2zm0 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>',
+ tag:'<svg class="ic" viewBox="0 0 24 24"><path d="M2 12V4a2 2 0 0 1 2-2h8l10 10-10 10L2 12zm5-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>',
+ camera:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2h6l1.8 2H21a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4.2L9 2z"/></svg>',
+ save:'<svg class="ic" viewBox="0 0 24 24"><path d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7l-4-4zm-5 16a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm3-10H5V5h10v4z"/></svg>',
+ check:'<svg class="ic" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>',
+ x:'<svg class="ic" viewBox="0 0 24 24"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4z"/></svg>',
+ info:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>',
+ doc:'<svg class="ic" viewBox="0 0 24 24"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5L14 3.5z"/></svg>',
+ ruler:'<svg class="ic" viewBox="0 0 24 24"><path d="M2 17L17 2l5 5L7 22l-5-5zm3.5-.5 1.5 1.5 1.5-1.5L7 15l-1.5 1.5z"/></svg>',
+ leaf:'<svg class="ic" viewBox="0 0 24 24"><path d="M21 3C11 3 4 8 4 17c0 2 .5 3.5 1 4l1.5-1.5C15 18 21 12 21 3z"/></svg>',
+ truck:'<svg class="ic" viewBox="0 0 24 24"><path d="M20 8h-3V4H3a2 2 0 0 0-2 2v11h2a3 3 0 0 0 6 0h6a3 3 0 0 0 6 0h2v-5l-3-4zM6 18.5A1.5 1.5 0 1 1 6 15a1.5 1.5 0 0 1 0 3.5zm12 0a1.5 1.5 0 1 1 0-3.5 1.5 1.5 0 0 1 0 3.5zM17 12V9.5h2.5l1.9 2.5H17z"/></svg>',
+ coins:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.9 15.2v1.3h-1.8v-1.3c-1.4-.2-2.5-1-2.7-2.5h1.9c.2.8.7 1.2 1.7 1.2.9 0 1.5-.4 1.5-1.1 0-.6-.4-.9-1.7-1.2-1.7-.4-3.1-1-3.1-2.7 0-1.4 1-2.3 2.4-2.5V6.5h1.8v1.4c1.4.2 2.2 1.1 2.4 2.4h-1.9c-.2-.7-.6-1.1-1.5-1.1s-1.4.4-1.4 1c0 .6.4.9 1.7 1.2 1.7.4 3.1 1 3.1 2.7 0 1.5-1.1 2.4-2.5 2.6z"/></svg>',
+ question:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm2.1-7.8-.9.9c-.7.7-1.2 1.3-1.2 2.9h-2c0-2.2.6-3 1.6-4l1.2-1.2c.3-.3.5-.8.5-1.3a2 2 0 0 0-4 0H8a4 4 0 1 1 8 0c0 .9-.4 1.7-1 2.3z"/></svg>',
+ file:'<svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>',
+ photo:'<svg class="ic" viewBox="0 0 24 24"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5l3.5-4.5z"/></svg>'};
 const CATC={pencil:"#16a34a",pen:"#f59e0b",packaging:"#8b5cf6",machine:"#0ea5e9",notebooks:"#ec4899"};
 const STC={published:"#16a34a",draft:"#f59e0b",hidden:"#64748b"};
 function renderList(){
@@ -299,7 +320,7 @@ function renderList(){
     if(!q&&p.category!==subtab)return; if(q&&!(p.name.toLowerCase().includes(q)||(p.description||"").toLowerCase().includes(q)))return;
     const d=document.createElement("div"); d.className="tile";
     d.innerHTML=`<div class="catbar" style="background:${CATC[p.category]||"#16a34a"}"></div>
-    ${firstPhoto(p)?`<div style="position:relative"><img class="ph" src="${esc(photoURL(p.photos[0]))}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="phfallback big">📷 No photo</div></div>`:'<div class="phfallback big" style="display:flex">📷 No photo</div>'}
+    ${firstPhoto(p)?`<div style="position:relative"><img class="ph" src="${esc(photoURL(p.photos[0]))}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="phfallback big">${IC.camera} No photo</div></div>`:`<div class="phfallback big" style="display:flex">${IC.camera} No photo</div>`}
     <div class="body"><h4>${esc(p.name)} ${p.featured?`<span style="color:#f59e0b">${IC.star}</span>`:""}</h4>
     <span class="muted">${esc(p.slug)} · #${p.order||""}</span><br>
     <span class="pill" style="background:${STC[p.status]||"#64748b"}">${esc(p.status)}</span><span class="pill" style="background:${CATC[p.category]||"#16a34a"}">${esc(p.category)}</span>${p.price?`<span class="pill" style="background:#dc2626">${RUPEE(p.price)}</span>`:""}${publishedSnap[p.slug]===undefined?'<span class="pill" style="background:#0ea5e9">new</span>':(publishedSnap[p.slug]!==JSON.stringify(p)?'<span class="pill" style="background:#f59e0b">✏️ edited</span>':'')}
@@ -381,43 +402,43 @@ function editorHTML(p){
   const sec=(title,body,open,cnt)=>`<details class="sec" ${open?"open":""}><summary>${title}${cnt!==undefined?` <span class="cnt">${cnt}</span>`:""}</summary><div class="secbody">${body}</div></details>`;
   const extraRow=k=>pairRow((p.attrLabels&&p.attrLabels[k])||k.replace(/^page_/,"").replace(/_/g," "),p.attrs[k],"x_"+k,p.attrs[k],"text");
   const groups=Object.entries(grouped).filter(([g,ks])=>ks.length);
-  const gIcon={Pricing:"💰",Packing:"📦",FAQ:"❓",Specs:"⚙️",Other:"📑"};
+  const gIcon={Pricing:IC.coins,Packing:IC.box,FAQ:IC.question,Specs:IC.gear,Other:IC.file};
   return `<h3 style="margin-top:0">✏️ Edit — ${esc(p.name)}</h3>
   <p class="muted">Old value label-a (uneditable) varum, new value editable control-la. Section tap panni open/close pannalam.</p>
-  ${sec("📋 Basic info",
+  ${sec(IC.info+" Basic info",
     `<div class="pair"><label>Product name</label><div class="oldval"><b>Website:</b> ${esc(p.name)}</div><span class="arrow">→</span><input id="e_name" value="${esc(p.name)}"></div>
      <div class="pair"><label>Slug (folder)</label><div class="oldval"><b>Website:</b> ${esc(p.slug)}</div><span class="arrow">→</span><input id="e_slug" value="${esc(p.slug)}"></div>
      <div class="pair"><label>Category</label><div class="oldval"><b>Website:</b> ${esc(p.category)}</div><span class="arrow">→</span><select id="e_cat">${["pencil","pen","packaging","machine","notebooks"].map(c=>`<option ${p.category===c?"selected":""}>${c}</option>`).join("")}</select></div>
      <div class="pair"><label>Status</label><div class="oldval"><b>Website:</b> ${esc(p.status)}</div><span class="arrow">→</span><select id="e_status">${["published","draft","hidden"].map(c=>`<option ${p.status===c?"selected":""}>${c}</option>`).join("")}</select></div>
      <div class="pair"><label>Featured (home)</label><div class="oldval"><b>Website:</b> ${p.featured?"Yes":"No"}</div><span class="arrow">→</span><select id="e_feat"><option value="yes" ${p.featured?"selected":""}>Yes — home page</option><option value="no" ${p.featured?"":"selected"}>No</option></select></div>
      <div class="pair"><label>Order</label><div class="oldval"><b>Website:</b> ${esc(p.order||"")}</div><span class="arrow">→</span><input id="e_order" type="number" value="${esc(p.order||1)}"></div>`, true)}
-  ${sec("📝 Content",
+  ${sec(IC.doc+" Content",
     `<div class="field"><label>Description</label><textarea id="e_desc" rows="3">${esc(p.description||"")}</textarea></div>
      <div class="field"><label>Features (oru line = oru point)</label><textarea id="e_featlist" rows="5">${esc((p.features||[]).join("\n"))}</textarea></div>`)}
-  ${schMain.length?sec(`📐 ${esc(p.category)} options`, schMain.map(f=>{
+  ${schMain.length?sec(IC.ruler+" "+esc(p.category)+" options", schMain.map(f=>{
       const cur=(p.attrs&&p.attrs[f.k]!==undefined)?p.attrs[f.k]:(f.def??"");
       const old=Array.isArray(p.attrs?.[f.k])?(p.attrs[f.k].join(", ")):(p.attrs?.[f.k]??(f.def??""));
       return pairRow(f.l,old,"a_"+f.k,cur,f.t,f.o);
     }).join(""), false, schMain.length):""}
-  ${hasSeed?sec("🌱 Seed", seedBlockHTML(p)):""}
-  ${p.category==="machine"?sec("⚙️ Machine specs",
+  ${hasSeed?sec(IC.leaf+" Seed", seedBlockHTML(p)):""}
+  ${p.category==="machine"?sec(IC.gear+" Machine specs",
     `<div class="field"><label>Machine specs (Label: Value per line)</label><textarea id="e_specs" rows="4">${esc((p.specs||[]).map(s=>s.label+": "+s.value).join("\n"))}</textarea></div>
      <div class="pair"><label>Tagline</label><div class="oldval"><b>Website:</b> ${esc(p.tagline||"illa")}</div><span class="arrow">→</span><input id="e_tag" value="${esc(p.tagline||"")}"></div>
      <div class="pair"><label>YouTube video ID</label><div class="oldval"><b>Website:</b> ${esc(p.video||"illa")}</div><span class="arrow">→</span><input id="e_video" value="${esc(p.video||"")}"></div>`):""}
-  ${sec("🚚 Logistics",
+  ${sec(IC.truck+" Logistics",
     LOGISTICS.map(f=>{
       const cur=(p.attrs&&p.attrs[f.k]!==undefined)?p.attrs[f.k]:(f.def??"");
       const old=Array.isArray(p.attrs?.[f.k])?(p.attrs[f.k].join(", ")):(p.attrs?.[f.k]??(f.def??""));
       return pairRow(f.l,old,"a_"+f.k,cur,f.t,f.o);
     }).join(""), false, LOGISTICS.length)}
-  ${groups.map(([g,ks])=>sec(`${gIcon[g]||"📑"} ${g}`, ks.map(extraRow).join(""), false, ks.length)).join("")}
-  ${sec("🖼️ Photos",
+  ${groups.map(([g,ks])=>sec(`${gIcon[g]||IC.file} ${g}`, ks.map(extraRow).join(""), false, ks.length)).join("")}
+  ${sec(IC.photo+" Photos",
     `<div class="row"><label style="flex:0 0 auto;align-self:center">Photo type:</label><select id="e_ptype" class="auto">${(data.photoTypes||["full-shot","close-up","in-use","packing","bulk"]).map(t=>`<option>${t}</option>`).join("")}</select>
      <input id="e_files" type="file" accept="image/*" multiple style="flex:2"></div>
-     <div id="e_photos">${(p.photos||[]).map((x,i)=>`<div class="phrow"><img src="${esc(photoURL(x))}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="phfallback">📷</div>
+     <div id="e_photos">${(p.photos||[]).map((x,i)=>`<div class="phrow"><img src="${esc(photoURL(x))}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="phfallback">${IC.camera}</div>
       <div style="flex:1"><b>${esc(x.file.split("/").pop())}</b><br><span class="muted">${esc(x.type)}</span><br><input class="pcap" data-i="${i}" value="${esc(x.caption||"")}" placeholder="Caption / alt text" style="font-size:13px;padding:5px 8px;margin-top:4px"></div>
-      <button data-ph="up" data-i="${i}">↑</button><button data-ph="dn" data-i="${i}">↓</button><button data-ph="main" data-i="${i}">Main</button><button data-ph="del" data-i="${i}" class="danger">Delete</button></div>`).join("")}</div>`, false, (p.photos||[]).length)}
-  <div class="row" style="margin-top:14px"><button id="e_save" class="primary auto">💾 Save → Summary</button><button id="e_close" class="auto">Close</button></div>`;
+      <button data-ph="up" data-i="${i}">${IC.up}</button><button data-ph="dn" data-i="${i}">${IC.dn}</button><button data-ph="main" data-i="${i}">Main</button><button data-ph="del" data-i="${i}" class="danger">${IC.trash}</button></div>`).join("")}</div>`, false, (p.photos||[]).length)}
+  <div class="row" style="margin-top:14px"><button id="e_save" class="primary auto">${IC.save} Save → Summary</button><button id="e_close" class="auto">Close</button></div>`;
 }
 function openEditor(i){cur=i;editorOrig=JSON.parse(JSON.stringify(data.products[i]));$("editor").classList.remove("hide");$("editor").innerHTML=editorHTML(data.products[i]);$("editor").scrollIntoView({behavior:"smooth"});bindEditor();}
 function applyEditor(p){
@@ -478,7 +499,7 @@ function bindEditor(){
       <tr><td>Photos</td><td>${(p.photos||[]).length}</td></tr><tr><td>Features</td><td>${(p.features||[]).length} points</td></tr></table>
       ${diffs.length?'<h4>Changes</h4><ul style="margin:4px 0">'+diffs.map(d=>'<li>'+esc(d)+'</li>').join("")+'</ul>':'<p class="muted">Attribute changes illa.</p>'}
       <p class="muted">Description & features full-a website-la reflect aagum (Publish-kku apram).</p>
-      <div class="row" style="margin-top:12px"><button id="m_confirm" class="primary auto">✅ Confirm Save</button><button id="m_edit" class="auto">✏️ Edit</button><button id="m_discard" class="danger auto">🗑 Discard</button></div>`);
+      <div class="row" style="margin-top:12px"><button id="m_confirm" class="primary auto">${IC.check} Confirm Save</button><button id="m_edit" class="auto">${IC.edit} Edit</button><button id="m_discard" class="danger auto">${IC.trash} Discard</button></div>`);
     $("m_confirm").onclick=()=>{closeModal();localStorage.setItem("gm_draft",JSON.stringify(data));renderList();renderPrices();msg("💾 Saved (draft). Website-ku poga top-la 🚀 Publish kudunga.");};
     $("m_edit").onclick=()=>closeModal();
     $("m_discard").onclick=()=>{closeModal();if(editorOrig)data.products[cur]=JSON.parse(JSON.stringify(editorOrig));$("editor").innerHTML=editorHTML(data.products[cur]);bindEditor();msg("Changes discard panniten (editor reset).");};
@@ -487,7 +508,7 @@ function bindEditor(){
 }
 function confirmDelete(p,i){
   modal(`<h3 style="margin-top:0">⚠️ Warning</h3><p><b>${esc(p.name)}</b> delete panava?<br><span class="muted">Product + ${(p.photos||[]).length} photos ellaame repo-la irundhu pogum. Publish pannina dhaan website-layum pogum.</span></p>
-  <div class="row" style="margin-top:12px"><button id="m_del" class="danger auto">🗑 Yes, Delete</button><button id="m_cancel" class="primary auto">Cancel</button></div>`);
+  <div class="row" style="margin-top:12px"><button id="m_del" class="danger auto">${IC.trash} Yes, Delete</button><button id="m_cancel" class="primary auto">Cancel</button></div>`);
   $("m_cancel").onclick=closeModal;
   $("m_del").onclick=()=>{closeModal();p.photos.forEach(x=>{if(x._new)delete newFiles[x.file];else delPaths.add(x.file);});data.products.splice(i,1);renderList();renderPrices();msg("Deleted (draft). Publish panna website-layum pogum.");};
 }
@@ -510,8 +531,8 @@ $("logoutBtn").onclick=()=>{
 };
 
 /* tabs + anchor routing (#products/pencil, #price) */
-function showProducts(){ $("tabProducts").classList.add("on"); $("tabPrice").classList.remove("on"); $("paneProducts").classList.remove("hide"); $("panePrice").classList.add("hide"); }
-function showPrice(){ $("tabPrice").classList.add("on"); $("tabProducts").classList.remove("on"); $("panePrice").classList.remove("hide"); $("paneProducts").classList.add("hide"); renderPrices(); }
+function showProducts(){ $("tabPrice").classList.remove("on2"); $("paneProducts").classList.remove("hide"); $("panePrice").classList.add("hide"); }
+function showPrice(){ $("tabPrice").classList.add("on2"); $("panePrice").classList.remove("hide"); $("paneProducts").classList.add("hide"); renderPrices(); }
 function applyRoute(){
   const h=(location.hash||"").replace(/^#/,"");
   if(!h||h.startsWith("tok="))return;
@@ -522,14 +543,13 @@ function applyRoute(){
   renderSubtabs(); renderList();
 }
 window.addEventListener("hashchange",applyRoute);
-$("tabProducts").onclick=()=>{ location.hash="products"; showProducts(); };
-$("tabPrice").onclick=()=>{ location.hash="price"; showPrice(); };
+$("tabPrice").onclick=()=>{ if($("panePrice").classList.contains("hide")){ location.hash="price"; showPrice(); } else { location.hash="products"; showProducts(); } };
 
 /* price fix */
 let priceCat="pencil"; const priceTicked=new Set(); const pendingPrice={};
 function renderPriceTabs(){
   const el=$("priceTabs"); if(!el)return;
-  el.innerHTML=SUBTABS.map(([k,l,c])=>`<button class="stab ${priceCat===k?"on":""}" data-pcat="${k}" style="${priceCat===k?`color:${c};border-bottom-color:${c}`:""}">${l}</button>`).join("");
+  el.innerHTML=SUBTABS.map(([k,l,c,ic])=>`<button class="stab ${priceCat===k?"on":""}" data-pcat="${k}" style="${priceCat===k?`color:${c};border-bottom-color:${c}`:""}">${IC[ic]||""} ${l}</button>`).join("");
 }
 $("priceTabs").addEventListener("click",e=>{const b=e.target.closest("[data-pcat]");if(!b)return;priceCat=b.dataset.pcat;renderPriceTabs();renderPrices();});
 function renderPrices(){
@@ -574,8 +594,8 @@ $("priceSummaryBtn").onclick=()=>{
     rows.push({slug:s,name:p.name,old,nv});});
   if(!rows.length){msg("Products tick pannunga!");return;}
   const trs=rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${RUPEE(r.old)}</td><td><b>${RUPEE(r.nv)}</b></td><td>${r.nv>r.old?"+":""}${RUPEE(r.nv-r.old)}</td></tr>`).join("");
-  modal(`<h3 style="margin-top:0">💲 Price Summary</h3><table><tr><th>Product</th><th>Previous</th><th>New</th><th>Change</th></tr>${trs}</table>
-    <div class="row" style="margin-top:14px"><button id="m_save" class="primary auto">✅ Save</button><button id="m_editp" class="auto">✏️ Edit</button><button id="m_discp" class="danger auto">🗑 Discard</button></div>`);
+  modal(`<h3 style="margin-top:0">${IC.tag} Price Summary</h3><table><tr><th>Product</th><th>Previous</th><th>New</th><th>Change</th></tr>${trs}</table>
+    <div class="row" style="margin-top:14px"><button id="m_save" class="primary auto">${IC.check} Save</button><button id="m_editp" class="auto">${IC.edit} Edit</button><button id="m_discp" class="danger auto">${IC.trash} Discard</button></div>`);
   $("m_save").onclick=()=>{rows.forEach(r=>{const p=data.products.find(x=>x.slug===r.slug);if(p)p.price=r.nv.toFixed(2);});closeModal();localStorage.setItem("gm_draft",JSON.stringify(data));priceTicked.clear();Object.keys(pendingPrice).forEach(k=>delete pendingPrice[k]);renderPrices();renderList();msg("💲 Prices saved (draft). Publish kudutha website-la reflect aagum.");};
   $("m_editp").onclick=closeModal;
   $("m_discp").onclick=()=>{closeModal();Object.keys(pendingPrice).forEach(k=>delete pendingPrice[k]);priceTicked.clear();renderPrices();msg("Price changes discard panniten.");};
