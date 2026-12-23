@@ -337,8 +337,11 @@ function pairRow(label,oldVal,newId,newVal,type,opts){
   } else input=`<input id="${newId}" value="${esc(newVal||"")}">`;
   return `<div class="pair"><label>${esc(label)}</label><div class="oldval"><b>Website:</b> ${esc(oldVal===""||oldVal==null?"illa":oldVal)}</div><span class="arrow">→</span>${input}</div>`;
 }
+function schemaKeys(p){return new Set((SCHEMA[p.category]||[]).map(f=>f.k));}
+function extraAttrs(p){const sk=schemaKeys(p);return Object.keys(p.attrs||{}).filter(k=>!sk.has(k));}
 function collectAttrs(p){
   const out={};
+  extraAttrs(p).forEach(k=>{const el=document.getElementById("x_"+k);if(el)out[k]=el.value;});
   (SCHEMA[p.category]||[]).forEach(f=>{
     if(f.t==="seedblock"){
       const tg=document.getElementById("seedToggle"); const on=tg&&tg.classList.contains("on");
@@ -374,6 +377,7 @@ function editorHTML(p){
       const old=Array.isArray(p.attrs?.[f.k])?(p.attrs[f.k].join(", ")):(p.attrs?.[f.k]??(f.def??""));
       return pairRow(f.l,old,"a_"+f.k,cur,f.t,f.o);
     }).join(""):""}
+  ${extraAttrs(p).length?`<h4 style="margin:18px 0 4px">📄 Other details from website <span class="muted">(${extraAttrs(p).length})</span></h4>`+extraAttrs(p).map(k=>pairRow((p.attrLabels&&p.attrLabels[k])||k.replace(/^page_/,"").replace(/_/g," "),p.attrs[k],"x_"+k,p.attrs[k],"text")).join(""):""}
   <h4 style="margin:18px 0 4px">🖼️ Photos</h4>
   <div class="row"><label style="flex:0 0 auto;align-self:center">Photo type:</label><select id="e_ptype" class="auto">${(data.photoTypes||["full-shot","close-up","in-use","packing","bulk"]).map(t=>`<option>${t}</option>`).join("")}</select>
   <input id="e_files" type="file" accept="image/*" multiple style="flex:2"></div>
@@ -433,6 +437,7 @@ function bindEditor(){
     (SCHEMA[p.category]||[]).forEach(f=>{
       if(f.t==="seedblock"){const nv=p.attrs.seed==="Yes"?("Yes — "+(p.attrs.seedVariety||[]).join(", ")): "No";const ov=oa.seed==="Yes"?("Yes — "+(oa.seedVariety||[]).join(", ")):"No";if(nv!==ov)diffs.push("Seed: "+ov+" → "+nv);return;}
       const nv=Array.isArray(p.attrs[f.k])?p.attrs[f.k].join(", "):p.attrs[f.k];const ov=Array.isArray(oa[f.k])?oa[f.k].join(", "):(oa[f.k]||"");if(nv!==ov)diffs.push(f.l+": "+(ov||"—")+" → "+(nv||"—"));});
+    extraAttrs(p).forEach(k=>{const nv=p.attrs[k]||"",ov=oa[k]||"";if(nv!==ov)diffs.push(((p.attrLabels&&p.attrLabels[k])||k)+": "+(ov.slice(0,90)||"—")+" → "+(nv.slice(0,90)||"—"));});
     modal(`<h3 style="margin-top:0">📋 Summary — ${esc(p.name)}</h3>
       <table><tr><td>Slug</td><td><b>${esc(p.slug)}</b></td></tr><tr><td>Category</td><td>${esc(p.category)}</td></tr>
       <tr><td>Status</td><td>${esc(p.status)}</td></tr><tr><td>Featured</td><td>${p.featured?"Yes ⭐":"No"}</td></tr>
