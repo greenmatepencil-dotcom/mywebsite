@@ -248,7 +248,7 @@ function seedBlockHTML(p){
 }
 const SUBTABS=[["pencil","Pencil","#16a34a","pencil"],["pen","Pen","#f59e0b","pen"],["machine","Machine","#0ea5e9","gear"],["packaging","Packaging","#8b5cf6","box"],["notebooks","Notebooks","#ec4899","book"]];
 function renderSubtabs(){
-  $("subtabs").innerHTML=SUBTABS.map(([k,l,c,ic])=>`<button class="stab ${subtab===k?"on":""}" data-sub="${k}" style="${subtab===k?`color:${c};border-bottom-color:${c};background:${c}80`:""}">${IC[ic]||""} ${l}</button>`).join("");
+  $("subtabs").innerHTML=SUBTABS.map(([k,l,c,ic])=>`<button class="stab ${subtab===k?"on":""}" data-sub="${k}" style="${subtab===k?`color:#111;border-bottom-color:${c};background:${c}80`:""}">${IC[ic]||""} ${l}</button>`).join("");
   $("notebooksBox").classList.toggle("hide",subtab!=="notebooks");
   $("list").classList.toggle("hide",subtab==="notebooks");
 }
@@ -634,7 +634,7 @@ $("tabPrice").onclick=()=>{ if($("panePrice").classList.contains("hide")){ locat
 let priceCat="pencil"; const priceTicked=new Set(); const pendingPrice={};
 function renderPriceTabs(){
   const el=$("priceTabs"); if(!el)return;
-  el.innerHTML=SUBTABS.map(([k,l,c,ic])=>`<button class="stab ${priceCat===k?"on":""}" data-pcat="${k}" style="${priceCat===k?`color:${c};border-bottom-color:${c};background:${c}80`:""}">${IC[ic]||""} ${l}</button>`).join("");
+  el.innerHTML=SUBTABS.map(([k,l,c,ic])=>`<button class="stab ${priceCat===k?"on":""}" data-pcat="${k}" style="${priceCat===k?`color:#111;border-bottom-color:${c};background:${c}80`:""}">${IC[ic]||""} ${l}</button>`).join("");
 }
 $("priceTabs").addEventListener("click",e=>{const b=e.target.closest("[data-pcat]");if(!b)return;priceCat=b.dataset.pcat;renderPriceTabs();renderPrices();});
 function renderPrices(){
