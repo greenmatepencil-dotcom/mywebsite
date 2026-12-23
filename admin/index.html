@@ -133,6 +133,7 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #e8f0e8;
 const OWNER="greenmatepencil-dotcom", REPO="mywebsite", BRANCH="main", DATA="data/products.json";
 const API="https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/";
 let token=localStorage.getItem("gm_tok")||"", data=null, sha=null, cur=-1, newFiles={}, delPaths=new Set(), renames=[];
+let publishedSnap={}, editorOrig=null, autosaveTimer=null;
 let subtab="pencil", priceSel=0;
 const RUPEE=n=>"₹"+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
 (function(){const m=location.hash.match(/tok=([^&]+)/);if(m){localStorage.setItem("gm_tok",decodeURIComponent(m[1]));token=decodeURIComponent(m[1]);history.replaceState(null,"",location.pathname);}})();
@@ -262,6 +263,7 @@ async function loadInner(){
   const draft=localStorage.getItem("gm_draft");
   const r=await gh(DATA+"?ref="+BRANCH+"&t="+Date.now()); sha=r.sha; data=JSON.parse(b64d(r.content));
   data.products.forEach(p=>{if(p.price==null)p.price="";p.attrs=p.attrs||{};});
+  publishedSnap={}; data.products.forEach(p=>publishedSnap[p.slug]=JSON.stringify(p));
   if(draft){try{data=JSON.parse(draft);msg("Local draft load aanadhu. Publish kudutha live aagum.");}catch(e){}}
   localStorage.setItem("gm_cache",JSON.stringify({data,sha,ts:Date.now()}));
   $("who").textContent="● Connected"; $("loginBox").classList.add("hide"); $("app").classList.remove("hide"); $("logoutBtn").classList.remove("hide"); $("tokWrap").style.display=window.GMNative?"none":"";
@@ -287,13 +289,13 @@ function renderList(){
   const q=($("search").value||"").toLowerCase();
   const tb=$("list"); tb.innerHTML="";
   data.products.forEach((p,i)=>{
-    if(p.category!==subtab)return; if(q&&!p.name.toLowerCase().includes(q))return;
+    if(!q&&p.category!==subtab)return; if(q&&!(p.name.toLowerCase().includes(q)||(p.description||"").toLowerCase().includes(q)))return;
     const d=document.createElement("div"); d.className="tile";
     d.innerHTML=`<div class="catbar" style="background:${CATC[p.category]||"#16a34a"}"></div>
     ${firstPhoto(p)?`<div style="position:relative"><img class="ph" src="${esc(photoURL(p.photos[0]))}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="phfallback big">📷 No photo</div></div>`:'<div class="phfallback big" style="display:flex">📷 No photo</div>'}
     <div class="body"><h4>${esc(p.name)} ${p.featured?`<span style="color:#f59e0b">${IC.star}</span>`:""}</h4>
     <span class="muted">${esc(p.slug)} · #${p.order||""}</span><br>
-    <span class="pill" style="background:${STC[p.status]||"#64748b"}">${esc(p.status)}</span><span class="pill" style="background:${CATC[p.category]||"#16a34a"}">${esc(p.category)}</span>${p.price?`<span class="pill" style="background:#dc2626">${RUPEE(p.price)}</span>`:""}
+    <span class="pill" style="background:${STC[p.status]||"#64748b"}">${esc(p.status)}</span><span class="pill" style="background:${CATC[p.category]||"#16a34a"}">${esc(p.category)}</span>${p.price?`<span class="pill" style="background:#dc2626">${RUPEE(p.price)}</span>`:""}${publishedSnap[p.slug]===undefined?'<span class="pill" style="background:#0ea5e9">new</span>':(publishedSnap[p.slug]!==JSON.stringify(p)?'<span class="pill" style="background:#f59e0b">✏️ edited</span>':'')}
     <p style="font-size:13px;margin:8px 0 0">${esc(p.description||"")}</p>
     <span class="muted">${(p.features||[]).length} features · ${(p.photos||[]).length} photos</span>
     <div class="tbtns"><button data-a="edit" data-i="${i}">${IC.edit} Edit</button><button data-a="link" data-i="${i}">${IC.link}</button><button data-a="dup" data-i="${i}">${IC.copy}</button><button data-a="up" data-i="${i}">${IC.up}</button><button data-a="dn" data-i="${i}">${IC.dn}</button><button data-a="del" data-i="${i}" class="danger">${IC.trash}</button></div></div>`;
@@ -302,9 +304,13 @@ function renderList(){
   if(!tb.children.length&&subtab!=="notebooks")tb.innerHTML='<p class="muted">Indha tab-la products illa.</p>';
 }
 function photoType(p,t){return (p.photos||[]).filter(x=>x.type===t).length;}
-function nextName(p,type,ext){const n=photoType(p,type)+Object.keys(newFiles).filter(k=>k.includes("-"+type+"-")).length+1;
+function nextName(p,type,ext){
   const folder=p.category==="machine"?"machinery":"products";
-  return `images/${folder}/${p.slug}/${p.slug}-${type}-${String(n).padStart(2,"0")}.${ext}`;}
+  let n=photoType(p,type)+Object.keys(newFiles).filter(k=>k.includes("-"+type+"-")).length+1, name;
+  do{ name=`images/${folder}/${p.slug}/${p.slug}-${type}-${String(n).padStart(2,"0")}.${ext}`; n++; }
+  while(delPaths.has(name)||newFiles[name]||(p.photos||[]).some(x=>x.file===name));
+  return name;
+}
 async function compress(file){
   if(!file.type.startsWith("image/"))throw new Error("Image illa: "+file.name);
   const img=new Image(); const url=URL.createObjectURL(file);
@@ -372,11 +378,11 @@ function editorHTML(p){
   <div class="row"><label style="flex:0 0 auto;align-self:center">Photo type:</label><select id="e_ptype" class="auto">${(data.photoTypes||["full-shot","close-up","in-use","packing","bulk"]).map(t=>`<option>${t}</option>`).join("")}</select>
   <input id="e_files" type="file" accept="image/*" multiple style="flex:2"></div>
   <div id="e_photos">${(p.photos||[]).map((x,i)=>`<div class="phrow"><img src="${esc(photoURL(x))}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="phfallback">📷</div>
-    <div style="flex:1"><b>${esc(x.file.split("/").pop())}</b><br><span class="muted">${esc(x.type)} · ${esc(x.caption||"")}</span></div>
+    <div style="flex:1"><b>${esc(x.file.split("/").pop())}</b><br><span class="muted">${esc(x.type)}</span><br><input class="pcap" data-i="${i}" value="${esc(x.caption||"")}" placeholder="Caption / alt text" style="font-size:13px;padding:5px 8px;margin-top:4px"></div>
     <button data-ph="up" data-i="${i}">↑</button><button data-ph="dn" data-i="${i}">↓</button><button data-ph="main" data-i="${i}">Main</button><button data-ph="del" data-i="${i}" class="danger">Delete</button></div>`).join("")}</div>
   <div class="row" style="margin-top:14px"><button id="e_save" class="primary auto">💾 Save → Summary</button><button id="e_close" class="auto">Close</button></div>`;
 }
-function openEditor(i){cur=i;$("editor").classList.remove("hide");$("editor").innerHTML=editorHTML(data.products[i]);$("editor").scrollIntoView({behavior:"smooth"});bindEditor();}
+function openEditor(i){cur=i;editorOrig=JSON.parse(JSON.stringify(data.products[i]));$("editor").classList.remove("hide");$("editor").innerHTML=editorHTML(data.products[i]);$("editor").scrollIntoView({behavior:"smooth"});bindEditor();}
 function applyEditor(p){
   const oldSlug=p.slug, oldName=p.name, oldAttrs=JSON.parse(JSON.stringify(p.attrs||{}));
   const attrs=collectAttrs(p);
@@ -388,9 +394,21 @@ function applyEditor(p){
   if(p.slug!==oldSlug){(p.photos||[]).forEach(x=>{if(!x._new){const nf=x.file.replace("/"+oldSlug+"/","/"+p.slug+"/").replace(oldSlug+"-",p.slug+"-");renames.push({old:x.file,new:nf});x.file=nf;}});}
   return {oldSlug,oldName,oldAttrs};
 }
+function queueAutosave(){
+  clearTimeout(autosaveTimer);
+  autosaveTimer=setTimeout(()=>{
+    try{
+      const p=data.products[cur]; if(!p)return;
+      applyEditor(p);
+      localStorage.setItem("gm_draft",JSON.stringify(data));
+    }catch(e){}
+  },1500);
+}
 function bindEditor(){
   const p=data.products[cur];
-  document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>c.classList.toggle("on"));
+  $("editor").oninput=queueAutosave;
+  $("editor").querySelectorAll(".pcap").forEach(inp=>inp.addEventListener("change",()=>{p.photos[+inp.dataset.i].caption=inp.value;queueAutosave();}));
+  document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{c.classList.toggle("on");queueAutosave();});
   const st=$("seedToggle");
   if(st)st.onclick=()=>{st.classList.toggle("on");$("seedVarBox").classList.toggle("seed-disabled",!st.classList.contains("on"));};
   const sa=$("seedAdd");
@@ -406,12 +424,15 @@ function bindEditor(){
     $("editor").innerHTML=editorHTML(p); bindEditor();
   });
   $("e_save").onclick=()=>{
-    const snap=applyEditor(p);
+    clearTimeout(autosaveTimer);
+    applyEditor(p);
+    const orig=editorOrig||{};
+    const oa=orig.attrs||{};
     const diffs=[];
-    if(snap.oldName!==p.name)diffs.push("Name: "+snap.oldName+" → "+p.name);
+    if(orig.name!==p.name)diffs.push("Name: "+(orig.name||"")+" → "+p.name);
     (SCHEMA[p.category]||[]).forEach(f=>{
-      if(f.t==="seedblock"){const nv=p.attrs.seed==="Yes"?("Yes — "+(p.attrs.seedVariety||[]).join(", ")): "No";const ov=snap.oldAttrs.seed==="Yes"?("Yes — "+(snap.oldAttrs.seedVariety||[]).join(", ")):"No";if(nv!==ov)diffs.push("Seed: "+ov+" → "+nv);return;}
-      const nv=Array.isArray(p.attrs[f.k])?p.attrs[f.k].join(", "):p.attrs[f.k];const ov=Array.isArray(snap.oldAttrs[f.k])?snap.oldAttrs[f.k].join(", "):(snap.oldAttrs[f.k]||"");if(nv!==ov)diffs.push(f.l+": "+(ov||"—")+" → "+(nv||"—"));});
+      if(f.t==="seedblock"){const nv=p.attrs.seed==="Yes"?("Yes — "+(p.attrs.seedVariety||[]).join(", ")): "No";const ov=oa.seed==="Yes"?("Yes — "+(oa.seedVariety||[]).join(", ")):"No";if(nv!==ov)diffs.push("Seed: "+ov+" → "+nv);return;}
+      const nv=Array.isArray(p.attrs[f.k])?p.attrs[f.k].join(", "):p.attrs[f.k];const ov=Array.isArray(oa[f.k])?oa[f.k].join(", "):(oa[f.k]||"");if(nv!==ov)diffs.push(f.l+": "+(ov||"—")+" → "+(nv||"—"));});
     modal(`<h3 style="margin-top:0">📋 Summary — ${esc(p.name)}</h3>
       <table><tr><td>Slug</td><td><b>${esc(p.slug)}</b></td></tr><tr><td>Category</td><td>${esc(p.category)}</td></tr>
       <tr><td>Status</td><td>${esc(p.status)}</td></tr><tr><td>Featured</td><td>${p.featured?"Yes ⭐":"No"}</td></tr>
@@ -421,7 +442,7 @@ function bindEditor(){
       <div class="row" style="margin-top:12px"><button id="m_confirm" class="primary auto">✅ Confirm Save</button><button id="m_edit" class="auto">✏️ Edit</button><button id="m_discard" class="danger auto">🗑 Discard</button></div>`);
     $("m_confirm").onclick=()=>{closeModal();localStorage.setItem("gm_draft",JSON.stringify(data));renderList();renderPrices();msg("💾 Saved (draft). Website-ku poga top-la 🚀 Publish kudunga.");};
     $("m_edit").onclick=()=>closeModal();
-    $("m_discard").onclick=()=>{closeModal();$("editor").innerHTML=editorHTML(p);bindEditor();msg("Changes discard panniten (editor reset).");};
+    $("m_discard").onclick=()=>{closeModal();if(editorOrig)data.products[cur]=JSON.parse(JSON.stringify(editorOrig));$("editor").innerHTML=editorHTML(data.products[cur]);bindEditor();msg("Changes discard panniten (editor reset).");};
   };
   $("e_close").onclick=()=>$("editor").classList.add("hide");
 }
@@ -478,15 +499,15 @@ function renderPrices(){
   data.products.forEach((p,i)=>{
     if(p.category!==priceCat)return;
     const d=document.createElement("div"); d.className="price-row";
-    d.innerHTML=`<input type="checkbox" class="ptick" data-i="${i}" ${priceTicked.has(i)?"checked":""} style="width:20px;height:20px">
+    d.innerHTML=`<input type="checkbox" class="ptick" data-slug="${esc(p.slug)}" ${priceTicked.has(p.slug)?"checked":""} style="width:20px;height:20px">
       <span class="nm">${esc(p.name)}<br><span class="muted">${esc(p.category)}</span><span class="oldm">Old: ${p.price===""||p.price==null?"₹0.00":RUPEE(p.price)}</span></span>
       <input class="old" value="${p.price===""||p.price==null?"₹0.00":RUPEE(p.price)}" readonly>
       <span class="arr">→</span>
-      <input class="pnew" data-i="${i}" inputmode="decimal" placeholder="₹0.00" value="${pendingPrice[i]!==undefined?Number(pendingPrice[i]).toFixed(2):(p.price===""?"":Number(p.price).toFixed(2))}">`;
+      <input class="pnew" data-slug="${esc(p.slug)}" inputmode="decimal" placeholder="₹0.00" value="${pendingPrice[p.slug]!==undefined?Number(pendingPrice[p.slug]).toFixed(2):(p.price===""?"":Number(p.price).toFixed(2))}">`;
     el.appendChild(d);
   });
-  el.querySelectorAll(".pnew").forEach(inp=>inp.addEventListener("change",()=>{const i=+inp.dataset.i;let v=parseFloat(inp.value);inp.value=isNaN(v)?"":v.toFixed(2);if(isNaN(v))delete pendingPrice[i];else pendingPrice[i]=v;}));
-  el.querySelectorAll(".ptick").forEach(cb=>cb.addEventListener("change",()=>{const i=+cb.dataset.i;cb.checked?priceTicked.add(i):priceTicked.delete(i);}));
+  el.querySelectorAll(".pnew").forEach(inp=>inp.addEventListener("change",()=>{const s=inp.dataset.slug;let v=parseFloat(inp.value);inp.value=isNaN(v)?"":v.toFixed(2);if(isNaN(v))delete pendingPrice[s];else pendingPrice[s]=v;}));
+  el.querySelectorAll(".ptick").forEach(cb=>cb.addEventListener("change",()=>{const s=cb.dataset.slug;cb.checked?priceTicked.add(s):priceTicked.delete(s);}));
 }
 (function buildWheel(){
   const w=document.getElementById("wheel"); if(!w)return;
@@ -500,22 +521,23 @@ function renderPrices(){
 })();
 $("applyWheel").onclick=()=>{
   const pct=priceSel; let n=0;
-  priceTicked.forEach(i=>{const old=parseFloat(data.products[i].price)||0; pendingPrice[i]=+(old*(1+pct/100)).toFixed(2); n++;});
+  priceTicked.forEach(s=>{const p=data.products.find(x=>x.slug===s); if(!p)return; const old=parseFloat(p.price)||0; pendingPrice[s]=+(old*(1+pct/100)).toFixed(2); n++;});
   renderPrices();
   msg(n?`Wheel ${pct}% ${n} ticked products-kum apply aanadhu (ella category-um). OK → Summary kudunga.`:"Tick products first!");
 };
 $("priceSummaryBtn").onclick=()=>{
   const rows=[];
-  priceTicked.forEach(i=>{
-    const old=parseFloat(data.products[i].price)||0;
-    const inp=document.querySelector(`.pnew[data-i="${i}"]`);
-    const nv=pendingPrice[i]!==undefined?pendingPrice[i]:(inp?parseFloat(inp.value)||0:old);
-    rows.push({i,name:data.products[i].name,old,nv});});
+  priceTicked.forEach(s=>{
+    const p=data.products.find(x=>x.slug===s); if(!p)return;
+    const old=parseFloat(p.price)||0;
+    const inp=document.querySelector(`.pnew[data-slug="${s}"]`);
+    const nv=pendingPrice[s]!==undefined?pendingPrice[s]:(inp?parseFloat(inp.value)||0:old);
+    rows.push({slug:s,name:p.name,old,nv});});
   if(!rows.length){msg("Products tick pannunga!");return;}
   const trs=rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${RUPEE(r.old)}</td><td><b>${RUPEE(r.nv)}</b></td><td>${r.nv>r.old?"+":""}${RUPEE(r.nv-r.old)}</td></tr>`).join("");
   modal(`<h3 style="margin-top:0">💲 Price Summary</h3><table><tr><th>Product</th><th>Previous</th><th>New</th><th>Change</th></tr>${trs}</table>
     <div class="row" style="margin-top:14px"><button id="m_save" class="primary auto">✅ Save</button><button id="m_editp" class="auto">✏️ Edit</button><button id="m_discp" class="danger auto">🗑 Discard</button></div>`);
-  $("m_save").onclick=()=>{rows.forEach(r=>{data.products[r.i].price=r.nv.toFixed(2);});closeModal();localStorage.setItem("gm_draft",JSON.stringify(data));priceTicked.clear();renderPrices();renderList();msg("💲 Prices saved (draft). Publish kudutha website-la reflect aagum.");};
+  $("m_save").onclick=()=>{rows.forEach(r=>{const p=data.products.find(x=>x.slug===r.slug);if(p)p.price=r.nv.toFixed(2);});closeModal();localStorage.setItem("gm_draft",JSON.stringify(data));priceTicked.clear();Object.keys(pendingPrice).forEach(k=>delete pendingPrice[k]);renderPrices();renderList();msg("💲 Prices saved (draft). Publish kudutha website-la reflect aagum.");};
   $("m_editp").onclick=closeModal;
   $("m_discp").onclick=()=>{closeModal();Object.keys(pendingPrice).forEach(k=>delete pendingPrice[k]);priceTicked.clear();renderPrices();msg("Price changes discard panniten.");};
 };
@@ -546,7 +568,13 @@ $("publishBtn").onclick=async()=>{
     newFiles={};delPaths.clear();localStorage.removeItem("gm_draft");
     msg("✅ Published! Website update aagudhu… status check panren…");
     await load(); pollStatus();
-  }catch(e){msg("Error: "+e.message);}
+  }catch(e){
+    const m=String(e.message||"");
+    if(m.includes("409")||m.toLowerCase().includes("conflict")){
+      msg("⚠️ Conflict: repo vera edathula update aayiduchu. Latest data load panren — thirumba Publish kudunga.\n"+m);
+      try{await load();}catch(_){}
+    } else msg("Error: "+m);
+  }
 };
 async function pollStatus(){
   for(let i=0;i<24;i++){
