@@ -268,6 +268,11 @@ async function loadInner(){
   renderSubtabs(); renderList(); renderPrices(); applyRoute();
 }
 function firstPhoto(p){return (p.photos&&p.photos[0]&&p.photos[0].file)||"";}
+function photoURL(x){
+  const f=typeof x==="string"?{file:x}:x;
+  if(f._new&&newFiles[f.file]){try{return URL.createObjectURL(new Blob([newFiles[f.file].buf],{type:"image/jpeg"}));}catch(e){}}
+  return "../"+f.file; // same website domain (raw.githubusercontent India-la block aagum)
+}
 const IC={
  edit:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 17.3V21h3.7L17.9 9.8l-3.7-3.7L3 17.3zM20.7 7.1a1 1 0 0 0 0-1.4l-2.4-2.4a1 1 0 0 0-1.4 0l-1.8 1.8 3.7 3.7 1.9-1.7z"/></svg>',
  link:'<svg class="ic" viewBox="0 0 24 24"><path d="M10.6 13.4a4 4 0 0 0 5.7 0l3-3a4 4 0 1 0-5.7-5.6l-1.5 1.5 1.4 1.4 1.5-1.5a2 2 0 1 1 2.8 2.8l-3 3a2 2 0 0 1-2.8 0l-1.4 1.4zM13.4 10.6a4 4 0 0 0-5.7 0l-3 3a4 4 0 1 0 5.7 5.6l1.5-1.5-1.4-1.4-1.5 1.5a2 2 0 1 1-2.8-2.8l3-3a2 2 0 0 1 2.8 0l1.4-1.4z"/></svg>',
@@ -285,7 +290,7 @@ function renderList(){
     if(p.category!==subtab)return; if(q&&!p.name.toLowerCase().includes(q))return;
     const d=document.createElement("div"); d.className="tile";
     d.innerHTML=`<div class="catbar" style="background:${CATC[p.category]||"#16a34a"}"></div>
-    ${firstPhoto(p)?`<div style="position:relative"><img class="ph" src="https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${esc(firstPhoto(p))}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="phfallback big">📷 No photo</div></div>`:'<div class="phfallback big" style="display:flex">📷 No photo</div>'}
+    ${firstPhoto(p)?`<div style="position:relative"><img class="ph" src="${esc(photoURL(p.photos[0]))}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="phfallback big">📷 No photo</div></div>`:'<div class="phfallback big" style="display:flex">📷 No photo</div>'}
     <div class="body"><h4>${esc(p.name)} ${p.featured?`<span style="color:#f59e0b">${IC.star}</span>`:""}</h4>
     <span class="muted">${esc(p.slug)} · #${p.order||""}</span><br>
     <span class="pill" style="background:${STC[p.status]||"#64748b"}">${esc(p.status)}</span><span class="pill" style="background:${CATC[p.category]||"#16a34a"}">${esc(p.category)}</span>${p.price?`<span class="pill" style="background:#dc2626">${RUPEE(p.price)}</span>`:""}
@@ -366,7 +371,7 @@ function editorHTML(p){
   <h4 style="margin:18px 0 4px">🖼️ Photos</h4>
   <div class="row"><label style="flex:0 0 auto;align-self:center">Photo type:</label><select id="e_ptype" class="auto">${(data.photoTypes||["full-shot","close-up","in-use","packing","bulk"]).map(t=>`<option>${t}</option>`).join("")}</select>
   <input id="e_files" type="file" accept="image/*" multiple style="flex:2"></div>
-  <div id="e_photos">${(p.photos||[]).map((x,i)=>`<div class="phrow"><img src="https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${esc(x.file)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="phfallback">📷</div>
+  <div id="e_photos">${(p.photos||[]).map((x,i)=>`<div class="phrow"><img src="${esc(photoURL(x))}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="phfallback">📷</div>
     <div style="flex:1"><b>${esc(x.file.split("/").pop())}</b><br><span class="muted">${esc(x.type)} · ${esc(x.caption||"")}</span></div>
     <button data-ph="up" data-i="${i}">↑</button><button data-ph="dn" data-i="${i}">↓</button><button data-ph="main" data-i="${i}">Main</button><button data-ph="del" data-i="${i}" class="danger">Delete</button></div>`).join("")}</div>
   <div class="row" style="margin-top:14px"><button id="e_save" class="primary auto">💾 Save → Summary</button><button id="e_close" class="auto">Close</button></div>`;
