@@ -42,7 +42,14 @@ def attr_items(p):
     labels = {"customize":"Customizable","moq":"MOQ","graphite":"Graphite","seed":"Seed","seedVariety":"Seed variety","size":"Size","colours":"Colours",
               "ink":"Ink colour","refill":"Refill","motorHp":"Motor HP","power":"Power input","speed":"Speed","automation":"Automation",
               "drive":"Drive","gsm":"GSM","board":"Board type","print":"Print","material":"Base material","shape":"Shape",
-              "body":"Paper body & cap","degradable":"Degradable","interlock":"Interlock (no glue)"}
+              "body":"Paper body & cap","degradable":"Degradable","interlock":"Interlock (no glue)",
+              "pricePlain":"Plain price","priceLogo":"Logo print price","seedPrice":"Seed option price",
+              "length":"Length","thickness":"Thickness","refillTip":"Refill tip","paperGsm":"Paper GSM",
+              "bulkSlabs":"Bulk discount slabs","courier":"Courier charges","stickerSize":"Sticker / print size",
+              "operators":"Operators required","capacity":"Production capacity","warranty":"Warranty / Support",
+              "spares":"Spare parts","boxSizes":"Box sizes","printArea":"Print area","artwork":"Artwork format",
+              "leadTime":"Lead time","gst":"GST note","cartonSize":"Carton / crate size","grossWt":"Gross weight",
+              "netWt":"Net weight","pcsCarton":"Pcs per carton","cartonType":"Carton type","hsn":"HSN code"}
     out = []
     own = p.get("attrLabels") or {}
     for k, v in (p.get("attrs") or {}).items():
