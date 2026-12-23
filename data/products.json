@@ -71,7 +71,12 @@
         "page_can_i_order_a_sample": "Samples are chargeable. Ask us for the sample price on WhatsApp. Courier charges are payable by the customer at actuals. For orders outside India, courier charges are confirmed with you before booking.",
         "page_length": "174 mm",
         "page_thickness": "7.9–8.1 mm",
-        "page_price_details": "From ₹3.88 onwards per pencil Order on WhatsApp Get wholesale quote Call +91 99943 93711 Price and options Choose the option that fits your order. | Option Price Plain white ₹3.88 per pencil Single colour Ask us Logo / custom print Ask us MOQ 150 pcs per design. | Combined quantity Discount From price after discount 1,000+ 2% off ₹3.80 2,500+ 5% off ₹3.69 5,000+ 8% off ₹3.57 10,000+ 10% off ₹3.49 Above 10,000 Bulk quote Request a quote * Packaging is extra. | Newspaper pencil From ₹3.88 onwards per pencil Seed pencil From ₹4.75 onwards per pencil Sticker pencil From ₹5.63 onwards per pencil Need a sample or a custom quote? Send your product, quantity and delivery city."
+        "page_price_details": "From ₹3.88 onwards per pencil Order on WhatsApp Get wholesale quote Call +91 99943 93711 Price and options Choose the option that fits your order. | Option Price Plain white ₹3.88 per pencil Single colour Ask us Logo / custom print Ask us MOQ 150 pcs per design. | Combined quantity Discount From price after discount 1,000+ 2% off ₹3.80 2,500+ 5% off ₹3.69 5,000+ 8% off ₹3.57 10,000+ 10% off ₹3.49 Above 10,000 Bulk quote Request a quote * Packaging is extra. | Newspaper pencil From ₹3.88 onwards per pencil Seed pencil From ₹4.75 onwards per pencil Sticker pencil From ₹5.63 onwards per pencil Need a sample or a custom quote? Send your product, quantity and delivery city.",
+        "pricePlain": "₹3.88",
+        "seedPrice": "₹4.75",
+        "length": "174 mm",
+        "bulkSlabs": "1,000+ 2% off · 2,500+ 5% off · 5,000+ 8% off · 10,000+ 10% off",
+        "courier": "Customer at actuals"
       },
       "price": "3.88",
       "attrLabels": {
@@ -87,8 +92,15 @@
         "page_can_i_order_a_sample": "Can I order a sample?",
         "page_length": "Length",
         "page_thickness": "Thickness",
-        "page_price_details": "Price details (page-la irukkuradhu)"
-      }
+        "page_price_details": "Price details (page-la irukkuradhu)",
+        "pricePlain": "Plain price",
+        "seedPrice": "Seed option price",
+        "length": "Length",
+        "bulkSlabs": "Bulk discount slabs",
+        "courier": "Courier charges"
+      },
+      "seoTitle": "Wholesale Paper Pencils from India | GreenMate, Sivakasi",
+      "seoDesc": "Wholesale wood-free paper pencils from India. Strong, smooth-sharpening 2B graphite with custom logo printing. Factory-direct from ₹3.88. Get a quote."
     },
     {
       "slug": "newspaper-pencil",
@@ -133,7 +145,12 @@
         "page_can_i_order_a_sample": "Samples are chargeable. Ask us for the sample price on WhatsApp. Courier charges are payable by the customer at actuals. For orders outside India, courier charges are confirmed with you before booking.",
         "page_length": "174 mm",
         "page_thickness": "7.9–8.1 mm",
-        "page_price_details": "From ₹3.88 onwards per pencil Order on WhatsApp Get wholesale quote Call +91 99943 93711 Price and options Choose the option that fits your order. | Option Price Plain newspaper pencil ₹3.88 per pencil Logo / custom print Ask us MOQ 150 pcs per design. | Combined quantity Discount From price after discount 1,000+ 2% off ₹3.80 2,500+ 5% off ₹3.69 5,000+ 8% off ₹3.57 10,000+ 10% off ₹3.49 Above 10,000 Bulk quote Request a quote * Packaging is extra. | Paper pencil From ₹3.88 onwards per pencil Seed pencil From ₹4.75 onwards per pencil Paper pen From ₹4.75 onwards per pen Need a sample or a custom quote? Send your product, quantity and delivery city."
+        "page_price_details": "From ₹3.88 onwards per pencil Order on WhatsApp Get wholesale quote Call +91 99943 93711 Price and options Choose the option that fits your order. | Option Price Plain newspaper pencil ₹3.88 per pencil Logo / custom print Ask us MOQ 150 pcs per design. | Combined quantity Discount From price after discount 1,000+ 2% off ₹3.80 2,500+ 5% off ₹3.69 5,000+ 8% off ₹3.57 10,000+ 10% off ₹3.49 Above 10,000 Bulk quote Request a quote * Packaging is extra. | Paper pencil From ₹3.88 onwards per pencil Seed pencil From ₹4.75 onwards per pencil Paper pen From ₹4.75 onwards per pen Need a sample or a custom quote? Send your product, quantity and delivery city.",
+        "pricePlain": "₹3.88",
+        "seedPrice": "₹4.75",
+        "length": "174 mm",
+        "bulkSlabs": "1,000+ 2% off · 2,500+ 5% off · 5,000+ 8% off · 10,000+ 10% off",
+        "courier": "Customer at actuals"
       },
       "price": "3.88",
       "attrLabels": {
@@ -149,8 +166,15 @@
         "page_can_i_order_a_sample": "Can I order a sample?",
         "page_length": "Length",
         "page_thickness": "Thickness",
-        "page_price_details": "Price details (page-la irukkuradhu)"
-      }
+        "page_price_details": "Price details (page-la irukkuradhu)",
+        "pricePlain": "Plain price",
+        "seedPrice": "Seed option price",
+        "length": "Length",
+        "bulkSlabs": "Bulk discount slabs",
+        "courier": "Courier charges"
+      },
+      "seoTitle": "Wholesale Newspaper Pencils from India | GreenMate, Sivakasi",
+      "seoDesc": "Wholesale newspaper pencils made from recycled papers. Strong, smooth-sharpening & wood-free with Pan-India bulk supply starting at ₹3.88. Request a quote."
     },
     {
       "slug": "seed-pencil",
@@ -204,7 +228,12 @@
         "page_can_you_export_seed_pencils": "No. Seed pencils are supplied within India only and are not exported, as seeds are subject to phytosanitary restrictions.",
         "page_length_with_capsule": "180–185 mm (depends on seed variety)",
         "page_thickness": "7.9–8.1 mm",
-        "page_price_details": "From ₹4.75 onwards per pencil Order on WhatsApp Get wholesale quote Call +91 99943 93711 Plantable after use — See guide: How to plant a seed pencil → Price and options Choose the option that fits your order. | Option Price Plain white seed pencil ₹4.75 per pencil Logo / custom print ₹4.88 per pencil Other seed varieties Ask us MOQ 150 pcs per design. | Combined quantity Discount From price after discount 1,000+ 2% off ₹4.66 2,500+ 5% off ₹4.51 5,000+ 8% off ₹4.37 10,000+ 10% off ₹4.28 Above 10,000 Bulk quote Request a quote * Packaging is extra. | Printing and pricing Plain white seed pencils start at ₹4.75. | Logo or custom printing is ₹4.88 per pencil. | Logo printing is ₹4.88 per pencil."
+        "page_price_details": "From ₹4.75 onwards per pencil Order on WhatsApp Get wholesale quote Call +91 99943 93711 Plantable after use — See guide: How to plant a seed pencil → Price and options Choose the option that fits your order. | Option Price Plain white seed pencil ₹4.75 per pencil Logo / custom print ₹4.88 per pencil Other seed varieties Ask us MOQ 150 pcs per design. | Combined quantity Discount From price after discount 1,000+ 2% off ₹4.66 2,500+ 5% off ₹4.51 5,000+ 8% off ₹4.37 10,000+ 10% off ₹4.28 Above 10,000 Bulk quote Request a quote * Packaging is extra. | Printing and pricing Plain white seed pencils start at ₹4.75. | Logo or custom printing is ₹4.88 per pencil. | Logo printing is ₹4.88 per pencil.",
+        "pricePlain": "₹4.75",
+        "priceLogo": "₹4.88",
+        "seedPrice": "₹4.75",
+        "bulkSlabs": "1,000+ 2% off · 2,500+ 5% off · 5,000+ 8% off · 10,000+ 10% off",
+        "courier": "Customer at actuals"
       },
       "price": "4.75",
       "attrLabels": {
@@ -221,8 +250,15 @@
         "page_can_you_export_seed_pencils": "Can you export seed pencils?",
         "page_length_with_capsule": "Length with capsule",
         "page_thickness": "Thickness",
-        "page_price_details": "Price details (page-la irukkuradhu)"
-      }
+        "page_price_details": "Price details (page-la irukkuradhu)",
+        "pricePlain": "Plain price",
+        "priceLogo": "Logo print price",
+        "seedPrice": "Seed option price",
+        "bulkSlabs": "Bulk discount slabs",
+        "courier": "Courier charges"
+      },
+      "seoTitle": "Wholesale Plantable Seed Pencils from India | GreenMate",
+      "seoDesc": "Plantable seed pencils with chilli, tomato, brinjal, spinach or tulsi seeds. Bulk supply across India from ₹4.75 with custom printing. Enquire now."
     },
     {
       "slug": "sticker-pencil",
@@ -266,7 +302,11 @@
         "page_can_i_order_a_sample": "Samples are chargeable. Ask us for the sample price on WhatsApp. Courier charges are payable by the customer at actuals. For orders outside India, courier charges are confirmed with you before booking.",
         "page_sticker_print_area": "25 mm width × 174 mm length",
         "page_artwork_accepted": "CDR and PDF",
-        "page_price_details": "From ₹5.63 onwards per pencil Order on WhatsApp Get wholesale quote Call +91 99943 93711 Price and options Choose the option that fits your order. | Option Price Standard sticker pencil ₹5.63 per pencil Sticker pencil with seed ₹6.88 per pencil Other sticker sizes Ask us MOQ 150 pcs per design. | Combined quantity Discount From price after discount 1,000+ 2% off ₹5.52 2,500+ 5% off ₹5.35 5,000+ 8% off ₹5.18 10,000+ 10% off ₹5.07 Above 10,000 Bulk quote Request a quote * Packaging is extra. | Pricing and seed option A standard sticker pencil is ₹5.63. | With a seed option it is ₹6.88. | A sticker pencil with seed is ₹6.88 per pencil. | Paper pencil From ₹3.88 onwards per pencil Seed pencil Fr"
+        "page_price_details": "From ₹5.63 onwards per pencil Order on WhatsApp Get wholesale quote Call +91 99943 93711 Price and options Choose the option that fits your order. | Option Price Standard sticker pencil ₹5.63 per pencil Sticker pencil with seed ₹6.88 per pencil Other sticker sizes Ask us MOQ 150 pcs per design. | Combined quantity Discount From price after discount 1,000+ 2% off ₹5.52 2,500+ 5% off ₹5.35 5,000+ 8% off ₹5.18 10,000+ 10% off ₹5.07 Above 10,000 Bulk quote Request a quote * Packaging is extra. | Pricing and seed option A standard sticker pencil is ₹5.63. | With a seed option it is ₹6.88. | A sticker pencil with seed is ₹6.88 per pencil. | Paper pencil From ₹3.88 onwards per pencil Seed pencil Fr",
+        "seedPrice": "₹6.88",
+        "bulkSlabs": "1,000+ 2% off · 2,500+ 5% off · 5,000+ 8% off · 10,000+ 10% off",
+        "courier": "Customer at actuals",
+        "printAreaExt": "25 mm width × 174 mm"
       },
       "price": "5.63",
       "attrLabels": {
@@ -282,8 +322,15 @@
         "page_can_i_order_a_sample": "Can I order a sample?",
         "page_sticker_print_area": "Sticker print area",
         "page_artwork_accepted": "Artwork accepted",
-        "page_price_details": "Price details (page-la irukkuradhu)"
-      }
+        "page_price_details": "Price details (page-la irukkuradhu)",
+        "seedPrice": "Seed option price",
+        "bulkSlabs": "Bulk discount slabs",
+        "courier": "Courier charges",
+        "stickerSize": "Sticker size",
+        "printAreaExt": "Print area (page)"
+      },
+      "seoTitle": "Wholesale Custom Sticker Pencils from India | GreenMate",
+      "seoDesc": "Custom sticker pencils with full-colour printed wraps for schools, events and gifting. Wholesale across India from ₹5.63 with your logo. Get a quote."
     },
     {
       "slug": "paper-pen",
@@ -331,7 +378,16 @@
         "page_can_i_order_a_sample": "Samples are chargeable. Ask us for the sample price on WhatsApp. Courier charges are payable by the customer at actuals. For orders outside India, courier charges are confirmed with you before booking.",
         "page_length_with_cap": "155 mm",
         "page_thickness": "8 mm; custom thickness available on request",
-        "page_price_details": "From ₹4.75 onwards per pen Order on WhatsApp Get wholesale quote Call +91 99943 93711 Price and options Choose the option that fits your order. | Option Price Plain paper pen ₹4.75 per pen Logo / custom print ₹4.88 per pen MOQ 150 pcs per design. | Combined quantity Discount From price after discount 1,000+ 2% off ₹4.66 2,500+ 5% off ₹4.51 5,000+ 8% off ₹4.37 10,000+ 10% off ₹4.28 Above 10,000 Bulk quote Request a quote * Packaging is extra. | Logo printing is ₹4.88 per pen. | Seed paper pen From ₹5.94 onwards per pen Paper pencil From ₹3.88 onwards per pencil Pencil packaging box From ₹1.50 onwards per piece Need a sample or a custom quote? Send your product, quantity and delivery city."
+        "page_price_details": "From ₹4.75 onwards per pen Order on WhatsApp Get wholesale quote Call +91 99943 93711 Price and options Choose the option that fits your order. | Option Price Plain paper pen ₹4.75 per pen Logo / custom print ₹4.88 per pen MOQ 150 pcs per design. | Combined quantity Discount From price after discount 1,000+ 2% off ₹4.66 2,500+ 5% off ₹4.51 5,000+ 8% off ₹4.37 10,000+ 10% off ₹4.28 Above 10,000 Bulk quote Request a quote * Packaging is extra. | Logo printing is ₹4.88 per pen. | Seed paper pen From ₹5.94 onwards per pen Paper pencil From ₹3.88 onwards per pencil Pencil packaging box From ₹1.50 onwards per piece Need a sample or a custom quote? Send your product, quantity and delivery city.",
+        "pricePlain": "₹4.75",
+        "priceLogo": "₹4.88",
+        "seedPrice": "₹5.94",
+        "length": "155 mm",
+        "thickness": "8 mm",
+        "refillTip": "0.5 mm",
+        "paperGsm": "60–80 GSM",
+        "bulkSlabs": "1,000+ 2% off · 2,500+ 5% off · 5,000+ 8% off · 10,000+ 10% off",
+        "courier": "Customer at actuals"
       },
       "price": "4.88",
       "attrLabels": {
@@ -346,8 +402,19 @@
         "page_can_i_order_a_sample": "Can I order a sample?",
         "page_length_with_cap": "Length with cap",
         "page_thickness": "Thickness",
-        "page_price_details": "Price details (page-la irukkuradhu)"
-      }
+        "page_price_details": "Price details (page-la irukkuradhu)",
+        "pricePlain": "Plain price",
+        "priceLogo": "Logo print price",
+        "seedPrice": "Seed option price",
+        "length": "Length",
+        "thickness": "Thickness",
+        "refillTip": "Refill tip",
+        "paperGsm": "Paper GSM",
+        "bulkSlabs": "Bulk discount slabs",
+        "courier": "Courier charges"
+      },
+      "seoTitle": "Wholesale Paper Pens from India | GreenMate, Sivakasi",
+      "seoDesc": "Paper pens with smooth 0.5 mm refills, custom logo printing and bulk wholesale supply across India from ₹4.75. Enquire on WhatsApp."
     },
     {
       "slug": "seed-paper-pen",
@@ -401,7 +468,14 @@
         "page_can_you_export_seed_paper_pens": "No. Seed paper pens are supplied within India only and are not exported, as seeds are subject to phytosanitary restrictions.",
         "page_length_with_seed_cover": "160–165 mm (depends on seed variety)",
         "page_thickness": "8 mm",
-        "page_price_details": "From ₹5.94 onwards per pen Order on WhatsApp Get wholesale quote Call +91 99943 93711 Plantable after use — See guide: How to plant a seed pencil → Price and options Choose the option that fits your order. | Option Price Plain seed paper pen ₹5.94 per pen Logo / custom print ₹6.06 per pen Sticker + seed ₹8.56 per pen Other seed varieties Ask us MOQ 150 pcs per design. | Combined quantity Discount From price after discount 1,000+ 2% off ₹5.82 2,500+ 5% off ₹5.64 5,000+ 8% off ₹5.46 10,000+ 10% off ₹5.35 Above 10,000 Bulk quote Request a quote * Packaging is extra. | Printing and pricing Plain seed paper pens start at ₹5.94; logo printing is ₹6.06 per pen. | A sticker with seed is ₹8.56 per pe"
+        "page_price_details": "From ₹5.94 onwards per pen Order on WhatsApp Get wholesale quote Call +91 99943 93711 Plantable after use — See guide: How to plant a seed pencil → Price and options Choose the option that fits your order. | Option Price Plain seed paper pen ₹5.94 per pen Logo / custom print ₹6.06 per pen Sticker + seed ₹8.56 per pen Other seed varieties Ask us MOQ 150 pcs per design. | Combined quantity Discount From price after discount 1,000+ 2% off ₹5.82 2,500+ 5% off ₹5.64 5,000+ 8% off ₹5.46 10,000+ 10% off ₹5.35 Above 10,000 Bulk quote Request a quote * Packaging is extra. | Printing and pricing Plain seed paper pens start at ₹5.94; logo printing is ₹6.06 per pen. | A sticker with seed is ₹8.56 per pe",
+        "pricePlain": "₹5.94",
+        "priceLogo": "₹6.06",
+        "seedPrice": "₹5.94",
+        "thickness": "8 mm",
+        "paperGsm": "60–80 GSM",
+        "bulkSlabs": "1,000+ 2% off · 2,500+ 5% off · 5,000+ 8% off · 10,000+ 10% off",
+        "courier": "Customer at actuals"
       },
       "price": "5.94",
       "attrLabels": {
@@ -420,8 +494,17 @@
         "page_can_you_export_seed_paper_pens": "Can you export seed paper pens?",
         "page_length_with_seed_cover": "Length with seed cover",
         "page_thickness": "Thickness",
-        "page_price_details": "Price details (page-la irukkuradhu)"
-      }
+        "page_price_details": "Price details (page-la irukkuradhu)",
+        "pricePlain": "Plain price",
+        "priceLogo": "Logo print price",
+        "seedPrice": "Seed option price",
+        "thickness": "Thickness",
+        "paperGsm": "Paper GSM",
+        "bulkSlabs": "Bulk discount slabs",
+        "courier": "Courier charges"
+      },
+      "seoTitle": "Wholesale Plantable Seed Paper Pens from India | GreenMate",
+      "seoDesc": "Plantable seed paper pens for corporate gifting and CSR. Supplied within India only, from ₹5.94, with custom branding. Minimum 150 pcs per design."
     },
     {
       "slug": "pencil-packaging-box",
@@ -466,7 +549,10 @@
         "page_is_the_box_reusable": "Yes. The interlock design needs no glue pasting, so the box can be opened and reused.",
         "page_can_i_order_a_sample": "Samples are chargeable. Ask us for the sample price on WhatsApp. Courier charges are payable by the customer at actuals. For orders outside India, courier charges are confirmed with you before booking.",
         "page_single_strip_package": "30 mm width × 205 mm length",
-        "page_price_details": "Cards from ₹1.50; 10-pencil box ₹3.69, plus GST. | From ₹1.50 onwards per piece Order on WhatsApp Get wholesale quote Call +91 99943 93711 Price and options Choose the option that fits your order. | Paper pencil From ₹3.88 onwards per pencil Seed pencil From ₹4.75 onwards per pencil Paper pen From ₹4.75 onwards per pen Need a sample or a custom quote? Send your product, quantity and delivery city."
+        "page_price_details": "Cards from ₹1.50; 10-pencil box ₹3.69, plus GST. | From ₹1.50 onwards per piece Order on WhatsApp Get wholesale quote Call +91 99943 93711 Price and options Choose the option that fits your order. | Paper pencil From ₹3.88 onwards per pencil Seed pencil From ₹4.75 onwards per pencil Paper pen From ₹4.75 onwards per pen Need a sample or a custom quote? Send your product, quantity and delivery city.",
+        "seedPrice": "₹3.75",
+        "paperGsm": "260–320 GSM",
+        "courier": "Customer at actuals"
       },
       "price": "1.50",
       "attrLabels": {
@@ -479,8 +565,13 @@
         "page_is_the_box_reusable": "Is the box reusable?",
         "page_can_i_order_a_sample": "Can I order a sample?",
         "page_single_strip_package": "Single strip package",
-        "page_price_details": "Price details (page-la irukkuradhu)"
-      }
+        "page_price_details": "Price details (page-la irukkuradhu)",
+        "seedPrice": "Seed option price",
+        "paperGsm": "Paper GSM",
+        "courier": "Courier charges"
+      },
+      "seoTitle": "Custom Eco Pencil Packaging Boxes in India | GreenMate",
+      "seoDesc": "Recycled grey-board pencil packaging boxes and cards with single or multi-colour print. Bulk supply from ₹1.50 with pan-India delivery. Ask for a quote."
     },
     {
       "slug": "rolling-machine",
@@ -529,7 +620,11 @@
         "page_what_warranty_and_spare_parts_support_is_included": "Every machine carries an 18-month warranty. Spare parts are available from GreenMate, and wear parts use international standard sizes — bearing numbers are standard worldwide and nuts and bolts are metric — so general service can be carried out by a local mechanic.",
         "page_what_is_the_hs_code_for_export": "The HS code for this machine is 8441 40 00. Buyers should confirm classification with their customs broker based on destination-country rules.",
         "page_how_is_the_machine_packed_and_shipped": "Machines are packed in wooden crates. Local transportation to port and export sea freight are charged at actuals, and FOB/CIF terms can be quoted on actual freight.",
-        "page_price_details": "₹1,40,000 ex-works Sivakasi."
+        "page_price_details": "₹1,40,000 ex-works Sivakasi.",
+        "paperGsm": "45–60 GSM",
+        "operators": "2 operator(s)",
+        "capacity": "700–1000 pcs/hr",
+        "warranty": "Every machine carries an 18-month warranty. Spare parts are available from GreenMate, and wear parts use international standard sizes — bearing numbers are standard worldwide and nuts and bolts are metric — so general service can be carried out by a local mechanic."
       },
       "price": "140000.00",
       "attrLabels": {
@@ -539,8 +634,14 @@
         "page_what_warranty_and_spare_parts_support_is_included": "What warranty and spare parts support is included?",
         "page_what_is_the_hs_code_for_export": "What is the HS code for export?",
         "page_how_is_the_machine_packed_and_shipped": "How is the machine packed and shipped?",
-        "page_price_details": "Price details (page-la irukkuradhu)"
-      }
+        "page_price_details": "Price details (page-la irukkuradhu)",
+        "paperGsm": "Paper GSM",
+        "operators": "Operators required",
+        "capacity": "Production capacity",
+        "warranty": "Warranty / Support"
+      },
+      "seoTitle": "Paper Pencil Rolling Machine ₹1,40,000 | GreenMate India",
+      "seoDesc": "Paper pencil rolling machine made in India. ₹1,40,000, 700–1000 pcs/hr, 220V, 18-month warranty. Get a quote on WhatsApp."
     },
     {
       "slug": "cutting-machine",
@@ -589,7 +690,10 @@
         "page_what_warranty_and_spare_parts_support_is_included": "Every machine carries an 18-month warranty. Spare parts are available from GreenMate, and wear parts use international standard sizes — bearing numbers are standard worldwide and nuts and bolts are metric — so general service can be carried out by a local mechanic.",
         "page_what_is_the_hs_code_for_export": "The HS code for this machine is 8441 10 00. Buyers should confirm classification with their customs broker based on destination-country rules.",
         "page_how_is_the_machine_packed_and_shipped": "Machines are packed in wooden crates. Local transportation to port and export sea freight are charged at actuals, and FOB/CIF terms can be quoted on actual freight.",
-        "page_price_details": "₹75,000 ex-works Sivakasi (standard model)."
+        "page_price_details": "₹75,000 ex-works Sivakasi (standard model).",
+        "operators": "1 operator(s)",
+        "capacity": "800–1500 pcs/hr",
+        "warranty": "Every machine carries an 18-month warranty. Spare parts are available from GreenMate, and wear parts use international standard sizes — bearing numbers are standard worldwide and nuts and bolts are metric — so general service can be carried out by a local mechanic."
       },
       "price": "75000.00",
       "attrLabels": {
@@ -599,8 +703,13 @@
         "page_what_warranty_and_spare_parts_support_is_included": "What warranty and spare parts support is included?",
         "page_what_is_the_hs_code_for_export": "What is the HS code for export?",
         "page_how_is_the_machine_packed_and_shipped": "How is the machine packed and shipped?",
-        "page_price_details": "Price details (page-la irukkuradhu)"
-      }
+        "page_price_details": "Price details (page-la irukkuradhu)",
+        "operators": "Operators required",
+        "capacity": "Production capacity",
+        "warranty": "Warranty / Support"
+      },
+      "seoTitle": "Dual End Cutting Machine ₹75,000 | GreenMate India",
+      "seoDesc": "Dual end cutting machine made in India. ₹75,000 (standard), 800–1500 pcs/hr, 220V, 18-month warranty. Get a quote on WhatsApp."
     },
     {
       "slug": "polishing-machine",
@@ -649,7 +758,10 @@
         "page_what_warranty_and_spare_parts_support_is_included": "Every machine carries an 18-month warranty. Spare parts are available from GreenMate, and wear parts use international standard sizes — bearing numbers are standard worldwide and nuts and bolts are metric — so general service can be carried out by a local mechanic.",
         "page_what_is_the_hs_code_for_export": "The HS code for this machine is 8460 12 00. Buyers should confirm classification with their customs broker based on destination-country rules.",
         "page_how_is_the_machine_packed_and_shipped": "Machines are packed in wooden crates. Local transportation to port and export sea freight are charged at actuals, and FOB/CIF terms can be quoted on actual freight.",
-        "page_price_details": "₹1,85,000 ex-works Sivakasi (standard model)."
+        "page_price_details": "₹1,85,000 ex-works Sivakasi (standard model).",
+        "operators": "1 operator(s)",
+        "capacity": "600–800 pcs/hr",
+        "warranty": "Every machine carries an 18-month warranty. Spare parts are available from GreenMate, and wear parts use international standard sizes — bearing numbers are standard worldwide and nuts and bolts are metric — so general service can be carried out by a local mechanic."
       },
       "price": "185000.00",
       "attrLabels": {
@@ -659,8 +771,13 @@
         "page_what_warranty_and_spare_parts_support_is_included": "What warranty and spare parts support is included?",
         "page_what_is_the_hs_code_for_export": "What is the HS code for export?",
         "page_how_is_the_machine_packed_and_shipped": "How is the machine packed and shipped?",
-        "page_price_details": "Price details (page-la irukkuradhu)"
-      }
+        "page_price_details": "Price details (page-la irukkuradhu)",
+        "operators": "Operators required",
+        "capacity": "Production capacity",
+        "warranty": "Warranty / Support"
+      },
+      "seoTitle": "Pencil Polishing Machine ₹1,85,000 | GreenMate India",
+      "seoDesc": "Pencil polishing machine made in India. ₹1,85,000 (standard), 600–800 pcs/hr, 18-month warranty. Get a quote on WhatsApp."
     },
     {
       "slug": "paper-pen-machine",
@@ -708,7 +825,10 @@
         "page_what_warranty_and_spare_parts_support_is_included": "Every machine carries an 18-month warranty. Spare parts are available from GreenMate, and wear parts use international standard sizes — bearing numbers are standard worldwide and nuts and bolts are metric — so general service can be carried out by a local mechanic.",
         "page_what_is_the_hs_code_for_export": "The HS code for this machine is 8439 30 90. Buyers should confirm classification with their customs broker based on destination-country rules.",
         "page_how_is_the_machine_packed_and_shipped": "Machines are packed in wooden crates. Local transportation to port and export sea freight are charged at actuals, and FOB/CIF terms can be quoted on actual freight.",
-        "page_price_details": "₹58,000 ex-works Sivakasi."
+        "page_price_details": "₹58,000 ex-works Sivakasi.",
+        "paperGsm": "60–90 GSM",
+        "operators": "1 operator(s)",
+        "warranty": "Every machine carries an 18-month warranty. Spare parts are available from GreenMate, and wear parts use international standard sizes — bearing numbers are standard worldwide and nuts and bolts are metric — so general service can be carried out by a local mechanic."
       },
       "price": "58000.00",
       "attrLabels": {
@@ -718,8 +838,13 @@
         "page_what_warranty_and_spare_parts_support_is_included": "What warranty and spare parts support is included?",
         "page_what_is_the_hs_code_for_export": "What is the HS code for export?",
         "page_how_is_the_machine_packed_and_shipped": "How is the machine packed and shipped?",
-        "page_price_details": "Price details (page-la irukkuradhu)"
-      }
+        "page_price_details": "Price details (page-la irukkuradhu)",
+        "paperGsm": "Paper GSM",
+        "operators": "Operators required",
+        "warranty": "Warranty / Support"
+      },
+      "seoTitle": "Paper Pen Making Machine ₹58,000 | GreenMate India",
+      "seoDesc": "Paper pen making machine made in India. ₹58,000, 45 pcs/min (~2,700/hr), single-phase, 18-month warranty. Get a quote on WhatsApp."
     }
   ]
 }
