@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <WebView android:id="@+id/web" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <LinearLayout android:id="@+id/splash" android:orientation="vertical"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:gravity="center" android:background="#14532d">
+        <ImageView android:src="@drawable/logo" android:layout_width="140dp" android:layout_height="140dp" android:contentDescription="GreenMate logo" />
+        <TextView android:text="GreenMate Admin" android:textSize="22sp" android:textColor="#ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textStyle="bold" />
+        <TextView android:text="Products loading…" android:textSize="14sp" android:textColor="#bbf7d0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" />
+    </LinearLayout>
+    <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="4dp" android:layout_gravity="top"
+        android:max="100" android:progress="0" android:visibility="gone" />
+    <LinearLayout android:id="@+id/lockBox" android:orientation="vertical"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:gravity="center" android:padding="24dp" android:background="#14532d" android:visibility="gone">
+        <ImageView android:src="@drawable/logo" android:layout_width="96dp" android:layout_height="96dp" android:contentDescription="GreenMate logo" />
+        <TextView android:text="GreenMate Admin" android:textSize="20sp" android:textColor="#ffffff" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" />
+        <TextView android:id="@+id/lockHint" android:text="Fingerprint / Face / Phone PIN vachu unlock pannunga" android:textColor="#bbf7d0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" />
+        <Button android:id="@+id/bioBtn" android:text="🔐 Fingerprint / Face unlock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" />
+        <EditText android:id="@+id/pinInput" android:hint="PIN (4+ digits)" android:inputType="numberPassword" android:layout_width="220dp" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:background="#ffffff" android:padding="10dp" />
+        <Button android:id="@+id/pinBtn" android:text="Unlock with PIN" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" />
+        <TextView android:id="@+id/lockMsg" android:textColor="#fecaca" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/errorBox" android:orientation="vertical"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:gravity="center" android:padding="24dp" android:background="#f4f6f3" android:visibility="gone">
+        <TextView android:text="No connection" android:textSize="20sp" android:textColor="#14532d" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:text="Internet check pannunga, apram Retry kudunga." android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" />
+        <Button android:id="@+id/retryBtn" android:text="Retry" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" />
+    </LinearLayout>
+</FrameLayout>
