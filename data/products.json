@@ -1,0 +1,99 @@
+{
+  "site": {
+    "name": "GreenMate Pencils",
+    "phone": "+919994393711",
+    "whatsapp": "919994393711",
+    "baseUrl": "https://www.greenmatepencil.in"
+  },
+  "photoTypes": ["full-shot", "close-up", "in-use", "packing", "bulk", "side-view", "custom"],
+  "products": [
+    {
+      "slug": "paper-pencil", "name": "Paper pencil", "category": "pencil",
+      "status": "published", "featured": true, "order": 1,
+      "description": "A strong, wood-free pencil made from industrial waste paper.",
+      "features": ["Made from industrial waste paper", "Round shape", "Size and diameter similar to a regular wooden pencil", "2B graphite", "Colours available", "Customizable with your logo, name or theme"],
+      "specs": [], "video": "", "tagline": "",
+      "photos": [{"file": "images/products/paper-pencil/paper-pencil-full-shot-01.jpg", "type": "full-shot", "caption": "Paper pencil — full shot"}, {"file": "images/products/paper-pencil/paper-pencil-full-shot-02.jpg", "type": "full-shot", "caption": "Paper pencil — photo 2"}, {"file": "images/products/paper-pencil/paper-pencil-full-shot-03.jpg", "type": "full-shot", "caption": "Paper pencil — photo 3"}]
+    },
+    {
+      "slug": "newspaper-pencil", "name": "Newspaper pencil", "category": "pencil",
+      "status": "published", "featured": true, "order": 2,
+      "description": "A pencil rolled from old newspaper or printed waste paper.",
+      "features": ["Made from old newspaper or printed waste paper", "Round shape, 2B graphite", "Size and diameter similar to a regular wooden pencil", "Customizable with your logo, name or theme"],
+      "specs": [], "video": "", "tagline": "",
+      "photos": [{"file": "images/products/newspaper-pencil/newspaper-pencil-full-shot-01.jpg", "type": "full-shot", "caption": "Newspaper pencil — full shot"}]
+    },
+    {
+      "slug": "seed-pencil", "name": "Seed pencil", "category": "pencil",
+      "status": "published", "featured": true, "order": 3,
+      "description": "A paper or newspaper pencil with a seed cover fixed at the back. The seeds are inside the cover.",
+      "features": ["Seed cover fixed at the back, seeds inside", "Available as a paper pencil or newspaper pencil", "Round shape, 2B graphite", "Colours available", "Customizable with your logo, name or theme"],
+      "specs": [], "video": "", "tagline": "",
+      "photos": [{"file": "images/products/seed-pencil/seed-pencil-full-shot-01.jpg", "type": "full-shot", "caption": "Seed pencil — full shot"}, {"file": "images/products/seed-pencil/seed-pencil-full-shot-02.jpg", "type": "full-shot", "caption": "Seed pencil — photo 2"}]
+    },
+    {
+      "slug": "sticker-pencil", "name": "Sticker pencil", "category": "pencil",
+      "status": "published", "featured": true, "order": 4,
+      "description": "Perfect for small occasions, parties and events.",
+      "features": ["Print a multicolour logo, theme or any design on the pencil", "Seed option available", "Round shape, 2B graphite"],
+      "specs": [], "video": "", "tagline": "",
+      "photos": [{"file": "images/products/sticker-pencil/sticker-pencil-full-shot-01.jpg", "type": "full-shot", "caption": "Sticker pencil — full shot"}]
+    },
+    {
+      "slug": "paper-pen", "name": "Paper pen", "category": "pen",
+      "status": "published", "featured": true, "order": 5,
+      "description": "A pen made with packaging paper. The body and the cap are both paper.",
+      "features": ["Paper body and paper cap", "High quality refill in blue, black or red", "Round shape", "About 90% degradable", "Customizable with your logo, name or theme"],
+      "specs": [], "video": "", "tagline": "",
+      "photos": [{"file": "images/products/paper-pen/paper-pen-full-shot-01.jpg", "type": "full-shot", "caption": "Paper pen — full shot"}]
+    },
+    {
+      "slug": "seed-paper-pen", "name": "Seed paper pen", "category": "pen",
+      "status": "published", "featured": true, "order": 6,
+      "description": "The same paper pen, with a seed option.",
+      "features": ["Paper body and paper cap, with a seed option", "High quality refill in blue, black or red", "Round shape", "About 90% degradable", "Customizable with your logo, name or theme"],
+      "specs": [], "video": "", "tagline": "",
+      "photos": [{"file": "images/products/seed-paper-pen/seed-paper-pen-full-shot-01.jpg", "type": "full-shot", "caption": "Seed paper pen — full shot"}]
+    },
+    {
+      "slug": "pencil-packaging-box", "name": "Pencil packaging box", "category": "packaging",
+      "status": "published", "featured": true, "order": 7,
+      "description": "A strong box for packing pencils and pens.",
+      "features": ["260 to 320 GSM", "Recycled grey board", "Single colour or multi colour printing", "Interlock design with no glue pasting, so the box can be used for a long time", "Customizable with your design"],
+      "specs": [], "video": "", "tagline": "",
+      "photos": [{"file": "images/products/pencil-packaging-box/pencil-packaging-box-full-shot-01.jpg", "type": "full-shot", "caption": "Pencil packaging box — full shot"}]
+    },
+    {
+      "slug": "rolling-machine", "name": "Paper Pencil Rolling Machine", "category": "machine",
+      "status": "published", "featured": false, "order": 1,
+      "description": "Engineered for tight, bubble-free rolling of upcycled newsprint or kraft paper around graphite cores. Variable speed control ensures precision bonding without core slippage.",
+      "features": [], "video": "ubLkr7IJlE0", "tagline": "Adjustable Speed • Easy Operation",
+      "specs": [{"label": "Power Supply", "value": "220V (1 Phase)"}, {"label": "Motor Rating", "value": "0.75 HP"}, {"label": "Production Speed", "value": "700 – 1000 pcs / hr"}, {"label": "Machine Size (L×W×H)", "value": "6.2 × 1.5 × 3 ft"}],
+      "photos": [{"file": "images/machinery/rolling-machine/rolling-machine-full-shot-01.jpg", "type": "full-shot", "caption": "Paper Pencil Rolling Machine — full shot"}]
+    },
+    {
+      "slug": "cutting-machine", "name": "Dual End Cutting Machine", "category": "machine",
+      "status": "published", "featured": false, "order": 2,
+      "description": "Simultaneously trims both pencil ends to millimeter perfection. Delivers identical pencil lengths, clean right-angle cuts, and leaves barrels prepared for seamless polishing.",
+      "features": [], "video": "32MafYbFaVk", "tagline": "Automatic Model Also Available",
+      "specs": [{"label": "Power Supply", "value": "220V (1 Phase)"}, {"label": "Motor Rating", "value": "0.75 HP"}, {"label": "Production Speed", "value": "800 – 1500 pcs / hr"}, {"label": "Machine Size (L×W×H)", "value": "2 × 1.5 × 2 ft"}],
+      "photos": [{"file": "images/machinery/cutting-machine/cutting-machine-full-shot-01.jpg", "type": "full-shot", "caption": "Dual End Cutting Machine — full shot"}]
+    },
+    {
+      "slug": "polishing-machine", "name": "Pencil Polishing Machine", "category": "machine",
+      "status": "published", "featured": false, "order": 3,
+      "description": "High-efficiency surface sanding and finishing unit. Produces smooth cylindrical barrels with uniform diameters, removing paper seam lines prior to painting or stamping.",
+      "features": [], "video": "WXgvqcEzmwI", "tagline": "Automatic Model Also Available",
+      "specs": [{"label": "Power Supply", "value": "220V (1 Phase)"}, {"label": "Motor Rating", "value": "1.75 HP"}, {"label": "Production Speed", "value": "600 – 800 pcs / hr"}, {"label": "Machine Size (L×W×H)", "value": "3.5 × 2 × 4 ft"}],
+      "photos": [{"file": "images/machinery/polishing-machine/polishing-machine-full-shot-01.jpg", "type": "full-shot", "caption": "Pencil Polishing Machine — full shot"}]
+    },
+    {
+      "slug": "paper-pen-machine", "name": "Paper Pen Making Machine", "category": "machine",
+      "status": "published", "featured": false, "order": 4,
+      "description": "High-yield automatic paper pen rolling machine. Consumes low electricity while delivering continuous output with low-maintenance industrial parts and smooth cap fitment.",
+      "features": [], "video": "-SBYG18pyxY", "tagline": "Heavy Duty Gearbox • Speed Adjustable",
+      "specs": [{"label": "Power Supply", "value": "Single Phase (Low Electricity)"}, {"label": "Production Speed", "value": "45 pcs / min (~2,700/hr)"}, {"label": "Speed Control", "value": "Adjustable Speed"}, {"label": "Drive & Maintenance", "value": "Heavy Duty Gearbox & Easy Service"}],
+      "photos": [{"file": "images/machinery/paper-pen-machine/paper-pen-machine-full-shot-01.jpg", "type": "full-shot", "caption": "Paper Pen Making Machine — full shot"}]
+    }
+  ]
+}
