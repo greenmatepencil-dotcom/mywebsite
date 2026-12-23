@@ -236,7 +236,7 @@ function renderSubtabs(){
   $("notebooksBox").classList.toggle("hide",subtab!=="notebooks");
   $("list").classList.toggle("hide",subtab==="notebooks");
 }
-$("subtabs").addEventListener("click",e=>{const b=e.target.closest("[data-sub]");if(!b)return;subtab=b.dataset.sub;renderSubtabs();renderList();});
+$("subtabs").addEventListener("click",e=>{const b=e.target.closest("[data-sub]");if(!b)return;subtab=b.dataset.sub;renderSubtabs();renderList();location.hash="products/"+subtab;});
 
 async function load(){
   try{
@@ -264,7 +264,7 @@ async function loadInner(){
   if(draft){try{data=JSON.parse(draft);msg("Local draft load aanadhu. Publish kudutha live aagum.");}catch(e){}}
   localStorage.setItem("gm_cache",JSON.stringify({data,sha,ts:Date.now()}));
   $("who").textContent="● Connected"; $("loginBox").classList.add("hide"); $("app").classList.remove("hide"); $("logoutBtn").classList.remove("hide"); $("tokWrap").style.display=window.GMNative?"none":"";
-  renderSubtabs(); renderList(); renderPrices();
+  renderSubtabs(); renderList(); renderPrices(); applyRoute();
 }
 function firstPhoto(p){return (p.photos&&p.photos[0]&&p.photos[0].file)||"";}
 const IC={
@@ -443,9 +443,21 @@ $("logoutBtn").onclick=()=>{
   localStorage.removeItem("gm_tok");localStorage.removeItem("gm_draft");location.reload();
 };
 
-/* tabs */
-$("tabProducts").onclick=()=>{$("tabProducts").classList.add("on");$("tabPrice").classList.remove("on");$("paneProducts").classList.remove("hide");$("panePrice").classList.add("hide");};
-$("tabPrice").onclick=()=>{$("tabPrice").classList.add("on");$("tabProducts").classList.remove("on");$("panePrice").classList.remove("hide");$("paneProducts").classList.add("hide");renderPrices();};
+/* tabs + anchor routing (#products/pencil, #price) */
+function showProducts(){ $("tabProducts").classList.add("on"); $("tabPrice").classList.remove("on"); $("paneProducts").classList.remove("hide"); $("panePrice").classList.add("hide"); }
+function showPrice(){ $("tabPrice").classList.add("on"); $("tabProducts").classList.remove("on"); $("panePrice").classList.remove("hide"); $("paneProducts").classList.add("hide"); renderPrices(); }
+function applyRoute(){
+  const h=(location.hash||"").replace(/^#/,"");
+  if(!h||h.startsWith("tok="))return;
+  const parts=h.split("/"); const tab=parts[0], sub=parts[1];
+  if(tab==="price"){ showPrice(); return; }
+  showProducts();
+  if(sub&&SUBTABS.some(s=>s[0]===sub))subtab=sub;
+  renderSubtabs(); renderList();
+}
+window.addEventListener("hashchange",applyRoute);
+$("tabProducts").onclick=()=>{ location.hash="products"; showProducts(); };
+$("tabPrice").onclick=()=>{ location.hash="price"; showPrice(); };
 
 /* price fix */
 function renderPrices(){
