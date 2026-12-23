@@ -737,10 +737,12 @@ def contact_url(product, sample=False):
 
 def og_image_url(src):
     # Share previews (WhatsApp/Facebook/LinkedIn) do not reliably render WebP;
-    # use the .jpg twin of the main image for og:/twitter: tags.
+    # use the branded 1200x630 JPG crop (-og.jpg twin) for og:/twitter: tags.
     clean_src = src.split("?", 1)[0]
     if clean_src.endswith(".webp"):
         clean_src = clean_src[: -len(".webp")] + ".jpg"
+    if clean_src.endswith(".jpg") and not clean_src.endswith("-og.jpg"):
+        clean_src = clean_src[: -len(".jpg")] + "-og.jpg"
     return image_url(clean_src)
 
 

@@ -3095,3 +3095,56 @@ footer .copy {
 @media (max-width:760px){.guide-article ol.guide-step-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.guide-hub-grid{grid-template-columns:1fr}.guide-box,.guide-card,.guide-cta{padding:18px}}
 @media (max-width:520px){.guide-article ol.guide-step-list{grid-template-columns:1fr}.guide-article .guide-step-list>li{padding:14px}}
+
+/* ---------- Cosmetic polish: rail pills, hero stamp, mobile CTA ---------- */
+.pi-meta {
+  display: table;
+  margin: 7px auto 2px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--leaf-light);
+  color: var(--leaf-dark);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hero-photo::after {
+  content: "Since 2013 \00B7 Made in Sivakasi";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(27, 67, 50, 0.88);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.mcta { display: none; }
+@media (max-width: 768px) {
+  body { padding-bottom: 62px; }
+  .wa, .bulk-fab { display: none !important; }
+  .mcta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 60;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 253, 249, 0.97);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -6px 20px rgba(20, 32, 26, 0.10);
+  }
+  .mcta a {
+    display: grid; place-items: center;
+    min-height: 44px; border-radius: 12px;
+    font-weight: 700; font-size: 0.92rem; text-decoration: none;
+  }
+  .mcta-wa { background: #25d366; color: #fff; }
+  .mcta-quote { background: var(--forest); color: #fff; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pi:hover .pimg img, .mainph:hover img { transform: none; }
+}
