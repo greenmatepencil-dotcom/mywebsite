@@ -23,7 +23,7 @@ jobs:
         run: |
           git config user.name "greenmate-bot"
           git config user.email "bot@greenmatepencil.in"
-          git add -A products.html machinery.html index.html seed-pencils.html custom-logo-pencils.html paper-pencil-machine-guide.html export.html penandpencil.pdf
+          git add -A
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "bot: regenerate site & catalog [skip ci]"
           git push
