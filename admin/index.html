@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenMate Admin — Products</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#f4f6f3;color:#17301f}
+header{background:#14532d;color:#fff;padding:14px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18px;margin:0}
+main{max-width:1100px;margin:0 auto;padding:16px}
+button{cursor:pointer;border:1px solid #14532d;background:#fff;color:#14532d;border-radius:8px;padding:7px 12px;font-weight:600}
+button.primary{background:#16a34a;color:#fff;border-color:#16a34a}
+button.danger{background:#fff;color:#b91c1c;border-color:#b91c1c}
+input,select,textarea{padding:8px;border:1px solid #b6c3b6;border-radius:8px;width:100%;box-sizing:border-box;background:#fff}
+label{font-size:13px;font-weight:600;display:block;margin:10px 0 4px}
+.card{background:#fff;border:1px solid #dfe7df;border-radius:12px;padding:14px;margin:12px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}.row .auto{flex:0 0 auto}
+table{width:100%;border-collapse:collapse;background:#fff}td,th{border-bottom:1px solid #e5ece5;padding:8px;text-align:left;font-size:14px}
+.thumb{width:54px;height:42px;object-fit:cover;border-radius:6px}
+.ph{display:flex;gap:10px;align-items:center;border:1px solid #e5ece5;border-radius:10px;padding:8px;margin:6px 0;background:#fff}
+.ph img{width:72px;height:54px;object-fit:cover;border-radius:6px}
+.muted{color:#61705f;font-size:13px}.hide{display:none}
+#msg{white-space:pre-wrap;background:#fff7ed;border:1px solid #fed7aa;padding:10px;border-radius:10px;margin-top:12px}
+@media(max-width:640px){td .btns{display:none}}
+</style></head><body>
+<header><h1>🌿 GreenMate Admin</h1><span id="who" class="muted" style="color:#bbf7d0"></span>
+<span style="flex:1"></span>
+<input id="tok" type="password" placeholder="GitHub token (PAT) paste pannunga" style="max-width:340px">
+<button id="loginBtn">Login</button><button id="logoutBtn" class="hide">Logout</button></header>
+<main>
+<div id="loginBox" class="card">
+<h3>Login</h3>
+<p class="muted">GitHub fine-grained token venum: repo <b>greenmatepencil-dotcom/mywebsite</b>-ku Contents: Read+Write permission oda. Token unga browser localStorage-la mattum save aagum (intha device-la mattum).</p>
+<div class="row"><button id="login2" class="primary auto">Load products</button></div>
+</div>
+<div id="app" class="hide">
+<div class="row">
+<input id="search" placeholder="Search product..." style="flex:2">
+<select id="fcat" style="flex:1"><option value="">All categories</option><option value="pencil">Pencils</option><option value="pen">Pens</option><option value="packaging">Packaging</option><option value="machine">Machines</option></select>
+<button id="addBtn" class="primary auto">+ Add product</button>
+<button id="publishBtn" class="primary auto">🚀 Publish</button>
+<button id="draftBtn" class="auto">Save draft (local)</button>
+</div>
+<p class="muted">Publish kudutha: photos + products.json GitHub repo-kku commit aagum → workflow website + catalog PDF auto-update pannum (1–2 mins). Draft = intha browser-laye save, website-la varadhu.</p>
+<div class="card"><table><thead><tr><th>Photo</th><th>Name</th><th>Category</th><th>Status</th><th>Featured</th><th>Order</th><th></th></tr></thead><tbody id="list"></tbody></table></div>
+<div id="editor" class="card hide"></div>
+</div>
+<div id="msg" class="hide"></div>
+<div id="preview" class="card hide"></div>
+</main>
+<script>
+const OWNER="greenmatepencil-dotcom", REPO="mywebsite", BRANCH="main", DATA="data/products.json";
+const API="https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/";
+let token=localStorage.getItem("gm_tok")||"", data=null, sha=null, cur=-1, newFiles={}, delPaths=new Set();
+const $=id=>document.getElementById(id);
+const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"item";
+const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function msg(t){$("msg").classList.remove("hide");$("msg").textContent=t;}
+async function gh(path,opts={}){const r=await fetch(API+path,{...opts,headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json"}});if(!r.ok)throw new Error(path+" "+r.status+" "+(await r.text()).slice(0,300));return r.json();}
+const b64e=s=>btoa(unescape(encodeURIComponent(s))), b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,""))));
+async function load(){
+  token=$("tok").value.trim()||token; if(!token)return msg("Token paste pannunga");
+  localStorage.setItem("gm_tok",token);
+  const draft=localStorage.getItem("gm_draft");
+  const r=await gh(DATA+"?ref="+BRANCH+"&t="+Date.now()); sha=r.sha; data=JSON.parse(b64d(r.content));
+  if(draft){try{data=JSON.parse(draft);msg("Local draft load aanadhu (Publish kudutha live aagum)");}catch(e){}}
+  $("who").textContent="Logged in"; $("loginBox").classList.add("hide"); $("app").classList.remove("hide");
+  $("logoutBtn").classList.remove("hide"); renderList();
+}
+function firstPhoto(p){return (p.photos&&p.photos[0]&&p.photos[0].file)||"";}
+function renderList(){
+  const q=($("search").value||"").toLowerCase(), cat=$("fcat").value;
+  const tb=$("list"); tb.innerHTML="";
+  data.products.forEach((p,i)=>{
+    if(cat&&p.category!==cat)return; if(q&&!p.name.toLowerCase().includes(q))return;
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td>${firstPhoto(p)?`<img class="thumb" src="https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${esc(firstPhoto(p))}">`:"—"}</td>
+    <td><b>${esc(p.name)}</b><br><span class="muted">${esc(p.slug)}</span></td><td>${esc(p.category)}</td>
+    <td>${esc(p.status)}</td><td>${p.featured?"⭐":""}</td><td>${p.order||""}</td>
+    <td style="white-space:nowrap"><button data-a="edit" data-i="${i}">Edit</button> <button data-a="dup" data-i="${i}">Copy</button> <button data-a="up" data-i="${i}">↑</button> <button data-a="dn" data-i="${i}">↓</button> <button data-a="del" data-i="${i}" class="danger">Delete</button></td>`;
+    tb.appendChild(tr);
+  });
+}
+function photoType(p,t){return (p.photos||[]).filter(x=>x.type===t).length;}
+function nextName(p,type,ext){const n=photoType(p,type)+Object.keys(newFiles).filter(k=>k.includes("-"+type+"-")).length+1;
+  const folder=p.category==="machine"?"machinery":"products";
+  return `images/${folder}/${p.slug}/${p.slug}-${type}-${String(n).padStart(2,"0")}.${ext}`;}
+async function compress(file){
+  if(!file.type.startsWith("image/"))throw new Error("Image illa: "+file.name);
+  const img=new Image(); const url=URL.createObjectURL(file);
+  await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url;});
+  const max=1200, sc=Math.min(1,max/Math.max(img.width,img.height));
+  const c=document.createElement("canvas"); c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc);
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
+  return new Promise(res=>c.toBlob(b=>res(b),"image/jpeg",0.85));
+}
+async function addPhotos(p,files,type){
+  for(const f of files){
+    const blob=await compress(f); const name=nextName(p,type,"jpg");
+    const buf=await blob.arrayBuffer();
+    newFiles[name]={buf}; p.photos=p.photos||[];
+    p.photos.push({file:name,type:type,caption:p.name+" — "+type.replace(/-/g," "),_new:true});
+  }
+}
+function editorHTML(p){
+  return `<h3>Edit product</h3>
+  <div class="row"><div><label>Name</label><input id="e_name" value="${esc(p.name)}"></div>
+  <div><label>Slug (folder name)</label><input id="e_slug" value="${esc(p.slug)}"></div></div>
+  <div class="row"><div><label>Category</label><select id="e_cat">${["pencil","pen","packaging","machine"].map(c=>`<option ${p.category===c?"selected":""}>${c}</option>`).join("")}</select></div>
+  <div><label>Status</label><select id="e_status">${["published","draft","hidden"].map(c=>`<option ${p.status===c?"selected":""}>${c}</option>`).join("")}</select></div>
+  <div><label>Order</label><input id="e_order" type="number" value="${p.order||1}"></div></div>
+  <label><input type="checkbox" id="e_feat" ${p.featured?"checked":""} style="width:auto"> Featured (home page rail)</label>
+  <label>Description</label><textarea id="e_desc" rows="3">${esc(p.description||"")}</textarea>
+  <label>Features (oru line-ku onnu)</label><textarea id="e_featlist" rows="5">${esc((p.features||[]).join("\n"))}</textarea>
+  <label>Machine specs (Label: Value — oru line-ku onnu)</label><textarea id="e_specs" rows="4">${esc((p.specs||[]).map(s=>s.label+": "+s.value).join("\n"))}</textarea>
+  <div class="row"><div><label>Tagline (machine)</label><input id="e_tag" value="${esc(p.tagline||"")}"></div>
+  <div><label>YouTube video ID (machine)</label><input id="e_video" value="${esc(p.video||"")}"></div></div>
+  <label>Photos — type select panni, files choose pannunga (rename automatic). First photo = main thumbnail.</label>
+  <div class="row"><select id="e_ptype" class="auto">${(data.photoTypes||["full-shot","close-up","in-use","packing","bulk"]).map(t=>`<option>${t}</option>`).join("")}</select>
+  <input id="e_files" type="file" accept="image/*" multiple class="auto" style="flex:2"></div>
+  <div id="e_photos">${(p.photos||[]).map((x,i)=>`<div class="ph"><img src="https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${esc(x.file)}" onerror="this.style.opacity=.3">
+    <div style="flex:1"><b>${esc(x.file.split("/").pop())}</b><br><span class="muted">${esc(x.type)} · ${esc(x.caption||"")}</span></div>
+    <button data-ph="up" data-i="${i}">↑</button><button data-ph="dn" data-i="${i}">↓</button><button data-ph="main" data-i="${i}">Main</button><button data-ph="del" data-i="${i}" class="danger">Delete</button></div>`).join("")}</div>
+  <div class="row" style="margin-top:12px"><button id="e_save" class="primary auto">Save product</button><button id="e_preview" class="auto">Preview</button><button id="e_close" class="auto">Close</button></div>`;
+}
+function openEditor(i){cur=i;$("editor").classList.remove("hide");$("editor").innerHTML=editorHTML(data.products[i]);$("editor").scrollIntoView({behavior:"smooth"});bindEditor();}
+function bindEditor(){
+  const p=data.products[cur];
+  $("e_files").addEventListener("change",async e=>{await addPhotos(p,[...e.target.files],$("e_ptype").value);msg("Photos add aanadhu — Save product pannunga, apram Publish.");$("editor").innerHTML=editorHTML(p);bindEditor();});
+  $("e_photos").addEventListener("click",async e=>{
+    const b=e.target.closest("button[data-ph]"); if(!b)return; const i=+b.dataset.i, a=b.dataset.ph;
+    if(a==="del"){const x=p.photos[i]; if(x._new)delete newFiles[x.file]; else delPaths.add(x.file); p.photos.splice(i,1);}
+    if(a==="up"&&i>0)[p.photos[i-1],p.photos[i]]=[p.photos[i],p.photos[i-1]];
+    if(a==="dn"&&i<p.photos.length-1)[p.photos[i+1],p.photos[i]]=[p.photos[i],p.photos[i+1]];
+    if(a==="main"){const [x]=p.photos.splice(i,1); p.photos.unshift(x);}
+    $("editor").innerHTML=editorHTML(p); bindEditor();
+  });
+  $("e_save").onclick=()=>{
+    const oldSlug=p.slug;
+    Object.assign(p,{name:$("e_name").value.trim(),slug:slug($("e_slug").value||$("e_name").value),category:$("e_cat").value,status:$("e_status").value,
+      order:+$("e_order").value||1,featured:$("e_feat").checked,description:$("e_desc").value,
+      features:$("e_featlist").value.split("\n").map(s=>s.trim()).filter(Boolean),
+      specs:$("e_specs").value.split("\n").map(s=>s.trim()).filter(Boolean).map(s=>{const k=s.indexOf(":");return k>0?{label:s.slice(0,k).trim(),value:s.slice(k+1).trim()}:null;}).filter(Boolean),
+      tagline:$("e_tag").value,video:$("e_video").value.trim()});
+    if(p.slug!==oldSlug){(p.photos||[]).forEach(x=>{x.file=x.file.replace("/"+oldSlug+"/","/"+p.slug+"/").replace(oldSlug+"-",p.slug+"-");});}
+    localStorage.setItem("gm_draft",JSON.stringify(data)); renderList(); msg("Saved locally as draft. Website-ku poga 'Publish' kudunga.");
+  };
+  $("e_close").onclick=()=>$("editor").classList.add("hide");
+  $("e_preview").onclick=()=>{
+    const ph=firstPhoto(p); $("preview").classList.remove("hide");
+    $("preview").innerHTML=`<h3>Preview (publisher mudinja)</h3><div class="ph">${ph?`<img src="https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${esc(ph)}">`:""}<div><b>${esc($("e_name").value)}</b><p>${esc($("e_desc").value)}</p><p class="muted">${esc($("e_cat").value)} · ${esc($("e_status").value)} · photos: ${(p.photos||[]).length}</p></div></div>`;
+  };
+}
+$("list").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-a]"); if(!b)return; const i=+b.dataset.i,a=b.dataset.a,p=data.products[i];
+  if(a==="edit")openEditor(i);
+  if(a==="dup"){const c=JSON.parse(JSON.stringify(p));c.name=p.name+" copy";c.slug=p.slug+"-copy";c.photos=[];data.products.splice(i+1,0,c);renderList();}
+  if(a==="del"){if(confirm(p.name+" delete panava?")){p.photos.forEach(x=>{if(x._new)delete newFiles[x.file];else delPaths.add(x.file);});data.products.splice(i,1);renderList();}}
+  if(a==="up"&&i>0){data.products[i-1].order=(data.products[i-1].order||1);[data.products[i-1],data.products[i]]=[data.products[i],data.products[i-1]];renderList();}
+  if(a==="dn"&&i<data.products.length-1){[data.products[i+1],data.products[i]]=[data.products[i],data.products[i+1]];renderList();}
+});
+$("addBtn").onclick=()=>{data.products.push({slug:"new-product",name:"New product",category:"pencil",status:"draft",featured:false,order:99,description:"",features:[],specs:[],video:"",tagline:"",photos:[]});renderList();openEditor(data.products.length-1);};
+$("search").oninput=renderList; $("fcat").onchange=renderList;
+$("draftBtn").onclick=()=>{localStorage.setItem("gm_draft",JSON.stringify(data));msg("Draft save aanadhu (intha browser).");};
+$("loginBtn").onclick=load; $("login2").onclick=load;
+$("logoutBtn").onclick=()=>{localStorage.removeItem("gm_tok");localStorage.removeItem("gm_draft");location.reload();};
+if(token)$("tok").value=token;
+function bufB64(buf){let s="";const b=new Uint8Array(buf);for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s);}
+$("publishBtn").onclick=async()=>{
+  try{
+    msg("Publishing…");
+    for(const [path,f] of Object.entries(newFiles)){
+      let existingSha=null; try{existingSha=(await gh(path+"?ref="+BRANCH)).sha;}catch(e){}
+      await gh(path,{method:"PUT",body:JSON.stringify({message:"Admin: add photo "+path,branch:BRANCH,content:bufB64(f.buf),...(existingSha?{sha:existingSha}:{})})});
+    }
+    for(const path of delPaths){
+      try{const r=await gh(path+"?ref="+BRANCH);await gh(path,{method:"DELETE",body:JSON.stringify({message:"Admin: delete photo "+path,branch:BRANCH,sha:r.sha})});}catch(e){}
+    }
+    (data.products||[]).forEach(p=>(p.photos||[]).forEach(x=>delete x._new));
+    data.products.sort((a,b)=>(a.category<b.category?-1:a.category>b.category?1:(a.order||99)-(b.order||99)));
+    await gh(DATA,{method:"PUT",body:JSON.stringify({message:"Admin: publish products",branch:BRANCH,content:b64e(JSON.stringify(data,null,2)+"\n"),sha})});
+    newFiles={};delPaths.clear();localStorage.removeItem("gm_draft");
+    msg("✅ Published! GitHub Actions website + catalog PDF update pannum (1–2 mins). Live check: greenmatepencil.in/products.html");
+    await load();
+  }catch(e){msg("Error: "+e.message);}
+};
+</script></body></html>
