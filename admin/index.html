@@ -83,6 +83,7 @@ details.sec .secbody{padding:4px 16px 16px}
 </style></head><body>
 <header><img src="../images/LOGO%20greenmate.png" alt="GreenMate" style="height:32px;width:auto;border-radius:8px;background:#fff;padding:2px"><h1>GreenMate Admin</h1><span id="who" style="color:#bbf7d0;font-size:13px"></span><span style="flex:1"></span>
 <span id="tokWrap"><input id="tok" type="password" placeholder="GitHub token" style="max-width:300px"><button id="loginBtn">Login</button></span>
+<button id="refreshBtn" title="Refresh" aria-label="Refresh"><svg class="ic" viewBox="0 0 24 24"><path d="M17.65 6.35A8 8 0 1 0 19.73 14h-2.08A6 6 0 1 1 12 6a5.94 5.94 0 0 1 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button>
 <button id="logoutBtn" class="hide">Logout</button></header>
 <main>
 <div id="loginBox" class="card">
@@ -525,6 +526,12 @@ $("list").addEventListener("click",e=>{
 $("addBtn").onclick=()=>{data.products.push({slug:"new-product",name:"New product",category:subtab==="notebooks"?"pencil":subtab,status:"draft",featured:false,order:99,description:"",features:[],specs:[],video:"",tagline:"",photos:[],attrs:{},price:""});renderList();openEditor(data.products.length-1);};
 $("search").oninput=renderList;
 $("loginBtn").onclick=load; $("login2").onclick=load;
+function refreshApp(){ location.href=location.pathname+"?r="+Date.now(); }
+$("refreshBtn").onclick=refreshApp;
+// pull-to-refresh (scroll top-la irundhu keela drag)
+let _ptY=null;
+document.addEventListener("touchstart",e=>{ if(window.scrollY<=0) _ptY=e.touches[0].clientY; },{passive:true});
+document.addEventListener("touchend",e=>{ if(_ptY!==null){ const dy=e.changedTouches[0].clientY-_ptY; if(dy>110) refreshApp(); } _ptY=null; },{passive:true});
 $("logoutBtn").onclick=()=>{
   if(window.GMNative&&GMNative.exitApp){GMNative.exitApp();return;}
   localStorage.removeItem("gm_tok");localStorage.removeItem("gm_draft");location.reload();
