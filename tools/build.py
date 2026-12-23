@@ -113,6 +113,69 @@ def rail_block():
         out.append(f'<a class="pi" href="{page}#{esc(p["slug"])}"><span class="pimg"><img src="{esc(ph)}" alt="{esc(p["name"])} by GreenMate Pencils" width="320" height="240" loading="lazy" onerror="this.remove()"></span><span class="pn">{esc(p["name"])}</span></a>')
     return "\n".join(out)
 
+PAGE_MAP = {
+ "products/paper-pencil.html": "paper-pencil", "products/newspaper-pencil.html": "newspaper-pencil",
+ "products/seed-pencil.html": "seed-pencil", "products/sticker-pencil.html": "sticker-pencil",
+ "products/paper-pen.html": "paper-pen", "products/seed-paper-pen.html": "seed-paper-pen",
+ "products/pencil-packaging-box.html": "pencil-packaging-box",
+ "machinery/paper-pencil-rolling-machine.html": "rolling-machine",
+ "machinery/dual-end-cutting-machine.html": "cutting-machine",
+ "machinery/pencil-polishing-machine.html": "polishing-machine",
+ "machinery/paper-pen-making-machine.html": "paper-pen-machine",
+}
+def _key(label):
+    return "page_" + (re.sub(r"[^a-z0-9]+", "_", label.lower()).strip("_")[:60] or "detail")
+def regenerate_pages():
+    """Write admin-edited page_* attributes back into the individual product pages."""
+    by_slug = {p["slug"]: p for p in data["products"]}
+    changed = 0
+    for rel, slug in PAGE_MAP.items():
+        fp = os.path.join(ROOT, rel)
+        p = by_slug.get(slug)
+        if not (os.path.exists(fp) and p): continue
+        t = open(fp, encoding="utf-8").read(); orig = t
+        attrs = p.get("attrs") or {}
+        def _txt(s):
+            return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+        def _norm(s):
+            return re.sub(r"\s+([.,;:!?])", r"\1", _txt(s))
+        def repl(m):
+            label = _txt(m.group(2)); k = _key(label)
+            if k not in attrs: return m.group(0)
+            newval = str(attrs[k]).strip()
+            if _norm(m.group(3)) == _norm(newval): return m.group(0)  # unchanged -> keep original markup (links etc.)
+            return "<details" + m.group(1) + "><summary>" + m.group(2) + "</summary><p>" + esc(newval) + "</p></details>"
+        t = re.sub(r"<details([^>]*)>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>", repl, t, flags=re.S | re.I)
+        if t != orig:
+            open(fp, "w", encoding="utf-8").write(t); changed += 1
+    if changed: print("regenerated", changed, "individual pages")
+
+def build_price_list():
+    try:
+        from reportlab.lib.pagesizes import A4
+        from reportlab.lib.units import mm
+        from reportlab.lib.styles import getSampleStyleSheet
+        from reportlab.platypus import SimpleDocTemplate, Paragraph, Table, TableStyle, Spacer
+        from reportlab.lib import colors
+    except ImportError:
+        print("reportlab not installed — skipping price list"); return
+    out = os.path.join(ROOT, "price-list.pdf")
+    doc = SimpleDocTemplate(out, pagesize=A4, topMargin=15*mm, bottomMargin=15*mm, leftMargin=15*mm, rightMargin=15*mm,
+                            title="GreenMate Pencils — Price List", author="GreenMate Pencils, Sivakasi")
+    st = getSampleStyleSheet(); today = date.today().isoformat()
+    rows = [[Paragraph("<b>Product</b>", st["Normal"]), Paragraph("<b>Category</b>", st["Normal"]), Paragraph("<b>Price</b>", st["Normal"])]]
+    for p in sorted(items, key=lambda x: (x.get("category", ""), x.get("order", 99))):
+        if p.get("price") in (None, ""): continue
+        try: pr = f"Rs. {float(p['price']):,.2f}"
+        except Exception: pr = str(p.get("price"))
+        rows.append([Paragraph(esc(p["name"]), st["Normal"]), esc(p.get("category", "")), pr])
+    tbl = Table(rows, colWidths=[95*mm, 45*mm, 35*mm])
+    tbl.setStyle(TableStyle([("GRID", (0,0), (-1,-1), .4, colors.lightgrey), ("BACKGROUND", (0,0), (-1,0), colors.HexColor("#e8f3e8"))]))
+    doc.build([Paragraph("GreenMate Pencils — Wholesale Price List", st["Title"]),
+               Paragraph(f"Sivakasi, Tamil Nadu | WhatsApp +91 99943 93711 | Updated {today} | Prices ex-GST", st["Normal"]),
+               Spacer(1, 5*mm), tbl])
+    print("built price-list.pdf")
+
 def replace_between(text, start, end, new):
     pat = re.escape(start) + r".*?" + re.escape(end)
     if not re.search(pat, text, re.S):
@@ -237,6 +300,6 @@ def build_pdf():
     print("built penandpencil.pdf")
 
 build_pdf()
+regenerate_pages()
+build_price_list()
 print("OK", len(items), "published items")
-
-# trigger: verify workflow after add -A fix
