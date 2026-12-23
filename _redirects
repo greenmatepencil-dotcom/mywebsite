@@ -6,3 +6,9 @@
 / /index.html 200
 
 /product.html /products.html 301
+
+# Old site URLs that Google still has indexed.
+/about.html / 301
+/about / 301
+/order.html /bulk-orders.html 301
+/order /bulk-orders.html 301
