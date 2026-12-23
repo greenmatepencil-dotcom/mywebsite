@@ -122,7 +122,12 @@ def offer_json(product):
         "offerCount": len(values),
         "availability": "https://schema.org/InStock",
         "itemCondition": "https://schema.org/NewCondition",
-        "seller": {"@id": f"{SITE}/#business"},
+        "seller": {
+            "@type": "Organization",
+            "@id": f"{SITE}/#business",
+            "name": "GreenMate Pencils",
+            "url": f"{SITE}/",
+        },
         "valueAddedTaxIncluded": False,
         "eligibleQuantity": {
             "@type": "QuantitativeValue",
