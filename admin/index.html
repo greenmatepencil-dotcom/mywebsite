@@ -163,7 +163,7 @@ let subtab="pencil", priceSel=0;
 const RUPEE=n=>"₹"+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
 (function(){const m=location.hash.match(/tok=([^&]+)/);if(m){localStorage.setItem("gm_tok",decodeURIComponent(m[1]));token=decodeURIComponent(m[1]);history.replaceState(null,"",location.pathname);}})();
 const nativeHasToken=!!(window.GMNative&&GMNative.hasToken&&GMNative.hasToken());
-if(nativeHasToken){document.getElementById("tokWrap").style.display="none";document.getElementById("loginBox").style.display="none";}
+if(nativeHasToken){document.getElementById("loginBox").style.display="none";}
 else if(window.GMNative){document.getElementById("loginBox").classList.remove("hide");}
 const $=id=>document.getElementById(id);
 window.addEventListener("error",e=>{try{msg("JS Error: "+e.message);}catch(_){}});
@@ -293,6 +293,12 @@ async function load(){
   }catch(e){
     $("loadText").textContent="Load fail";
     msg("❌ Login fail: "+e.message);
+    if(/401|403/.test(String(e.message))){
+      $("loginBox").classList.remove("hide"); $("loginBox").style.display="";
+      $("tokWrap").style.display="";
+      msg("❌ Token work aagala. Full token paste pannunga (github_pat_ + numbers ellaam). Pazhaya token expire aayirukalam — pudhu token generate pannunga.\n"+e.message);
+      try{$("tok").focus();}catch(_){}
+    }
   }
 }
 $("retryLoad").onclick=()=>{ $("msg").classList.add("hide"); load(); };
@@ -306,7 +312,7 @@ async function loadInner(){
   publishedSnap={}; data.products.forEach(p=>publishedSnap[p.slug]=JSON.stringify(p));
   if(draft){try{data=JSON.parse(draft);msg("Local draft load aanadhu. Publish kudutha live aagum.");}catch(e){}}
   localStorage.setItem("gm_cache",JSON.stringify({data,sha,ts:Date.now()}));
-  $("who").textContent="● Connected"; $("loginBox").classList.add("hide"); $("app").classList.remove("hide"); $("tokWrap").style.display=(window.GMNative&&GMNative.hasToken&&GMNative.hasToken())?"none":"";
+  $("who").textContent="● Connected"; $("loginBox").classList.add("hide"); $("app").classList.remove("hide");
   renderSubtabs(); renderList(); renderPrices(); applyRoute();
 }
 function firstPhoto(p){return (p.photos&&p.photos[0]&&p.photos[0].file)||"";}
