@@ -1,101 +1,177 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GreenMate Admin — Products</title>
+<title>GreenMate Admin</title>
 <style>
-body{font-family:system-ui,sans-serif;margin:0;background:#f4f6f3;color:#17301f}
-header{background:#14532d;color:#fff;padding:14px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#f3f7f2;color:#17301f}
+header{background:linear-gradient(135deg,#14532d,#166534);color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:20}
 header h1{font-size:18px;margin:0}
-main{max-width:1100px;margin:0 auto;padding:16px}
-button{cursor:pointer;border:1px solid #14532d;background:#fff;color:#14532d;border-radius:10px;padding:8px 13px;font-weight:700;box-shadow:0 2px 0 rgba(20,83,45,.25)}
+main{max-width:1120px;margin:0 auto;padding:14px}
+button{cursor:pointer;border:1px solid #14532d;background:#fff;color:#14532d;border-radius:999px;padding:8px 14px;font-weight:700;box-shadow:0 2px 0 rgba(20,83,45,.22);font-size:14px}
 button:active{transform:translateY(1px)}
 button.primary{background:linear-gradient(135deg,#16a34a,#059669);color:#fff;border-color:#059669}
 button.pop{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;border-color:#f59e0b}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.tile{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #dfe7df;box-shadow:0 4px 14px rgba(20,83,45,.10)}
+button.danger{background:#fff;color:#dc2626;border-color:#fca5a5}
+input,select,textarea{padding:9px 11px;border:1.5px solid #cbd8cb;border-radius:10px;width:100%;background:#fff;font-size:14px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.18)}
+input[readonly]{background:#eef3ee;color:#5b6b5b}
+label{font-size:12px;font-weight:700;color:#406040;display:block;margin:0 0 4px;letter-spacing:.02em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.tab{border-radius:999px;padding:9px 18px;font-size:15px;border:2px solid transparent;background:#fff}
+.tab.on{background:#14532d;color:#fff;border-color:#14532d}
+.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.stab{border-radius:999px;padding:8px 16px;font-weight:800;border:2px solid #d7e5d7;background:#fff}
+.stab.on{color:#fff}
+.searchrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.searchrow input{flex:2}.searchrow select{flex:1}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px}
+.tile{background:#fff;border-radius:18px;overflow:hidden;border:1px solid #e0eadf;box-shadow:0 4px 16px rgba(20,83,45,.08)}
 .tile .catbar{height:8px}
-.tile img.ph{width:100%;height:140px;object-fit:cover;display:block;background:#e8f3e8}
-.tile .body{padding:12px}
+.tile img.ph{width:100%;height:150px;object-fit:cover;display:block;background:#e8f3e8}
+.tile .body{padding:13px}
 .tile h4{margin:0 0 4px;font-size:16px}
-.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;color:#fff}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;color:#fff;margin-right:4px}
 .tbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.tbtns button{flex:1;padding:7px 8px;font-size:13px}
+.tbtns button{flex:1;padding:7px 6px;font-size:13px;white-space:nowrap}
 svg.ic{width:15px;height:15px;vertical-align:-2px;fill:currentColor}
-button.danger{background:#fff;color:#b91c1c;border-color:#b91c1c}
-input,select,textarea{padding:8px;border:1px solid #b6c3b6;border-radius:8px;width:100%;box-sizing:border-box;background:#fff}
-label{font-size:13px;font-weight:600;display:block;margin:10px 0 4px}
-.card{background:#fff;border:1px solid #dfe7df;border-radius:12px;padding:14px;margin:12px 0}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.row>*{flex:1}.row .auto{flex:0 0 auto}
-table{width:100%;border-collapse:collapse;background:#fff}td,th{border-bottom:1px solid #e5ece5;padding:8px;text-align:left;font-size:14px}
-.thumb{width:54px;height:42px;object-fit:cover;border-radius:6px}
-.ph{display:flex;gap:10px;align-items:center;border:1px solid #e5ece5;border-radius:10px;padding:8px;margin:6px 0;background:#fff}
-.ph img{width:72px;height:54px;object-fit:cover;border-radius:6px}
-.muted{color:#61705f;font-size:13px}.hide{display:none}
-#msg{white-space:pre-wrap;background:#fff7ed;border:1px solid #fed7aa;padding:10px;border-radius:10px;margin-top:12px}
-@media(max-width:640px){td .btns{display:none}}
+.card{background:#fff;border:1px solid #e0eadf;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px rgba(20,83,45,.06)}
+.muted{color:#6b7d6b;font-size:13px}
+.hide{display:none!important}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.row .auto{flex:0 0 auto}
+.field{margin:12px 0}
+.pair{display:grid;grid-template-columns:150px 1fr 26px 1fr;gap:8px;align-items:center;margin:8px 0}
+.pair .arrow{text-align:center;color:#16a34a;font-weight:900}
+.pair label{margin:0}
+@media(max-width:640px){.pair{grid-template-columns:100px 1fr 20px 1fr}}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border-radius:999px;padding:7px 13px;border:2px solid #16a34a;color:#14532d;background:#fff;font-weight:700;cursor:pointer}
+.chip.on{background:linear-gradient(135deg,#16a34a,#059669);color:#fff}
+.phrow{display:flex;gap:10px;align-items:center;border:1px solid #e0eadf;border-radius:12px;padding:8px;margin:6px 0;background:#fff}
+.phrow img{width:72px;height:54px;object-fit:cover;border-radius:8px}
+.modal{position:fixed;inset:0;background:rgba(10,30,15,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:14px}
+.modal .box{background:#fff;border-radius:18px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:20px}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #e8f0e8;padding:8px;text-align:left;font-size:14px;vertical-align:top}
+#msg{white-space:pre-wrap;background:#fff7ed;border:1.5px solid #fed7aa;padding:12px;border-radius:14px;margin:12px 0;font-size:14px}
+/* price wheel */
+.wheelwrap{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.wheel{width:130px;height:168px;overflow-y:auto;scroll-snap-type:y mandatory;border:2px solid #14532d;border-radius:16px;background:#fff;position:relative}
+.wheel:before{content:"";position:absolute;left:6px;right:6px;top:64px;height:40px;border-top:2px solid #f59e0b;border-bottom:2px solid #f59e0b;border-radius:8px;pointer-events:none;z-index:2}
+.wheel .wi{height:40px;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;font-weight:800;font-size:16px;color:#94a3b8}
+.wheel .wi.sel{color:#dc2626;font-size:20px}
+.wheel::-webkit-scrollbar{display:none}
+.price-row{display:grid;grid-template-columns:34px 1.4fr 1fr 24px 1fr;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #e8f0e8}
+.price-row .nm{font-weight:700;font-size:14px}
+@media(max-width:640px){.price-row{grid-template-columns:30px 1fr 1fr}.price-row .arr{display:none}.price-row .old{display:none}}
 </style></head><body>
-<header><h1>🌿 GreenMate Admin</h1><span id="who" class="muted" style="color:#bbf7d0"></span>
-<span style="flex:1"></span>
-<input id="tok" type="password" placeholder="GitHub token (PAT) paste pannunga" style="max-width:340px">
-<button id="loginBtn">Login</button><button id="logoutBtn" class="hide">Logout</button></header>
+<header><h1>🌿 GreenMate Admin</h1><span id="who" style="color:#bbf7d0;font-size:13px"></span><span style="flex:1"></span>
+<span id="tokWrap"><input id="tok" type="password" placeholder="GitHub token" style="max-width:300px"><button id="loginBtn">Login</button></span>
+<button id="logoutBtn" class="hide">Logout</button></header>
 <main>
 <div id="loginBox" class="card">
-<h3>Login</h3>
-<p class="muted">GitHub fine-grained token venum: repo <b>greenmatepencil-dotcom/mywebsite</b>-ku Contents: Read+Write permission oda. Token unga browser localStorage-la mattum save aagum (intha device-la mattum).</p>
-<div class="row"><button id="login2" class="primary auto">Load products</button></div>
+<h3>Login</h3><p class="muted">GitHub fine-grained token: repo <b>greenmatepencil-dotcom/mywebsite</b>, Contents Read+Write.</p>
+<button id="login2" class="primary">Load products</button>
 </div>
 <div id="app" class="hide">
-<div class="row">
-<input id="search" placeholder="Search product..." style="flex:2">
-<select id="fcat" style="flex:1"><option value="">All categories</option><option value="pencil">Pencils</option><option value="pen">Pens</option><option value="packaging">Packaging</option><option value="machine">Machines</option></select>
-<button id="addBtn" class="primary auto">+ Add product</button>
-<button id="publishBtn" class="pop auto">🚀 Publish</button>
-<button id="draftBtn" class="auto">Save draft (local)</button>
-<button id="rollbackBtn" class="auto">↩ Rollback last publish</button>
-</div>
-<p class="muted">Publish kudutha: photos + products.json GitHub repo-kku commit aagum → workflow website + catalog PDF auto-update pannum (1–2 mins). Draft = intha browser-laye save, website-la varadhu.</p>
-<div class="tiles" id="list"></div>
-<div id="editor" class="card hide"></div>
+  <div class="tabs">
+    <button class="tab on" id="tabProducts">📦 Products</button>
+    <button class="tab" id="tabPrice">💲 Price Fix</button>
+    <span style="flex:1"></span>
+    <button id="publishBtn" class="pop">🚀 Publish</button>
+  </div>
+
+  <section id="paneProducts">
+    <div class="subtabs" id="subtabs"></div>
+    <div class="searchrow"><input id="search" placeholder="Search product..."><button id="addBtn" class="primary">+ Add product</button></div>
+    <div id="notebooksBox" class="card hide" style="text-align:center;padding:36px">
+      <div style="font-size:34px">📓</div><h3>Notebooks — Coming Soon</h3><p class="muted">Options later add pannuvom. Pencil / Pen / Machine / Packaging use pannunga.</p>
+    </div>
+    <div class="tiles" id="list"></div>
+    <div id="editor" class="card hide"></div>
+  </section>
+
+  <section id="panePrice" class="hide">
+    <div class="card">
+      <h3 style="margin-top:0">💲 Price Fix — Individual + Bulk %</h3>
+      <p class="muted">Tick products → individual new price type pannalam, illa wheel-la % select panni ticked products-kum apply pannalam. Ella price-um ₹ 2 decimal format-la.</p>
+      <div class="wheelwrap">
+        <div>
+          <label>Wheel: % hike / reduce</label>
+          <div class="wheel" id="wheel"></div>
+          <div style="text-align:center;margin-top:6px;font-weight:800">Selected: <span id="wheelVal" style="color:#dc2626">0%</span></div>
+        </div>
+        <div style="flex:1;min-width:280px">
+          <div class="price-row" style="font-weight:800;color:#406040"><span>✓</span><span>Product</span><span class="old">Old price (website)</span><span class="arr"></span><span>New price</span></div>
+          <div id="priceList"></div>
+          <div class="row" style="margin-top:14px">
+            <button id="applyWheel" class="primary auto">Apply % to ticked</button>
+            <button id="priceSummaryBtn" class="pop auto">OK — Summary</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 <div id="msg" class="hide"></div>
-<div id="preview" class="card hide"></div>
+<div id="modalWrap"></div>
 </main>
 <script>
 const OWNER="greenmatepencil-dotcom", REPO="mywebsite", BRANCH="main", DATA="data/products.json";
 const API="https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/";
 let token=localStorage.getItem("gm_tok")||"", data=null, sha=null, cur=-1, newFiles={}, delPaths=new Set(), renames=[];
+let subtab="pencil", priceSel=0;
+const RUPEE=n=>"₹"+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
 (function(){const m=location.hash.match(/tok=([^&]+)/);if(m){localStorage.setItem("gm_tok",decodeURIComponent(m[1]));token=decodeURIComponent(m[1]);history.replaceState(null,"",location.pathname);}})();
+if(window.GMNative){document.getElementById("tokWrap").style.display="none";document.getElementById("loginBox").style.display="none";}
 const $=id=>document.getElementById(id);
 window.addEventListener("error",e=>{try{msg("JS Error: "+e.message);}catch(_){}});
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"item";
-const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc=s=>(s==null?"":String(s)).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function msg(t){$("msg").classList.remove("hide");$("msg").textContent=t;}
+function modal(html){$("modalWrap").innerHTML='<div class="modal"><div class="box">'+html+'</div></div>';}
+function closeModal(){$("modalWrap").innerHTML="";}
 async function ghDo(method,url,body){
   if(window.GMNative&&GMNative.fetch){
-    const raw=GMNative.fetch(method,url,body?JSON.stringify(body):"");
-    const r=JSON.parse(raw);
+    const r=JSON.parse(GMNative.fetch(method,url,body?JSON.stringify(body):""));
     if(r.status>=200&&r.status<300)return r.body?JSON.parse(r.body):{};
-    let hint=r.status===401?"Token thappu / expire aayiduchu. Pudhu token create pannunga.":r.status===403?"Token-ku permission illa. Contents: Read+Write, repo=mywebsite irukanum.":r.status===404?"Repo/file kedayaadhu (mywebsite repo check pannunga).":"";
+    let hint=r.status===401?"Token thappu / expire. Pudhu token create pannunga.":r.status===403?"Permission illa. Contents: Read+Write, repo=mywebsite venum.":r.status===404?"Repo/file kedayaadhu.":"";
     throw new Error("GitHub "+r.status+" "+hint+" "+(r.body||"").slice(0,200));
   }
   const resp=await fetch(url,{method,body:body?JSON.stringify(body):undefined,headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json"}});
-  if(!resp.ok){let hint=resp.status===401?"Token thappu / expire aayiduchu. Pudhu token create pannunga.":resp.status===403?"Token-ku permission illa. Contents: Read+Write, repo=mywebsite irukanum.":resp.status===404?"Repo/file kedayaadhu (mywebsite repo check pannunga).":"";throw new Error("GitHub "+resp.status+" "+hint+" "+(await resp.text()).slice(0,200));}
+  if(!resp.ok){let hint=resp.status===401?"Token thappu / expire. Pudhu token create pannunga.":resp.status===403?"Permission illa. Contents: Read+Write, repo=mywebsite venum.":resp.status===404?"Repo/file kedayaadhu.":"";throw new Error("GitHub "+resp.status+" "+hint+" "+(await resp.text()).slice(0,200));}
   return resp.json();
 }
-async function gh(path,opts={}){return ghDo(opts.method||"GET",API+path,opts.body?JSON.parse(opts.body):null);}
+const gh=(p,o)=>ghDo((o&&o.method)||"GET",API+p,o&&o.body?JSON.parse(o.body):null);
+const ghAbs=(u,o)=>ghDo((o&&o.method)||"GET",u,o&&o.body?JSON.parse(o.body):null);
 const b64e=s=>btoa(unescape(encodeURIComponent(s))), b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,""))));
-async function load(){
-  try{await loadInner();}catch(e){msg("❌ Login fail: "+e.message);}
+function bufB64(buf){let s="";const b=new Uint8Array(buf);for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s);}
+
+const SCHEMA={
+ pencil:[{k:"customize",l:"Customize option",t:"text"},{k:"moq",l:"MOQ",t:"text"},{k:"graphite",l:"Graphite",t:"chips",o:["HB","2B","4B","3B"]},{k:"seed",l:"Seed variety",t:"chips",o:["No seed","Seed capsule","Seed paper"]},{k:"size",l:"Size",t:"text"},{k:"colours",l:"Colours",t:"text"}],
+ pen:[{k:"ink",l:"Ink colour",t:"chips",o:["Blue","Black","Red"]},{k:"seed",l:"Seed variety",t:"chips",o:["No seed","Seed capsule","Seed paper"]},{k:"customize",l:"Customize option",t:"text"},{k:"moq",l:"MOQ",t:"text"},{k:"refill",l:"Refill type",t:"text"},{k:"size",l:"Size",t:"text"}],
+ machine:[{k:"motorHp",l:"Motor HP",t:"text"},{k:"power",l:"Power input / Voltage",t:"text"},{k:"speed",l:"Speed",t:"text"},{k:"automation",l:"Semi / Full auto",t:"select",o:["Semi-Auto","Full-Auto","Manual"]},{k:"size",l:"Machine size",t:"text"},{k:"drive",l:"Drive / Maintenance",t:"text"}],
+ packaging:[{k:"gsm",l:"GSM",t:"text"},{k:"board",l:"Board type",t:"text"},{k:"print",l:"Print type",t:"chips",o:["Single colour","Multi colour","No print"]},{k:"customize",l:"Customize design",t:"text"},{k:"moq",l:"MOQ",t:"text"}],
+ notebooks:[]
+};
+const SUBTABS=[["pencil","✏️ Pencil","#16a34a"],["pen","🖊️ Pen","#f59e0b"],["machine","⚙️ Machine","#0ea5e9"],["packaging","📦 Packaging","#8b5cf6"],["notebooks","📓 Notebooks","#ec4899"]];
+function renderSubtabs(){
+  $("subtabs").innerHTML=SUBTABS.map(([k,l,c])=>`<button class="stab ${subtab===k?"on":""}" data-sub="${k}" style="${subtab===k?`background:${c};border-color:${c}`:""}">${l}</button>`).join("");
+  $("notebooksBox").classList.toggle("hide",subtab!=="notebooks");
+  $("list").classList.toggle("hide",subtab==="notebooks");
 }
+$("subtabs").addEventListener("click",e=>{const b=e.target.closest("[data-sub]");if(!b)return;subtab=b.dataset.sub;renderSubtabs();renderList();});
+
+async function load(){try{await loadInner();}catch(e){msg("❌ Login fail: "+e.message);}}
 async function loadInner(){
-  token=($("tok").value||"").replace(/\s+/g,"")||token; if(!token)return msg("Token paste pannunga (trim aayidum)");
+  token=($("tok").value||"").replace(/\s+/g,"")||token;
+  if(!window.GMNative&&!token)return msg("Token paste pannunga");
   localStorage.setItem("gm_tok",token);
   const draft=localStorage.getItem("gm_draft");
   const r=await gh(DATA+"?ref="+BRANCH+"&t="+Date.now()); sha=r.sha; data=JSON.parse(b64d(r.content));
-  if(draft){try{data=JSON.parse(draft);msg("Local draft load aanadhu (Publish kudutha live aagum)");}catch(e){}}
-  $("who").textContent="Logged in"; $("loginBox").classList.add("hide"); $("app").classList.remove("hide");
-  $("logoutBtn").classList.remove("hide"); renderList();
+  data.products.forEach(p=>{if(p.price==null)p.price="";p.attrs=p.attrs||{};});
+  if(draft){try{data=JSON.parse(draft);msg("Local draft load aanadhu. Publish kudutha live aagum.");}catch(e){}}
+  $("who").textContent="● Connected"; $("loginBox").classList.add("hide"); $("app").classList.remove("hide"); $("logoutBtn").classList.remove("hide"); $("tokWrap").style.display=window.GMNative?"none":"";
+  renderSubtabs(); renderList(); renderPrices();
 }
 function firstPhoto(p){return (p.photos&&p.photos[0]&&p.photos[0].file)||"";}
 const IC={
@@ -106,25 +182,25 @@ const IC={
  up:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 5l7 7-1.4 1.4L12 7.8l-5.6 5.6L5 12l7-7z"/></svg>',
  dn:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 19L5 12l1.4-1.4L12 16.2l5.6-5.6L19 12l-7 7z"/></svg>',
  star:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg>'};
-const CATC={pencil:"#16a34a",pen:"#f59e0b",packaging:"#8b5cf6",machine:"#0ea5e9"};
+const CATC={pencil:"#16a34a",pen:"#f59e0b",packaging:"#8b5cf6",machine:"#0ea5e9",notebooks:"#ec4899"};
 const STC={published:"#16a34a",draft:"#f59e0b",hidden:"#64748b"};
 function renderList(){
-  const q=($("search").value||"").toLowerCase(), cat=$("fcat").value;
+  const q=($("search").value||"").toLowerCase();
   const tb=$("list"); tb.innerHTML="";
   data.products.forEach((p,i)=>{
-    if(cat&&p.category!==cat)return; if(q&&!p.name.toLowerCase().includes(q))return;
+    if(p.category!==subtab)return; if(q&&!p.name.toLowerCase().includes(q))return;
     const d=document.createElement("div"); d.className="tile";
     d.innerHTML=`<div class="catbar" style="background:${CATC[p.category]||"#16a34a"}"></div>
-    ${firstPhoto(p)?`<img class="ph" src="https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${esc(firstPhoto(p))}">`:'<div class="ph" style="display:flex;align-items:center;justify-content:center;color:#94a3b8">No photo</div>'}
+    ${firstPhoto(p)?`<img class="ph" src="https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${esc(firstPhoto(p))}">`:'<div class="ph" style="display:flex;align-items:center;justify-content:center;color:#94a3b8;height:150px">No photo</div>'}
     <div class="body"><h4>${esc(p.name)} ${p.featured?`<span style="color:#f59e0b">${IC.star}</span>`:""}</h4>
     <span class="muted">${esc(p.slug)} · #${p.order||""}</span><br>
-    <span class="pill" style="background:${STC[p.status]||"#64748b"}">${esc(p.status)}</span> <span class="pill" style="background:${CATC[p.category]||"#16a34a"}">${esc(p.category)}</span>
+    <span class="pill" style="background:${STC[p.status]||"#64748b"}">${esc(p.status)}</span><span class="pill" style="background:${CATC[p.category]||"#16a34a"}">${esc(p.category)}</span>${p.price?`<span class="pill" style="background:#dc2626">${RUPEE(p.price)}</span>`:""}
     <p style="font-size:13px;margin:8px 0 0">${esc(p.description||"")}</p>
     <span class="muted">${(p.features||[]).length} features · ${(p.photos||[]).length} photos</span>
-    <div class="tbtns"><button data-a="edit" data-i="${i}">${IC.edit} Edit</button><button data-a="link" data-i="${i}">${IC.link} Link</button><button data-a="dup" data-i="${i}">${IC.copy} Copy</button><button data-a="up" data-i="${i}">${IC.up}</button><button data-a="dn" data-i="${i}">${IC.dn}</button><button data-a="del" data-i="${i}" class="danger">${IC.trash}</button></div></div>`;
+    <div class="tbtns"><button data-a="edit" data-i="${i}">${IC.edit} Edit</button><button data-a="link" data-i="${i}">${IC.link}</button><button data-a="dup" data-i="${i}">${IC.copy}</button><button data-a="up" data-i="${i}">${IC.up}</button><button data-a="dn" data-i="${i}">${IC.dn}</button><button data-a="del" data-i="${i}" class="danger">${IC.trash}</button></div></div>`;
     tb.appendChild(d);
   });
-  if(!tb.children.length)tb.innerHTML='<p class="muted">Products illa — search/filter maathunga illa +Add product</p>';
+  if(!tb.children.length&&subtab!=="notebooks")tb.innerHTML='<p class="muted">Indha tab-la products illa.</p>';
 }
 function photoType(p,t){return (p.photos||[]).filter(x=>x.type===t).length;}
 function nextName(p,type,ext){const n=photoType(p,type)+Object.keys(newFiles).filter(k=>k.includes("-"+type+"-")).length+1;
@@ -142,36 +218,72 @@ async function compress(file){
 async function addPhotos(p,files,type){
   for(const f of files){
     const blob=await compress(f); const name=nextName(p,type,"jpg");
-    const buf=await blob.arrayBuffer();
-    newFiles[name]={buf}; p.photos=p.photos||[];
+    newFiles[name]={buf:await blob.arrayBuffer()}; p.photos=p.photos||[];
     p.photos.push({file:name,type:type,caption:p.name+" — "+type.replace(/-/g," "),_new:true});
   }
 }
+function pairRow(label,oldVal,newId,newVal,type,opts){
+  let input="";
+  if(type==="chips"){
+    const sel=(Array.isArray(newVal)?newVal:String(newVal||"").split(",").map(s=>s.trim()).filter(Boolean));
+    input='<div class="chips" id="'+newId+'">'+opts.map(o=>`<button type="button" class="chip ${sel.includes(o)?"on":""}" data-chip="${esc(o)}">${esc(o)}</button>`).join("")+'</div>';
+  } else if(type==="select"){
+    input='<select id="'+newId+'"><option value="">—</option>'+opts.map(o=>`<option ${o===newVal?"selected":""}>${esc(o)}</option>`).join("")+'</select>';
+  } else input=`<input id="${newId}" value="${esc(newVal||"")}">`;
+  return `<div class="pair"><label>${esc(label)}</label><input value="${esc(oldVal||"—")}" readonly><span class="arrow">→</span>${input}</div>`;
+}
+function collectAttrs(p){
+  const out={};
+  (SCHEMA[p.category]||[]).forEach(f=>{
+    const id="a_"+f.k;
+    if(f.t==="chips"){const el=document.getElementById(id);out[f.k]=el?[...el.querySelectorAll(".chip.on")].map(c=>c.dataset.chip):[];}
+    else {const el=document.getElementById(id);out[f.k]=el?el.value.trim():"";}
+  });
+  return out;
+}
 function editorHTML(p){
-  return `<h3>Edit product</h3>
-  <div class="row"><div><label>Name</label><input id="e_name" value="${esc(p.name)}"></div>
-  <div><label>Slug (folder name)</label><input id="e_slug" value="${esc(p.slug)}"></div></div>
-  <div class="row"><div><label>Category</label><select id="e_cat">${["pencil","pen","packaging","machine"].map(c=>`<option ${p.category===c?"selected":""}>${c}</option>`).join("")}</select></div>
-  <div><label>Status</label><select id="e_status">${["published","draft","hidden"].map(c=>`<option ${p.status===c?"selected":""}>${c}</option>`).join("")}</select></div>
-  <div><label>Order</label><input id="e_order" type="number" value="${p.order||1}"></div></div>
-  <label>Featured (home page rail-la kaatum)</label><select id="e_feat"><option value="yes" ${p.featured?"selected":""}>Yes — home page-la kaatu</option><option value="no" ${p.featured?"":"selected"}>No — home page-la vendam</option></select>
-  <label>Description</label><textarea id="e_desc" rows="3">${esc(p.description||"")}</textarea>
-  <label>Features (oru line-ku onnu)</label><textarea id="e_featlist" rows="5">${esc((p.features||[]).join("\n"))}</textarea>
-  <label>Machine specs (Label: Value — oru line-ku onnu)</label><textarea id="e_specs" rows="4">${esc((p.specs||[]).map(s=>s.label+": "+s.value).join("\n"))}</textarea>
-  <div class="row"><div><label>Tagline (machine)</label><input id="e_tag" value="${esc(p.tagline||"")}"></div>
-  <div><label>YouTube video ID (machine)</label><input id="e_video" value="${esc(p.video||"")}"></div></div>
-  <label>Photos — type select panni, files choose pannunga (rename automatic). First photo = main thumbnail.</label>
-  <div class="row"><select id="e_ptype" class="auto">${(data.photoTypes||["full-shot","close-up","in-use","packing","bulk"]).map(t=>`<option>${t}</option>`).join("")}</select>
-  <input id="e_files" type="file" accept="image/*" multiple class="auto" style="flex:2"></div>
-  <div id="e_photos">${(p.photos||[]).map((x,i)=>`<div class="ph"><img src="https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${esc(x.file)}" onerror="this.style.opacity=.3">
+  const sch=SCHEMA[p.category]||[];
+  return `<h3 style="margin-top:0">✏️ Edit — ${esc(p.name)}</h3>
+  <p class="muted">⬅️ Left = website-la irukkuradhu (uneditable) &nbsp; ➡️ Right = new value (editable)</p>
+  <div class="pair"><label>Product name</label><input value="${esc(p.name)}" readonly><span class="arrow">→</span><input id="e_name" value="${esc(p.name)}"></div>
+  <div class="pair"><label>Slug (folder)</label><input value="${esc(p.slug)}" readonly><span class="arrow">→</span><input id="e_slug" value="${esc(p.slug)}"></div>
+  <div class="pair"><label>Category</label><input value="${esc(p.category)}" readonly><span class="arrow">→</span><select id="e_cat">${["pencil","pen","packaging","machine","notebooks"].map(c=>`<option ${p.category===c?"selected":""}>${c}</option>`).join("")}</select></div>
+  <div class="pair"><label>Status</label><input value="${esc(p.status)}" readonly><span class="arrow">→</span><select id="e_status">${["published","draft","hidden"].map(c=>`<option ${p.status===c?"selected":""}>${c}</option>`).join("")}</select></div>
+  <div class="pair"><label>Featured (home)</label><input value="${p.featured?"Yes":"No"}" readonly><span class="arrow">→</span><select id="e_feat"><option value="yes" ${p.featured?"selected":""}>Yes — home page</option><option value="no" ${p.featured?"":"selected"}>No</option></select></div>
+  <div class="pair"><label>Order</label><input value="${esc(p.order||"")}" readonly><span class="arrow">→</span><input id="e_order" type="number" value="${esc(p.order||1)}"></div>
+  <div class="field"><label>Description</label><textarea id="e_desc" rows="3">${esc(p.description||"")}</textarea></div>
+  <div class="field"><label>Features (oru line = oru point)</label><textarea id="e_featlist" rows="5">${esc((p.features||[]).join("\n"))}</textarea></div>
+  ${p.category==="machine"?`<div class="field"><label>Machine specs (Label: Value per line)</label><textarea id="e_specs" rows="4">${esc((p.specs||[]).map(s=>s.label+": "+s.value).join("\n"))}</textarea></div>
+  <div class="pair"><label>Tagline</label><input value="${esc(p.tagline||"—")}" readonly><span class="arrow">→</span><input id="e_tag" value="${esc(p.tagline||"")}"></div>
+  <div class="pair"><label>YouTube video ID</label><input value="${esc(p.video||"—")}" readonly><span class="arrow">→</span><input id="e_video" value="${esc(p.video||"")}"></div>`:""}
+  ${sch.length?`<h4 style="margin:18px 0 4px">📋 ${esc(p.category)} attributes <span class="muted">(website specs)</span></h4>`+sch.map(f=>{
+      const old=Array.isArray(p.attrs?.[f.k])?(p.attrs[f.k].join(", ")):(p.attrs?.[f.k]||"");
+      return pairRow(f.l,old,"a_"+f.k,p.attrs?.[f.k]||"",f.t,f.o);
+    }).join(""):""}
+  <h4 style="margin:18px 0 4px">🖼️ Photos</h4>
+  <div class="row"><label style="flex:0 0 auto;align-self:center">Photo type:</label><select id="e_ptype" class="auto">${(data.photoTypes||["full-shot","close-up","in-use","packing","bulk"]).map(t=>`<option>${t}</option>`).join("")}</select>
+  <input id="e_files" type="file" accept="image/*" multiple style="flex:2"></div>
+  <div id="e_photos">${(p.photos||[]).map((x,i)=>`<div class="phrow"><img src="https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${esc(x.file)}" onerror="this.style.opacity=.3">
     <div style="flex:1"><b>${esc(x.file.split("/").pop())}</b><br><span class="muted">${esc(x.type)} · ${esc(x.caption||"")}</span></div>
     <button data-ph="up" data-i="${i}">↑</button><button data-ph="dn" data-i="${i}">↓</button><button data-ph="main" data-i="${i}">Main</button><button data-ph="del" data-i="${i}" class="danger">Delete</button></div>`).join("")}</div>
-  <div class="row" style="margin-top:12px"><button id="e_save" class="primary auto">💾 Save</button><button id="e_publish" class="primary auto">🚀 Save & Publish</button><button id="e_preview" class="auto">Preview</button><button id="e_close" class="auto">Close</button></div>`;
+  <div class="row" style="margin-top:14px"><button id="e_save" class="primary auto">💾 Save → Summary</button><button id="e_close" class="auto">Close</button></div>`;
 }
 function openEditor(i){cur=i;$("editor").classList.remove("hide");$("editor").innerHTML=editorHTML(data.products[i]);$("editor").scrollIntoView({behavior:"smooth"});bindEditor();}
+function applyEditor(p){
+  const oldSlug=p.slug, oldName=p.name, oldAttrs=JSON.parse(JSON.stringify(p.attrs||{}));
+  const attrs=collectAttrs(p);
+  Object.assign(p,{name:$("e_name").value.trim(),slug:slug($("e_slug").value||$("e_name").value),category:$("e_cat").value,status:$("e_status").value,
+    order:+$("e_order").value||1,featured:$("e_feat").value==="yes",description:$("e_desc").value,
+    features:$("e_featlist").value.split("\n").map(s=>s.trim()).filter(Boolean),attrs});
+  const sp=$("e_specs"); if(sp)p.specs=sp.value.split("\n").map(s=>s.trim()).filter(Boolean).map(s=>{const k=s.indexOf(":");return k>0?{label:s.slice(0,k).trim(),value:s.slice(k+1).trim()}:null;}).filter(Boolean);
+  const tg=$("e_tag"); if(tg)p.tagline=tg.value; const vd=$("e_video"); if(vd)p.video=vd.value.trim();
+  if(p.slug!==oldSlug){(p.photos||[]).forEach(x=>{if(!x._new){const nf=x.file.replace("/"+oldSlug+"/","/"+p.slug+"/").replace(oldSlug+"-",p.slug+"-");renames.push({old:x.file,new:nf});x.file=nf;}});}
+  return {oldSlug,oldName,oldAttrs};
+}
 function bindEditor(){
   const p=data.products[cur];
-  $("e_files").addEventListener("change",async e=>{await addPhotos(p,[...e.target.files],$("e_ptype").value);msg("Photos add aanadhu — Save product pannunga, apram Publish.");$("editor").innerHTML=editorHTML(p);bindEditor();});
+  document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>c.classList.toggle("on"));
+  $("e_files").addEventListener("change",async e=>{await addPhotos(p,[...e.target.files],$("e_ptype").value);msg("Photos add aanadhu — Save pannunga.");$("editor").innerHTML=editorHTML(p);bindEditor();});
   $("e_photos").addEventListener("click",async e=>{
     const b=e.target.closest("button[data-ph]"); if(!b)return; const i=+b.dataset.i, a=b.dataset.ph;
     if(a==="del"){const x=p.photos[i]; if(x._new)delete newFiles[x.file]; else delPaths.add(x.file); p.photos.splice(i,1);}
@@ -181,41 +293,96 @@ function bindEditor(){
     $("editor").innerHTML=editorHTML(p); bindEditor();
   });
   $("e_save").onclick=()=>{
-    const oldSlug=p.slug;
-    Object.assign(p,{name:$("e_name").value.trim(),slug:slug($("e_slug").value||$("e_name").value),category:$("e_cat").value,status:$("e_status").value,
-      order:+$("e_order").value||1,featured:$("e_feat").value==="yes",description:$("e_desc").value,
-      features:$("e_featlist").value.split("\n").map(s=>s.trim()).filter(Boolean),
-      specs:$("e_specs").value.split("\n").map(s=>s.trim()).filter(Boolean).map(s=>{const k=s.indexOf(":");return k>0?{label:s.slice(0,k).trim(),value:s.slice(k+1).trim()}:null;}).filter(Boolean),
-      tagline:$("e_tag").value,video:$("e_video").value.trim()});
-    if(p.slug!==oldSlug){(p.photos||[]).forEach(x=>{if(!x._new){const nf=x.file.replace("/"+oldSlug+"/","/"+p.slug+"/").replace(oldSlug+"-",p.slug+"-");renames.push({old:x.file,new:nf});x.file=nf;}});}
-    localStorage.setItem("gm_draft",JSON.stringify(data)); renderList(); msg("Saved locally as draft. Website-ku poga 'Publish' kudunga.");
+    const snap=applyEditor(p);
+    const diffs=[];
+    if(snap.oldName!==p.name)diffs.push("Name: "+snap.oldName+" → "+p.name);
+    (SCHEMA[p.category]||[]).forEach(f=>{const nv=Array.isArray(p.attrs[f.k])?p.attrs[f.k].join(", "):p.attrs[f.k];const ov=Array.isArray(snap.oldAttrs[f.k])?snap.oldAttrs[f.k].join(", "):(snap.oldAttrs[f.k]||"");if(nv!==ov)diffs.push(f.l+": "+(ov||"—")+" → "+(nv||"—"));});
+    modal(`<h3 style="margin-top:0">📋 Summary — ${esc(p.name)}</h3>
+      <table><tr><td>Slug</td><td><b>${esc(p.slug)}</b></td></tr><tr><td>Category</td><td>${esc(p.category)}</td></tr>
+      <tr><td>Status</td><td>${esc(p.status)}</td></tr><tr><td>Featured</td><td>${p.featured?"Yes ⭐":"No"}</td></tr>
+      <tr><td>Photos</td><td>${(p.photos||[]).length}</td></tr><tr><td>Features</td><td>${(p.features||[]).length} points</td></tr></table>
+      ${diffs.length?'<h4>Changes</h4><ul style="margin:4px 0">'+diffs.map(d=>'<li>'+esc(d)+'</li>').join("")+'</ul>':'<p class="muted">Attribute changes illa.</p>'}
+      <p class="muted">Description & features full-a website-la reflect aagum (Publish-kku apram).</p>
+      <div class="row" style="margin-top:12px"><button id="m_confirm" class="primary auto">✅ Confirm Save</button><button id="m_edit" class="auto">✏️ Edit</button><button id="m_discard" class="danger auto">🗑 Discard</button></div>`);
+    $("m_confirm").onclick=()=>{closeModal();localStorage.setItem("gm_draft",JSON.stringify(data));renderList();renderPrices();msg("💾 Saved (draft). Website-ku poga top-la 🚀 Publish kudunga.");};
+    $("m_edit").onclick=()=>closeModal();
+    $("m_discard").onclick=()=>{closeModal();$("editor").innerHTML=editorHTML(p);bindEditor();msg("Changes discard panniten (editor reset).");};
   };
   $("e_close").onclick=()=>$("editor").classList.add("hide");
-  $("e_publish").onclick=()=>{$("e_save").click();$("publishBtn").click();};
-  $("e_preview").onclick=()=>{
-    const ph=firstPhoto(p); $("preview").classList.remove("hide");
-    $("preview").innerHTML=`<h3>Preview (publisher mudinja)</h3><div class="ph">${ph?`<img src="https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${esc(ph)}">`:""}<div><b>${esc($("e_name").value)}</b><p>${esc($("e_desc").value)}</p><p class="muted">${esc($("e_cat").value)} · ${esc($("e_status").value)} · photos: ${(p.photos||[]).length}</p></div></div>`;
-  };
+}
+function confirmDelete(p,i){
+  modal(`<h3 style="margin-top:0">⚠️ Warning</h3><p><b>${esc(p.name)}</b> delete panava?<br><span class="muted">Product + ${(p.photos||[]).length} photos ellaame repo-la irundhu pogum. Publish pannina dhaan website-layum pogum.</span></p>
+  <div class="row" style="margin-top:12px"><button id="m_del" class="danger auto">🗑 Yes, Delete</button><button id="m_cancel" class="primary auto">Cancel</button></div>`);
+  $("m_cancel").onclick=closeModal;
+  $("m_del").onclick=()=>{closeModal();p.photos.forEach(x=>{if(x._new)delete newFiles[x.file];else delPaths.add(x.file);});data.products.splice(i,1);renderList();renderPrices();msg("Deleted (draft). Publish panna website-layum pogum.");};
 }
 $("list").addEventListener("click",e=>{
   const b=e.target.closest("button[data-a]"); if(!b)return; const i=+b.dataset.i,a=b.dataset.a,p=data.products[i];
   if(a==="edit")openEditor(i);
-  if(a==="dup"){const c=JSON.parse(JSON.stringify(p));c.name=p.name+" copy";c.slug=p.slug+"-copy";c.photos=[];data.products.splice(i+1,0,c);renderList();}
-  if(a==="del"){if(confirm(p.name+" delete panava?")){p.photos.forEach(x=>{if(x._new)delete newFiles[x.file];else delPaths.add(x.file);});data.products.splice(i,1);renderList();}}
-  if(a==="up"&&i>0){data.products[i-1].order=(data.products[i-1].order||1);[data.products[i-1],data.products[i]]=[data.products[i],data.products[i-1]];renderList();}
+  if(a==="link"){const page=p.category==="machine"?"machinery.html":"products.html";const url="https://www.greenmatepencil.in/"+page+"#"+p.slug;
+    if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>msg("Link copy: "+url)).catch(()=>prompt("Link:",url));else prompt("Link:",url);}
+  if(a==="dup"){const c=JSON.parse(JSON.stringify(p));c.name=p.name+" copy";c.slug=p.slug+"-copy";c.photos=[];c.attrs={};data.products.splice(i+1,0,c);renderList();}
+  if(a==="del")confirmDelete(p,i);
+  if(a==="up"&&i>0){[data.products[i-1],data.products[i]]=[data.products[i],data.products[i-1]];renderList();}
   if(a==="dn"&&i<data.products.length-1){[data.products[i+1],data.products[i]]=[data.products[i],data.products[i+1]];renderList();}
 });
-$("addBtn").onclick=()=>{data.products.push({slug:"new-product",name:"New product",category:"pencil",status:"draft",featured:false,order:99,description:"",features:[],specs:[],video:"",tagline:"",photos:[]});renderList();openEditor(data.products.length-1);};
-$("search").oninput=renderList; $("fcat").onchange=renderList;
-$("draftBtn").onclick=()=>{localStorage.setItem("gm_draft",JSON.stringify(data));msg("Draft save aanadhu (intha browser).");};
+$("addBtn").onclick=()=>{data.products.push({slug:"new-product",name:"New product",category:subtab==="notebooks"?"pencil":subtab,status:"draft",featured:false,order:99,description:"",features:[],specs:[],video:"",tagline:"",photos:[],attrs:{},price:""});renderList();openEditor(data.products.length-1);};
+$("search").oninput=renderList;
 $("loginBtn").onclick=load; $("login2").onclick=load;
 $("logoutBtn").onclick=()=>{localStorage.removeItem("gm_tok");localStorage.removeItem("gm_draft");location.reload();};
-if(token){$("tok").value=token;load();}
-function bufB64(buf){let s="";const b=new Uint8Array(buf);for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s);}
+
+/* tabs */
+$("tabProducts").onclick=()=>{$("tabProducts").classList.add("on");$("tabPrice").classList.remove("on");$("paneProducts").classList.remove("hide");$("panePrice").classList.add("hide");};
+$("tabPrice").onclick=()=>{$("tabPrice").classList.add("on");$("tabProducts").classList.remove("on");$("panePrice").classList.remove("hide");$("paneProducts").classList.add("hide");renderPrices();};
+
+/* price fix */
+function renderPrices(){
+  const el=$("priceList"); if(!el||!data)return; el.innerHTML="";
+  data.products.forEach((p,i)=>{
+    const d=document.createElement("div"); d.className="price-row";
+    d.innerHTML=`<input type="checkbox" class="ptick" data-i="${i}" style="width:20px;height:20px">
+      <span class="nm">${esc(p.name)}<br><span class="muted">${esc(p.category)}</span></span>
+      <input class="old" value="${p.price===""||p.price==null?"—":RUPEE(p.price)}" readonly>
+      <span class="arr">→</span>
+      <input class="pnew" data-i="${i}" inputmode="decimal" placeholder="₹0.00" value="${p.price===""?"":Number(p.price).toFixed(2)}">`;
+    el.appendChild(d);
+  });
+  el.querySelectorAll(".pnew").forEach(inp=>inp.addEventListener("change",()=>{const i=+inp.dataset.i;let v=parseFloat(inp.value);inp.value=isNaN(v)?"":v.toFixed(2);}));
+}
+(function buildWheel(){
+  const w=document.getElementById("wheel"); if(!w)return;
+  let h='<div class="wi" style="height:64px"></div>';
+  for(let v=-20;v<=50;v++)h+=`<div class="wi" data-v="${v}">${v>0?"+":""}${v}%</div>`;
+  h+='<div class="wi" style="height:64px"></div>'; w.innerHTML=h;
+  const center=()=>{const items=[...w.querySelectorAll(".wi[data-v]")];const mid=w.scrollTop+w.clientHeight/2;let best=items[0],bd=1e9;
+    items.forEach(it=>{const c=it.offsetTop+it.offsetHeight/2;const dd=Math.abs(c-mid);if(dd<bd){bd=dd;best=it;}});priceSel=+best.dataset.v;$("wheelVal").textContent=(priceSel>0?"+":"")+priceSel+"%";items.forEach(it=>it.classList.toggle("sel",it===best));};
+  w.addEventListener("scroll",()=>requestAnimationFrame(center));
+  w.scrollTop=20*40; setTimeout(center,50);
+})();
+$("applyWheel").onclick=()=>{
+  const pct=priceSel; let n=0;
+  document.querySelectorAll(".ptick:checked").forEach(cb=>{const i=+cb.dataset.i;const inp=document.querySelector(`.pnew[data-i="${i}"]`);
+    const old=parseFloat(data.products[i].price)||0; const nv=old*(1+pct/100); inp.value=nv.toFixed(2); n++;});
+  msg(n?`Wheel ${pct}% ticked ${n} products-kum apply aanadhu. OK → Summary kudunga.`:"Tick products first!");
+};
+$("priceSummaryBtn").onclick=()=>{
+  const rows=[];
+  document.querySelectorAll(".ptick:checked").forEach(cb=>{const i=+cb.dataset.i;const inp=document.querySelector(`.pnew[data-i="${i}"]`);
+    const old=parseFloat(data.products[i].price)||0, nv=parseFloat(inp.value)||0;
+    rows.push({i,name:data.products[i].name,old,nv});});
+  if(!rows.length){msg("Products tick pannunga!");return;}
+  const trs=rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${RUPEE(r.old)}</td><td><b>${RUPEE(r.nv)}</b></td><td>${r.nv>r.old?"+":""}${RUPEE(r.nv-r.old)}</td></tr>`).join("");
+  modal(`<h3 style="margin-top:0">💲 Price Summary</h3><table><tr><th>Product</th><th>Previous</th><th>New</th><th>Change</th></tr>${trs}</table>
+    <div class="row" style="margin-top:14px"><button id="m_save" class="primary auto">✅ Save</button><button id="m_editp" class="auto">✏️ Edit</button><button id="m_discp" class="danger auto">🗑 Discard</button></div>`);
+  $("m_save").onclick=()=>{rows.forEach(r=>{data.products[r.i].price=r.nv.toFixed(2);});closeModal();localStorage.setItem("gm_draft",JSON.stringify(data));renderPrices();renderList();msg("💲 Prices saved (draft). Publish kudutha website-la reflect aagum.");};
+  $("m_editp").onclick=closeModal;
+  $("m_discp").onclick=()=>{closeModal();renderPrices();msg("Price changes discard panniten.");};
+};
+
+/* publish */
 $("publishBtn").onclick=async()=>{
   try{
-    // validation
-    const seen=new Set(), errs=[];
+    const seen=new Set(),errs=[];
     (data.products||[]).forEach(p=>{if(!p.name||!p.name.trim())errs.push("Name empty: "+p.slug);if(seen.has(p.slug))errs.push("Duplicate slug: "+p.slug);seen.add(p.slug);});
     if(errs.length)throw new Error("Validation fail:\n"+errs.join("\n"));
     msg("Publishing… (photos first, JSON last)");
@@ -232,16 +399,14 @@ $("publishBtn").onclick=async()=>{
     for(const path of delPaths){
       try{const r=await gh(path+"?ref="+BRANCH);await gh(path,{method:"DELETE",body:JSON.stringify({message:"Admin: delete photo "+path,branch:BRANCH,sha:r.sha})});}catch(e){}
     }
-    (data.products||[]).forEach(p=>(p.photos||[]).forEach(x=>delete x._new));
+    (data.products||[]).forEach(p=>{(p.photos||[]).forEach(x=>delete x._new);p.attrs=p.attrs||{};});
     data.products.sort((a,b)=>(a.category<b.category?-1:a.category>b.category?1:(a.order||99)-(b.order||99)));
     await gh(DATA,{method:"PUT",body:JSON.stringify({message:"Admin: publish products",branch:BRANCH,content:b64e(JSON.stringify(data,null,2)+"\n"),sha})});
     newFiles={};delPaths.clear();localStorage.removeItem("gm_draft");
-    msg("✅ Published! Website + catalog PDF update aagudhu… status check panren…");
-    await load();
-    pollStatus();
+    msg("✅ Published! Website update aagudhu… status check panren…");
+    await load(); pollStatus();
   }catch(e){msg("Error: "+e.message);}
 };
-async function ghAbs(url,opts={}){return ghDo(opts.method||"GET",url,opts.body?JSON.parse(opts.body):null);}
 async function pollStatus(){
   for(let i=0;i<24;i++){
     try{const r=await ghAbs("https://api.github.com/repos/"+OWNER+"/"+REPO+"/actions/runs?per_page=1");
@@ -251,25 +416,7 @@ async function pollStatus(){
     }catch(e){}
     await new Promise(res=>setTimeout(res,10000));
   }
-  msg("Workflow status theriyala — 2 mins-la live check pannunga: greenmatepencil.in");
+  msg("Workflow status theriyala — 2 mins-la live check pannunga.");
 }
-$("rollbackBtn").onclick=async()=>{
-  try{
-    if(!confirm("Last publish-ku rollback panava? (products.json mattum)"))return;
-    const cs=await ghAbs("https://api.github.com/repos/"+OWNER+"/"+REPO+"/commits?path="+DATA+"&per_page=2&sha="+BRANCH);
-    if(!cs||cs.length<2)throw new Error("Previous version illa");
-    const prev=await gh(DATA+"?ref="+cs[1].sha);
-    const cur=await gh(DATA+"?ref="+BRANCH);
-    await gh(DATA,{method:"PUT",body:JSON.stringify({message:"Admin: rollback products.json",branch:BRANCH,content:prev.content.replace(/\n/g,""),sha:cur.sha})});
-    msg("↩ Rolled back! Website update aagum (1–2 mins)"); await load();
-  }catch(e){msg("Rollback fail: "+e.message);}
-};
-// copy product link in list
-$("list").addEventListener("click",e=>{
-  const b=e.target.closest("button[data-a='link']"); if(!b)return;
-  const p=data.products[+b.dataset.i]; const page=p.category==="machine"?"machinery.html":"products.html";
-  const url="https://www.greenmatepencil.in/"+page+"#"+p.slug;
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>msg("Link copy aanadhu: "+url)).catch(()=>prompt("Link:",url));
-  else prompt("Link:",url);
-});
+if(token){$("tok").value=token;load();}
 </script></body></html>
