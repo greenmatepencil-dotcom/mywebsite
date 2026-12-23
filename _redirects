@@ -5,6 +5,10 @@
 # Serve the homepage explicitly (html_handling is "none", so nothing is rewritten).
 / /index.html 200
 
+# Admin panel (html_handling is "none", so directory index needs an explicit rule)
+/admin /admin/index.html 200
+/admin/ /admin/index.html 200
+
 /product.html /products.html 301
 
 # Old site URLs that Google still has indexed.
