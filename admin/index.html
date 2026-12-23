@@ -12,6 +12,8 @@ button{cursor:pointer;border:1px solid #14532d;background:#fff;color:#14532d;bor
 button:active{transform:translateY(1px)}
 .hbtn{width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;color:#14532d}
 .hbtn .ic{width:19px;height:19px}
+.detailhead{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
+.detailhead h3{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 button.primary{background:linear-gradient(135deg,#16a34a,#059669);color:#fff;border-color:#059669}
 button.pop{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;border-color:#f59e0b}
 button.danger{background:#fff;color:#dc2626;border-color:#fca5a5}
@@ -108,13 +110,22 @@ details.sec .secbody{padding:4px 16px 16px}
   </div>
 
   <section id="paneProducts">
-    <div class="subtabs" id="subtabs"></div>
-    <div class="searchrow"><input id="search" placeholder="Search product..."><button id="addBtn" class="primary">+ Add product</button></div>
-    <div id="notebooksBox" class="card hide" style="text-align:center;padding:36px">
-      <div style="font-size:34px">📓</div><h3>Notebooks — Coming Soon</h3><p class="muted">Options later add pannuvom. Pencil / Pen / Machine / Packaging use pannunga.</p>
+    <div id="listView">
+      <div class="subtabs" id="subtabs"></div>
+      <div class="searchrow"><input id="search" placeholder="Search product..."><button id="addBtn" class="primary">+ Add product</button></div>
+      <div id="notebooksBox" class="card hide" style="text-align:center;padding:36px">
+        <div style="font-size:34px">📓</div><h3>Notebooks — Coming Soon</h3><p class="muted">Options later add pannuvom. Pencil / Pen / Machine / Packaging use pannunga.</p>
+      </div>
+      <div class="tiles" id="list"></div>
     </div>
-    <div class="tiles" id="list"></div>
-    <div id="editor" class="card hide"></div>
+    <div id="productPage" class="hide">
+      <div class="detailhead">
+        <button id="backBtn" class="hbtn" aria-label="Back" style="background:#14532d;color:#fff"><svg class="ic" viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2z"/></svg></button>
+        <img id="detailThumb" style="width:38px;height:38px;object-fit:cover;border-radius:8px;display:none">
+        <h3 id="detailName" style="margin:0;font-size:17px"></h3>
+      </div>
+      <div id="editor" class="card"></div>
+    </div>
   </section>
 
   <section id="panePrice" class="hide">
@@ -332,7 +343,7 @@ function renderList(){
   const tb=$("list"); tb.innerHTML="";
   data.products.forEach((p,i)=>{
     if(!q&&p.category!==subtab)return; if(q&&!(p.name.toLowerCase().includes(q)||(p.description||"").toLowerCase().includes(q)))return;
-    const d=document.createElement("div"); d.className="tile";
+    const d=document.createElement("div"); d.className="tile"; d.dataset.i=i; d.style.cursor="pointer";
     d.innerHTML=`<div class="catbar" style="background:${CATC[p.category]||"#16a34a"}"></div>
     ${firstPhoto(p)?`<div style="position:relative"><img class="ph" src="${esc(photoURL(p.photos[0]))}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="phfallback big">${IC.camera} No photo</div></div>`:`<div class="phfallback big" style="display:flex">${IC.camera} No photo</div>`}
     <div class="body"><h4>${esc(p.name)} ${p.featured?`<span style="color:#f59e0b">${IC.star}</span>`:""}</h4>
@@ -456,7 +467,20 @@ function editorHTML(p){
       <button data-ph="up" data-i="${i}">${IC.up}</button><button data-ph="dn" data-i="${i}">${IC.dn}</button><button data-ph="main" data-i="${i}">Main</button><button data-ph="del" data-i="${i}" class="danger">${IC.trash}</button></div>`).join("")}</div>`, false, (p.photos||[]).length)}
   <div class="row" style="margin-top:14px"><button id="e_save" class="primary auto">${IC.save} Save → Summary</button><button id="e_preview" class="auto">${IC.photo} Preview</button><button id="e_close" class="auto">${IC.x} Close</button></div>`;
 }
-function openEditor(i){cur=i;editorOrig=JSON.parse(JSON.stringify(data.products[i]));$("editor").classList.remove("hide");$("editor").innerHTML=editorHTML(data.products[i]);$("editor").scrollIntoView({behavior:"smooth"});bindEditor();}
+function openList(){ $("productPage").classList.add("hide"); $("listView").classList.remove("hide"); }
+function openEditor(i, skipHash){
+  cur=i; editorOrig=JSON.parse(JSON.stringify(data.products[i]));
+  const p=data.products[i];
+  $("listView").classList.add("hide"); $("productPage").classList.remove("hide");
+  $("detailName").textContent=p.name+" · "+p.category;
+  const th=$("detailThumb"), ph=firstPhoto(p);
+  if(ph){ th.src=photoURL(p.photos[0]); th.style.display="block"; } else th.style.display="none";
+  $("editor").innerHTML=editorHTML(p);
+  bindEditor();
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(!skipHash){ const h="product/"+p.slug; if(location.hash.replace(/^#/,"")!==h) location.hash=h; }
+}
+$("backBtn").onclick=()=>{ location.hash="products/"+subtab; openList(); };
 function applyEditor(p){
   const oldSlug=p.slug, oldName=p.name, oldAttrs=JSON.parse(JSON.stringify(p.attrs||{}));
   const attrs=collectAttrs(p);
@@ -523,7 +547,7 @@ function bindEditor(){
     $("m_edit").onclick=()=>closeModal();
     $("m_discard").onclick=()=>{closeModal();if(editorOrig)data.products[cur]=JSON.parse(JSON.stringify(editorOrig));$("editor").innerHTML=editorHTML(data.products[cur]);bindEditor();msg("Changes discard panniten (editor reset).");};
   };
-  $("e_close").onclick=()=>$("editor").classList.add("hide");
+  $("e_close").onclick=()=>{ location.hash="products/"+subtab; openList(); };
   $("e_preview").onclick=()=>{
     const ph=firstPhoto(p);
     modal(`<h3 style="margin-top:0">${IC.photo} Preview</h3>
@@ -544,7 +568,9 @@ function confirmDelete(p,i){
   $("m_del").onclick=()=>{closeModal();p.photos.forEach(x=>{if(x._new)delete newFiles[x.file];else delPaths.add(x.file);});data.products.splice(i,1);renderList();renderPrices();msg("Deleted (draft). Publish panna website-layum pogum.");};
 }
 $("list").addEventListener("click",e=>{
-  const b=e.target.closest("button[data-a]"); if(!b)return; const i=+b.dataset.i,a=b.dataset.a,p=data.products[i];
+  const b=e.target.closest("button[data-a]");
+  if(!b){ const t=e.target.closest(".tile"); if(t&&t.dataset.i!==undefined) openEditor(+t.dataset.i); return; }
+  const i=+b.dataset.i,a=b.dataset.a,p=data.products[i];
   if(a==="edit")openEditor(i);
   if(a==="link"){const page=p.category==="machine"?"machinery.html":"products.html";const url="https://www.greenmatepencil.in/"+page+"#"+p.slug;
     if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>msg("Link copy: "+url)).catch(()=>prompt("Link:",url));else prompt("Link:",url);}
@@ -631,11 +657,17 @@ function applyRoute(){
   const h=(location.hash||"").replace(/^#/,"");
   if(!h||h.startsWith("tok="))return;
   const parts=h.split("/"); const tab=parts[0], sub=parts[1];
-  if(tab==="price"){ showPrice(); return; }
+  if(tab==="price"){ showPrice(); openList(); return; }
   showProducts();
+  if(tab==="product"&&sub&&data){
+    const i=data.products.findIndex(p=>p.slug===sub);
+    if(i>=0){ openEditor(i,true); return; }
+  }
+  openList();
   if(sub&&SUBTABS.some(s=>s[0]===sub))subtab=sub;
   renderSubtabs(); renderList();
 }
+
 window.addEventListener("hashchange",applyRoute);
 $("tabPrice").onclick=()=>{ if($("panePrice").classList.contains("hide")){ location.hash="price"; showPrice(); } else { location.hash="products"; showProducts(); } };
 
