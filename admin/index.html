@@ -106,7 +106,8 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #e8f0e8;
   <section id="panePrice" class="hide">
     <div class="card">
       <h3 style="margin-top:0">💲 Price Fix — Individual + Bulk %</h3>
-      <p class="muted">Tick products → individual new price type pannalam, illa wheel-la % select panni ticked products-kum apply pannalam. Ella price-um ₹ 2 decimal format-la.</p>
+      <p class="muted">Category select → tick products → individual new price type pannalam, illa wheel-la % select panni ticked products-kum apply pannalam. Ella price-um ₹ 2 decimal format-la.</p>
+      <div class="subtabs" id="priceTabs"></div>
       <div class="wheelwrap">
         <div>
           <label>Wheel: % hike / reduce</label>
@@ -460,18 +461,27 @@ $("tabProducts").onclick=()=>{ location.hash="products"; showProducts(); };
 $("tabPrice").onclick=()=>{ location.hash="price"; showPrice(); };
 
 /* price fix */
+let priceCat="pencil"; const priceTicked=new Set(); const pendingPrice={};
+function renderPriceTabs(){
+  const el=$("priceTabs"); if(!el)return;
+  el.innerHTML=SUBTABS.map(([k,l,c])=>`<button class="stab ${priceCat===k?"on":""}" data-pcat="${k}" style="${priceCat===k?`color:${c};border-bottom-color:${c}`:""}">${l}</button>`).join("");
+}
+$("priceTabs").addEventListener("click",e=>{const b=e.target.closest("[data-pcat]");if(!b)return;priceCat=b.dataset.pcat;renderPriceTabs();renderPrices();});
 function renderPrices(){
   const el=$("priceList"); if(!el||!data)return; el.innerHTML="";
+  renderPriceTabs();
   data.products.forEach((p,i)=>{
+    if(p.category!==priceCat)return;
     const d=document.createElement("div"); d.className="price-row";
-    d.innerHTML=`<input type="checkbox" class="ptick" data-i="${i}" style="width:20px;height:20px">
+    d.innerHTML=`<input type="checkbox" class="ptick" data-i="${i}" ${priceTicked.has(i)?"checked":""} style="width:20px;height:20px">
       <span class="nm">${esc(p.name)}<br><span class="muted">${esc(p.category)}</span><span class="oldm">Old: ${p.price===""||p.price==null?"₹0.00":RUPEE(p.price)}</span></span>
       <input class="old" value="${p.price===""||p.price==null?"₹0.00":RUPEE(p.price)}" readonly>
       <span class="arr">→</span>
-      <input class="pnew" data-i="${i}" inputmode="decimal" placeholder="₹0.00" value="${p.price===""?"":Number(p.price).toFixed(2)}">`;
+      <input class="pnew" data-i="${i}" inputmode="decimal" placeholder="₹0.00" value="${pendingPrice[i]!==undefined?Number(pendingPrice[i]).toFixed(2):(p.price===""?"":Number(p.price).toFixed(2))}">`;
     el.appendChild(d);
   });
-  el.querySelectorAll(".pnew").forEach(inp=>inp.addEventListener("change",()=>{const i=+inp.dataset.i;let v=parseFloat(inp.value);inp.value=isNaN(v)?"":v.toFixed(2);}));
+  el.querySelectorAll(".pnew").forEach(inp=>inp.addEventListener("change",()=>{const i=+inp.dataset.i;let v=parseFloat(inp.value);inp.value=isNaN(v)?"":v.toFixed(2);if(isNaN(v))delete pendingPrice[i];else pendingPrice[i]=v;}));
+  el.querySelectorAll(".ptick").forEach(cb=>cb.addEventListener("change",()=>{const i=+cb.dataset.i;cb.checked?priceTicked.add(i):priceTicked.delete(i);}));
 }
 (function buildWheel(){
   const w=document.getElementById("wheel"); if(!w)return;
@@ -485,22 +495,24 @@ function renderPrices(){
 })();
 $("applyWheel").onclick=()=>{
   const pct=priceSel; let n=0;
-  document.querySelectorAll(".ptick:checked").forEach(cb=>{const i=+cb.dataset.i;const inp=document.querySelector(`.pnew[data-i="${i}"]`);
-    const old=parseFloat(data.products[i].price)||0; const nv=old*(1+pct/100); inp.value=nv.toFixed(2); n++;});
-  msg(n?`Wheel ${pct}% ticked ${n} products-kum apply aanadhu. OK → Summary kudunga.`:"Tick products first!");
+  priceTicked.forEach(i=>{const old=parseFloat(data.products[i].price)||0; pendingPrice[i]=+(old*(1+pct/100)).toFixed(2); n++;});
+  renderPrices();
+  msg(n?`Wheel ${pct}% ${n} ticked products-kum apply aanadhu (ella category-um). OK → Summary kudunga.`:"Tick products first!");
 };
 $("priceSummaryBtn").onclick=()=>{
   const rows=[];
-  document.querySelectorAll(".ptick:checked").forEach(cb=>{const i=+cb.dataset.i;const inp=document.querySelector(`.pnew[data-i="${i}"]`);
-    const old=parseFloat(data.products[i].price)||0, nv=parseFloat(inp.value)||0;
+  priceTicked.forEach(i=>{
+    const old=parseFloat(data.products[i].price)||0;
+    const inp=document.querySelector(`.pnew[data-i="${i}"]`);
+    const nv=pendingPrice[i]!==undefined?pendingPrice[i]:(inp?parseFloat(inp.value)||0:old);
     rows.push({i,name:data.products[i].name,old,nv});});
   if(!rows.length){msg("Products tick pannunga!");return;}
   const trs=rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${RUPEE(r.old)}</td><td><b>${RUPEE(r.nv)}</b></td><td>${r.nv>r.old?"+":""}${RUPEE(r.nv-r.old)}</td></tr>`).join("");
   modal(`<h3 style="margin-top:0">💲 Price Summary</h3><table><tr><th>Product</th><th>Previous</th><th>New</th><th>Change</th></tr>${trs}</table>
     <div class="row" style="margin-top:14px"><button id="m_save" class="primary auto">✅ Save</button><button id="m_editp" class="auto">✏️ Edit</button><button id="m_discp" class="danger auto">🗑 Discard</button></div>`);
-  $("m_save").onclick=()=>{rows.forEach(r=>{data.products[r.i].price=r.nv.toFixed(2);});closeModal();localStorage.setItem("gm_draft",JSON.stringify(data));renderPrices();renderList();msg("💲 Prices saved (draft). Publish kudutha website-la reflect aagum.");};
+  $("m_save").onclick=()=>{rows.forEach(r=>{data.products[r.i].price=r.nv.toFixed(2);});closeModal();localStorage.setItem("gm_draft",JSON.stringify(data));priceTicked.clear();renderPrices();renderList();msg("💲 Prices saved (draft). Publish kudutha website-la reflect aagum.");};
   $("m_editp").onclick=closeModal;
-  $("m_discp").onclick=()=>{closeModal();renderPrices();msg("Price changes discard panniten.");};
+  $("m_discp").onclick=()=>{closeModal();Object.keys(pendingPrice).forEach(k=>delete pendingPrice[k]);priceTicked.clear();renderPrices();msg("Price changes discard panniten.");};
 };
 
 /* publish */
