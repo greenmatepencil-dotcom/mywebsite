@@ -16,277 +16,6 @@
   ],
   "products": [
     {
-      "slug": "paper-pencil",
-      "name": "Paper pencil",
-      "category": "pencil",
-      "status": "published",
-      "featured": true,
-      "order": 1,
-      "description": "A strong, wood-free pencil made from industrial waste paper.",
-      "features": [
-        "Made from industrial waste paper",
-        "Round shape",
-        "Size and diameter similar to a regular wooden pencil",
-        "2B graphite",
-        "Colours available",
-        "Customizable with your logo, name or theme"
-      ],
-      "specs": [],
-      "video": "",
-      "tagline": "",
-      "photos": [
-        {
-          "file": "images/products/paper-pencil/paper-pencil-full-shot-01.jpg",
-          "type": "full-shot",
-          "caption": "Paper pencil — full shot"
-        },
-        {
-          "file": "images/products/paper-pencil/paper-pencil-full-shot-02.jpg",
-          "type": "full-shot",
-          "caption": "Paper pencil — photo 2"
-        },
-        {
-          "file": "images/products/paper-pencil/paper-pencil-full-shot-03.jpg",
-          "type": "full-shot",
-          "caption": "Paper pencil — photo 3"
-        }
-      ],
-      "attrs": {
-        "material": "Industrial waste paper",
-        "shape": "Round",
-        "graphite": [
-          "2B"
-        ],
-        "colours": "Yes",
-        "customize": "Yes"
-      },
-      "price": "3.88"
-    },
-    {
-      "slug": "newspaper-pencil",
-      "name": "Newspaper pencil",
-      "category": "pencil",
-      "status": "published",
-      "featured": true,
-      "order": 2,
-      "description": "A pencil rolled from old newspaper or printed waste paper.",
-      "features": [
-        "Made from old newspaper or printed waste paper",
-        "Round shape, 2B graphite",
-        "Size and diameter similar to a regular wooden pencil",
-        "Customizable with your logo, name or theme"
-      ],
-      "specs": [],
-      "video": "",
-      "tagline": "",
-      "photos": [
-        {
-          "file": "images/products/newspaper-pencil/newspaper-pencil-full-shot-01.jpg",
-          "type": "full-shot",
-          "caption": "Newspaper pencil — full shot"
-        }
-      ],
-      "attrs": {
-        "material": "Newspaper / printed waste paper",
-        "shape": "Round",
-        "graphite": [
-          "2B"
-        ],
-        "customize": "Yes"
-      },
-      "price": "3.88"
-    },
-    {
-      "slug": "seed-pencil",
-      "name": "Seed pencil",
-      "category": "pencil",
-      "status": "published",
-      "featured": true,
-      "order": 3,
-      "description": "A paper or newspaper pencil with a seed cover fixed at the back. The seeds are inside the cover.",
-      "features": [
-        "Seed cover fixed at the back, seeds inside",
-        "Available as a paper pencil or newspaper pencil",
-        "Round shape, 2B graphite",
-        "Colours available",
-        "Customizable with your logo, name or theme"
-      ],
-      "specs": [],
-      "video": "",
-      "tagline": "",
-      "photos": [
-        {
-          "file": "images/products/seed-pencil/seed-pencil-full-shot-01.jpg",
-          "type": "full-shot",
-          "caption": "Seed pencil — full shot"
-        },
-        {
-          "file": "images/products/seed-pencil/seed-pencil-full-shot-02.jpg",
-          "type": "full-shot",
-          "caption": "Seed pencil — photo 2"
-        }
-      ],
-      "attrs": {
-        "seed": "Yes",
-        "seedVariety": [],
-        "shape": "Round",
-        "graphite": [
-          "2B"
-        ],
-        "colours": "Yes",
-        "customize": "Yes"
-      },
-      "price": "4.75"
-    },
-    {
-      "slug": "sticker-pencil",
-      "name": "Sticker pencil",
-      "category": "pencil",
-      "status": "published",
-      "featured": true,
-      "order": 4,
-      "description": "Perfect for small occasions, parties and events.",
-      "features": [
-        "Print a multicolour logo, theme or any design on the pencil",
-        "Seed option available",
-        "Round shape, 2B graphite"
-      ],
-      "specs": [],
-      "video": "",
-      "tagline": "",
-      "photos": [
-        {
-          "file": "images/products/sticker-pencil/sticker-pencil-full-shot-01.jpg",
-          "type": "full-shot",
-          "caption": "Sticker pencil — full shot"
-        }
-      ],
-      "attrs": {
-        "seed": "Yes",
-        "seedVariety": [],
-        "shape": "Round",
-        "graphite": [
-          "2B"
-        ]
-      },
-      "price": "5.63"
-    },
-    {
-      "slug": "paper-pen",
-      "name": "Paper pen",
-      "category": "pen",
-      "status": "published",
-      "featured": true,
-      "order": 5,
-      "description": "A pen made with packaging paper. The body and the cap are both paper.",
-      "features": [
-        "Paper body and paper cap",
-        "High quality refill in blue, black or red",
-        "Round shape",
-        "About 90% degradable",
-        "Customizable with your logo, name or theme"
-      ],
-      "specs": [],
-      "video": "",
-      "tagline": "",
-      "photos": [
-        {
-          "file": "images/products/paper-pen/paper-pen-full-shot-01.jpg",
-          "type": "full-shot",
-          "caption": "Paper pen — full shot"
-        }
-      ],
-      "attrs": {
-        "body": "Yes",
-        "ink": [
-          "Blue",
-          "Black",
-          "Red"
-        ],
-        "shape": "Round",
-        "degradable": "About 90% degradable",
-        "customize": "Yes"
-      },
-      "price": "4.88"
-    },
-    {
-      "slug": "seed-paper-pen",
-      "name": "Seed paper pen",
-      "category": "pen",
-      "status": "published",
-      "featured": true,
-      "order": 6,
-      "description": "The same paper pen, with a seed option.",
-      "features": [
-        "Paper body and paper cap, with a seed option",
-        "High quality refill in blue, black or red",
-        "Round shape",
-        "About 90% degradable",
-        "Customizable with your logo, name or theme"
-      ],
-      "specs": [],
-      "video": "",
-      "tagline": "",
-      "photos": [
-        {
-          "file": "images/products/seed-paper-pen/seed-paper-pen-full-shot-01.jpg",
-          "type": "full-shot",
-          "caption": "Seed paper pen — full shot"
-        }
-      ],
-      "attrs": {
-        "body": "Yes",
-        "seed": "Yes",
-        "seedVariety": [],
-        "ink": [
-          "Blue",
-          "Black",
-          "Red"
-        ],
-        "shape": "Round",
-        "degradable": "About 90% degradable",
-        "customize": "Yes"
-      },
-      "price": "5.94"
-    },
-    {
-      "slug": "pencil-packaging-box",
-      "name": "Pencil packaging box",
-      "category": "packaging",
-      "status": "published",
-      "featured": true,
-      "order": 7,
-      "description": "A strong box for packing pencils and pens.",
-      "features": [
-        "260 to 320 GSM",
-        "Recycled grey board",
-        "Single colour or multi colour printing",
-        "Interlock design with no glue pasting, so the box can be used for a long time",
-        "Customizable with your design"
-      ],
-      "specs": [],
-      "video": "",
-      "tagline": "",
-      "photos": [
-        {
-          "file": "images/products/pencil-packaging-box/pencil-packaging-box-full-shot-01.jpg",
-          "type": "full-shot",
-          "caption": "Pencil packaging box — full shot"
-        }
-      ],
-      "attrs": {
-        "gsm": "260 to 320 GSM",
-        "board": "Recycled grey board",
-        "print": [
-          "Single colour",
-          "Multi colour"
-        ],
-        "interlock": "Yes",
-        "customize": "Yes"
-      },
-      "price": "1.50"
-    },
-    {
       "slug": "rolling-machine",
       "name": "Paper Pencil Rolling Machine",
       "category": "machine",
@@ -460,6 +189,291 @@
         "drive": "Heavy Duty Gearbox & Easy Service"
       },
       "price": "58000.00"
+    },
+    {
+      "slug": "pencil-packaging-box",
+      "name": "Pencil packaging box",
+      "category": "packaging",
+      "status": "published",
+      "featured": true,
+      "order": 7,
+      "description": "A strong box for packing pencils and pens.",
+      "features": [
+        "260 to 320 GSM",
+        "Recycled grey board",
+        "Single colour or multi colour printing",
+        "Interlock design with no glue pasting, so the box can be used for a long time",
+        "Customizable with your design"
+      ],
+      "specs": [],
+      "video": "",
+      "tagline": "",
+      "photos": [
+        {
+          "file": "images/products/pencil-packaging-box/pencil-packaging-box-full-shot-01.jpg",
+          "type": "full-shot",
+          "caption": "Pencil packaging box — full shot"
+        }
+      ],
+      "attrs": {
+        "gsm": "260 to 320 GSM",
+        "board": "Recycled grey board",
+        "print": [
+          "Single colour",
+          "Multi colour"
+        ],
+        "interlock": "Yes",
+        "customize": "Yes"
+      },
+      "price": "1.50"
+    },
+    {
+      "slug": "paper-pen",
+      "name": "Paper pen",
+      "category": "pen",
+      "status": "published",
+      "featured": true,
+      "order": 5,
+      "description": "A pen made with packaging paper. The body and the cap are both paper.",
+      "features": [
+        "Paper body and paper cap",
+        "High quality refill in blue, black or red",
+        "Round shape",
+        "About 90% degradable",
+        "Customizable with your logo, name or theme"
+      ],
+      "specs": [],
+      "video": "",
+      "tagline": "",
+      "photos": [
+        {
+          "file": "images/products/paper-pen/paper-pen-full-shot-01.jpg",
+          "type": "full-shot",
+          "caption": "Paper pen — full shot"
+        }
+      ],
+      "attrs": {
+        "body": "Yes",
+        "degradable": "About 90% degradable",
+        "ink": [
+          "Blue",
+          "Black",
+          "Red"
+        ],
+        "shape": "Round",
+        "size": "",
+        "customize": "Yes",
+        "seed": "No",
+        "seedVariety": [],
+        "printArea": "",
+        "artwork": [],
+        "leadTime": "3–10 days",
+        "gst": "",
+        "moq": "",
+        "cartonSize": "",
+        "grossWt": "",
+        "netWt": "",
+        "pcsCarton": "",
+        "cartonType": "",
+        "hsn": ""
+      },
+      "price": "4.88"
+    },
+    {
+      "slug": "seed-paper-pen",
+      "name": "Seed paper pen",
+      "category": "pen",
+      "status": "published",
+      "featured": true,
+      "order": 6,
+      "description": "The same paper pen, with a seed option.",
+      "features": [
+        "Paper body and paper cap, with a seed option",
+        "High quality refill in blue, black or red",
+        "Round shape",
+        "About 90% degradable",
+        "Customizable with your logo, name or theme"
+      ],
+      "specs": [],
+      "video": "",
+      "tagline": "",
+      "photos": [
+        {
+          "file": "images/products/seed-paper-pen/seed-paper-pen-full-shot-01.jpg",
+          "type": "full-shot",
+          "caption": "Seed paper pen — full shot"
+        }
+      ],
+      "attrs": {
+        "body": "Yes",
+        "seed": "Yes",
+        "seedVariety": [],
+        "ink": [
+          "Blue",
+          "Black",
+          "Red"
+        ],
+        "shape": "Round",
+        "degradable": "About 90% degradable",
+        "customize": "Yes"
+      },
+      "price": "5.94"
+    },
+    {
+      "slug": "paper-pencil",
+      "name": "Paper pencil",
+      "category": "pencil",
+      "status": "published",
+      "featured": true,
+      "order": 1,
+      "description": "A strong, wood-free pencil made from industrial waste paper.",
+      "features": [
+        "Made from industrial waste paper",
+        "Round shape",
+        "Size and diameter similar to a regular wooden pencil",
+        "2B graphite",
+        "Colours available",
+        "Customizable with your logo, name or theme"
+      ],
+      "specs": [],
+      "video": "",
+      "tagline": "",
+      "photos": [
+        {
+          "file": "images/products/paper-pencil/paper-pencil-full-shot-01.jpg",
+          "type": "full-shot",
+          "caption": "Paper pencil — full shot"
+        },
+        {
+          "file": "images/products/paper-pencil/paper-pencil-full-shot-02.jpg",
+          "type": "full-shot",
+          "caption": "Paper pencil — photo 2"
+        },
+        {
+          "file": "images/products/paper-pencil/paper-pencil-full-shot-03.jpg",
+          "type": "full-shot",
+          "caption": "Paper pencil — photo 3"
+        }
+      ],
+      "attrs": {
+        "material": "Industrial waste paper",
+        "shape": "Round",
+        "graphite": [
+          "2B"
+        ],
+        "colours": "Yes",
+        "customize": "Yes"
+      },
+      "price": "3.88"
+    },
+    {
+      "slug": "newspaper-pencil",
+      "name": "Newspaper pencil",
+      "category": "pencil",
+      "status": "published",
+      "featured": true,
+      "order": 2,
+      "description": "A pencil rolled from old newspaper or printed waste paper.",
+      "features": [
+        "Made from old newspaper or printed waste paper",
+        "Round shape, 2B graphite",
+        "Size and diameter similar to a regular wooden pencil",
+        "Customizable with your logo, name or theme"
+      ],
+      "specs": [],
+      "video": "",
+      "tagline": "",
+      "photos": [
+        {
+          "file": "images/products/newspaper-pencil/newspaper-pencil-full-shot-01.jpg",
+          "type": "full-shot",
+          "caption": "Newspaper pencil — full shot"
+        }
+      ],
+      "attrs": {
+        "material": "Newspaper / printed waste paper",
+        "shape": "Round",
+        "graphite": [
+          "2B"
+        ],
+        "customize": "Yes"
+      },
+      "price": "3.88"
+    },
+    {
+      "slug": "seed-pencil",
+      "name": "Seed pencil",
+      "category": "pencil",
+      "status": "published",
+      "featured": true,
+      "order": 3,
+      "description": "A paper or newspaper pencil with a seed cover fixed at the back. The seeds are inside the cover.",
+      "features": [
+        "Seed cover fixed at the back, seeds inside",
+        "Available as a paper pencil or newspaper pencil",
+        "Round shape, 2B graphite",
+        "Colours available",
+        "Customizable with your logo, name or theme"
+      ],
+      "specs": [],
+      "video": "",
+      "tagline": "",
+      "photos": [
+        {
+          "file": "images/products/seed-pencil/seed-pencil-full-shot-01.jpg",
+          "type": "full-shot",
+          "caption": "Seed pencil — full shot"
+        },
+        {
+          "file": "images/products/seed-pencil/seed-pencil-full-shot-02.jpg",
+          "type": "full-shot",
+          "caption": "Seed pencil — photo 2"
+        }
+      ],
+      "attrs": {
+        "seed": "Yes",
+        "seedVariety": [],
+        "shape": "Round",
+        "graphite": [
+          "2B"
+        ],
+        "colours": "Yes",
+        "customize": "Yes"
+      },
+      "price": "4.75"
+    },
+    {
+      "slug": "sticker-pencil",
+      "name": "Sticker pencil",
+      "category": "pencil",
+      "status": "published",
+      "featured": true,
+      "order": 4,
+      "description": "Perfect for small occasions, parties and events.",
+      "features": [
+        "Print a multicolour logo, theme or any design on the pencil",
+        "Seed option available",
+        "Round shape, 2B graphite"
+      ],
+      "specs": [],
+      "video": "",
+      "tagline": "",
+      "photos": [
+        {
+          "file": "images/products/sticker-pencil/sticker-pencil-full-shot-01.jpg",
+          "type": "full-shot",
+          "caption": "Sticker pencil — full shot"
+        }
+      ],
+      "attrs": {
+        "seed": "Yes",
+        "seedVariety": [],
+        "shape": "Round",
+        "graphite": [
+          "2B"
+        ]
+      },
+      "price": "5.63"
     }
   ]
 }
