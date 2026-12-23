@@ -1,0 +1,29 @@
+name: Build site & catalog
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/products.json"
+      - "images/products/**"
+      - "images/machinery/**"
+      - "tools/build.py"
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install reportlab qrcode pillow
+      - run: python3 tools/build.py
+      - name: Commit generated site + catalog
+        run: |
+          git config user.name "greenmate-bot"
+          git config user.email "bot@greenmatepencil.in"
+          git add -A products.html machinery.html index.html seed-pencils.html custom-logo-pencils.html paper-pencil-machine-guide.html export.html penandpencil.pdf
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "bot: regenerate site & catalog [skip ci]"
+          git push
