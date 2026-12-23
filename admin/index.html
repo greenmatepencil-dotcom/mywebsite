@@ -47,6 +47,8 @@ svg.ic{width:15px;height:15px;vertical-align:-2px;fill:currentColor}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border-radius:999px;padding:7px 13px;border:2px solid #16a34a;color:#14532d;background:#fff;font-weight:700;cursor:pointer}
 .chip.on{background:linear-gradient(135deg,#16a34a,#059669);color:#fff}
+.seed-disabled{opacity:.4;pointer-events:none}
+.seedbox{border:1.5px dashed #16a34a;border-radius:14px;padding:12px;margin:10px 0;background:#f0fdf4}
 .phrow{display:flex;gap:10px;align-items:center;border:1px solid #e0eadf;border-radius:12px;padding:8px;margin:6px 0;background:#fff}
 .phrow img{width:72px;height:54px;object-fit:cover;border-radius:8px}
 .modal{position:fixed;inset:0;background:rgba(10,30,15,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:14px}
@@ -146,13 +148,57 @@ const ghAbs=(u,o)=>ghDo((o&&o.method)||"GET",u,o&&o.body?JSON.parse(o.body):null
 const b64e=s=>btoa(unescape(encodeURIComponent(s))), b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,""))));
 function bufB64(buf){let s="";const b=new Uint8Array(buf);for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s);}
 
+const YESNO=["Yes","No"];
+const SEED_VARIETIES=["Chilli","Tomato","Brinjal","Tulsi"];
 const SCHEMA={
- pencil:[{k:"customize",l:"Customize option",t:"text"},{k:"moq",l:"MOQ",t:"text"},{k:"graphite",l:"Graphite",t:"chips",o:["HB","2B","4B","3B"]},{k:"seed",l:"Seed variety",t:"chips",o:["No seed","Seed capsule","Seed paper"]},{k:"size",l:"Size",t:"text"},{k:"colours",l:"Colours",t:"text"}],
- pen:[{k:"ink",l:"Ink colour",t:"chips",o:["Blue","Black","Red"]},{k:"seed",l:"Seed variety",t:"chips",o:["No seed","Seed capsule","Seed paper"]},{k:"customize",l:"Customize option",t:"text"},{k:"moq",l:"MOQ",t:"text"},{k:"refill",l:"Refill type",t:"text"},{k:"size",l:"Size",t:"text"}],
- machine:[{k:"motorHp",l:"Motor HP",t:"text"},{k:"power",l:"Power input / Voltage",t:"text"},{k:"speed",l:"Speed",t:"text"},{k:"automation",l:"Semi / Full auto",t:"select",o:["Semi-Auto","Full-Auto","Manual"]},{k:"size",l:"Machine size",t:"text"},{k:"drive",l:"Drive / Maintenance",t:"text"}],
- packaging:[{k:"gsm",l:"GSM",t:"text"},{k:"board",l:"Board type",t:"text"},{k:"print",l:"Print type",t:"chips",o:["Single colour","Multi colour","No print"]},{k:"customize",l:"Customize design",t:"text"},{k:"moq",l:"MOQ",t:"text"}],
+ pencil:[
+  {k:"material",l:"Base material",t:"select",o:["Industrial waste paper","Newspaper / printed waste paper"],def:"Industrial waste paper"},
+  {k:"shape",l:"Shape",t:"select",o:["Round"],def:"Round"},
+  {k:"size",l:"Size & diameter",t:"text",def:"Similar to regular wooden pencil"},
+  {k:"graphite",l:"Graphite",t:"chips",o:["HB","2B","3B","4B"],def:["2B"]},
+  {k:"colours",l:"Colours available",t:"text",def:"Yes"},
+  {k:"customize",l:"Customize (logo/name/theme)",t:"select",o:YESNO,def:"Yes"},
+  {k:"seedblock",l:"Seed",t:"seedblock"},
+  {k:"moq",l:"MOQ",t:"text"}],
+ pen:[
+  {k:"body",l:"Paper body & cap",t:"select",o:YESNO,def:"Yes"},
+  {k:"degradable",l:"Degradable",t:"select",o:["About 90% degradable"],def:"About 90% degradable"},
+  {k:"ink",l:"Ink / Refill colour",t:"chips",o:["Blue","Black","Red"],def:["Blue","Black","Red"]},
+  {k:"shape",l:"Shape",t:"select",o:["Round"],def:"Round"},
+  {k:"size",l:"Size",t:"text"},
+  {k:"customize",l:"Customize (logo/name/theme)",t:"select",o:YESNO,def:"Yes"},
+  {k:"seedblock",l:"Seed",t:"seedblock"},
+  {k:"moq",l:"MOQ",t:"text"}],
+ machine:[
+  {k:"motorHp",l:"Motor HP",t:"text"},
+  {k:"power",l:"Power input / Voltage",t:"text",def:"220V (1 Phase)"},
+  {k:"speed",l:"Speed",t:"text"},
+  {k:"automation",l:"Semi / Full auto",t:"select",o:["Semi-Auto","Full-Auto","Manual"]},
+  {k:"size",l:"Machine size (LxWxH)",t:"text"},
+  {k:"drive",l:"Drive / Maintenance",t:"text"}],
+ packaging:[
+  {k:"gsm",l:"GSM",t:"text",def:"260 to 320 GSM"},
+  {k:"board",l:"Board type",t:"select",o:["Recycled grey board"],def:"Recycled grey board"},
+  {k:"print",l:"Print type",t:"chips",o:["Single colour","Multi colour"],def:["Single colour","Multi colour"]},
+  {k:"interlock",l:"Interlock (no glue)",t:"select",o:YESNO,def:"Yes"},
+  {k:"customize",l:"Customize design",t:"select",o:YESNO,def:"Yes"},
+  {k:"moq",l:"MOQ",t:"text"}],
  notebooks:[]
 };
+function seedBlockHTML(p){
+  const on=p.attrs?.seed==="Yes"||(Array.isArray(p.attrs?.seedVariety)&&p.attrs.seedVariety.length);
+  const vars=p.attrs?.seedVariety||[];
+  const all=[...SEED_VARIETIES,...vars.filter(v=>!SEED_VARIETIES.includes(v))];
+  return `<div class="field"><label>🌱 Seed — tick panna mattum variety enable aagum</label>
+  <div class="seedbox">
+    <button type="button" class="chip ${on?"on":""}" id="seedToggle">🌱 Seed</button>
+    <div id="seedVarBox" class="${on?"":"seed-disabled"}" style="margin-top:10px">
+      <label>Seed variety</label>
+      <div class="chips" id="a_seedVariety">${all.map(v=>`<button type="button" class="chip ${vars.includes(v)?"on":""}" data-chip="${esc(v)}">${esc(v)}</button>`).join("")}</div>
+      <div class="row" style="margin-top:8px"><input id="seedOther" placeholder="Other seed name (e.g. Marigold)"><button type="button" id="seedAdd" class="primary auto">＋ Add seed</button></div>
+    </div>
+  </div></div>`;
+}
 const SUBTABS=[["pencil","✏️ Pencil","#16a34a"],["pen","🖊️ Pen","#f59e0b"],["machine","⚙️ Machine","#0ea5e9"],["packaging","📦 Packaging","#8b5cf6"],["notebooks","📓 Notebooks","#ec4899"]];
 function renderSubtabs(){
   $("subtabs").innerHTML=SUBTABS.map(([k,l,c])=>`<button class="stab ${subtab===k?"on":""}" data-sub="${k}" style="${subtab===k?`background:${c};border-color:${c}`:""}">${l}</button>`).join("");
@@ -235,6 +281,13 @@ function pairRow(label,oldVal,newId,newVal,type,opts){
 function collectAttrs(p){
   const out={};
   (SCHEMA[p.category]||[]).forEach(f=>{
+    if(f.t==="seedblock"){
+      const tg=document.getElementById("seedToggle"); const on=tg&&tg.classList.contains("on");
+      out.seed=on?"Yes":"No";
+      const el=document.getElementById("a_seedVariety");
+      out.seedVariety=on&&el?[...el.querySelectorAll(".chip.on")].map(c=>c.dataset.chip):[];
+      return;
+    }
     const id="a_"+f.k;
     if(f.t==="chips"){const el=document.getElementById(id);out[f.k]=el?[...el.querySelectorAll(".chip.on")].map(c=>c.dataset.chip):[];}
     else {const el=document.getElementById(id);out[f.k]=el?el.value.trim():"";}
@@ -256,9 +309,11 @@ function editorHTML(p){
   ${p.category==="machine"?`<div class="field"><label>Machine specs (Label: Value per line)</label><textarea id="e_specs" rows="4">${esc((p.specs||[]).map(s=>s.label+": "+s.value).join("\n"))}</textarea></div>
   <div class="pair"><label>Tagline</label><input value="${esc(p.tagline||"—")}" readonly><span class="arrow">→</span><input id="e_tag" value="${esc(p.tagline||"")}"></div>
   <div class="pair"><label>YouTube video ID</label><input value="${esc(p.video||"—")}" readonly><span class="arrow">→</span><input id="e_video" value="${esc(p.video||"")}"></div>`:""}
-  ${sch.length?`<h4 style="margin:18px 0 4px">📋 ${esc(p.category)} attributes <span class="muted">(website specs)</span></h4>`+sch.map(f=>{
-      const old=Array.isArray(p.attrs?.[f.k])?(p.attrs[f.k].join(", ")):(p.attrs?.[f.k]||"");
-      return pairRow(f.l,old,"a_"+f.k,p.attrs?.[f.k]||"",f.t,f.o);
+  ${sch.length?`<h4 style="margin:18px 0 4px">📋 ${esc(p.category)} attributes <span class="muted">(website specs — suitable control)</span></h4>`+sch.map(f=>{
+      if(f.t==="seedblock")return seedBlockHTML(p);
+      const cur=(p.attrs&&p.attrs[f.k]!==undefined)?p.attrs[f.k]:(f.def??"");
+      const old=Array.isArray(p.attrs?.[f.k])?(p.attrs[f.k].join(", ")):(p.attrs?.[f.k]??(f.def??""));
+      return pairRow(f.l,old,"a_"+f.k,cur,f.t,f.o);
     }).join(""):""}
   <h4 style="margin:18px 0 4px">🖼️ Photos</h4>
   <div class="row"><label style="flex:0 0 auto;align-self:center">Photo type:</label><select id="e_ptype" class="auto">${(data.photoTypes||["full-shot","close-up","in-use","packing","bulk"]).map(t=>`<option>${t}</option>`).join("")}</select>
@@ -283,6 +338,11 @@ function applyEditor(p){
 function bindEditor(){
   const p=data.products[cur];
   document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>c.classList.toggle("on"));
+  const st=$("seedToggle");
+  if(st)st.onclick=()=>{st.classList.toggle("on");$("seedVarBox").classList.toggle("seed-disabled",!st.classList.contains("on"));};
+  const sa=$("seedAdd");
+  if(sa)sa.onclick=()=>{const v=$("seedOther").value.trim();if(!v)return;const b=document.createElement("button");b.type="button";b.className="chip on";b.dataset.chip=v;b.textContent=v;b.onclick=()=>b.classList.toggle("on");$("a_seedVariety").appendChild(b);$("seedOther").value="";};
+  $("e_cat").onchange=e=>{p.attrs=collectAttrs(p);p.name=$("e_name").value;p.slug=slug($("e_slug").value||p.name);p.description=$("e_desc").value;p.features=$("e_featlist").value.split("\n").map(s=>s.trim()).filter(Boolean);p.category=e.target.value;subtab=p.category==="notebooks"?"notebooks":p.category;renderSubtabs();$("editor").innerHTML=editorHTML(p);bindEditor();};
   $("e_files").addEventListener("change",async e=>{await addPhotos(p,[...e.target.files],$("e_ptype").value);msg("Photos add aanadhu — Save pannunga.");$("editor").innerHTML=editorHTML(p);bindEditor();});
   $("e_photos").addEventListener("click",async e=>{
     const b=e.target.closest("button[data-ph]"); if(!b)return; const i=+b.dataset.i, a=b.dataset.ph;
@@ -296,7 +356,9 @@ function bindEditor(){
     const snap=applyEditor(p);
     const diffs=[];
     if(snap.oldName!==p.name)diffs.push("Name: "+snap.oldName+" → "+p.name);
-    (SCHEMA[p.category]||[]).forEach(f=>{const nv=Array.isArray(p.attrs[f.k])?p.attrs[f.k].join(", "):p.attrs[f.k];const ov=Array.isArray(snap.oldAttrs[f.k])?snap.oldAttrs[f.k].join(", "):(snap.oldAttrs[f.k]||"");if(nv!==ov)diffs.push(f.l+": "+(ov||"—")+" → "+(nv||"—"));});
+    (SCHEMA[p.category]||[]).forEach(f=>{
+      if(f.t==="seedblock"){const nv=p.attrs.seed==="Yes"?("Yes — "+(p.attrs.seedVariety||[]).join(", ")): "No";const ov=snap.oldAttrs.seed==="Yes"?("Yes — "+(snap.oldAttrs.seedVariety||[]).join(", ")):"No";if(nv!==ov)diffs.push("Seed: "+ov+" → "+nv);return;}
+      const nv=Array.isArray(p.attrs[f.k])?p.attrs[f.k].join(", "):p.attrs[f.k];const ov=Array.isArray(snap.oldAttrs[f.k])?snap.oldAttrs[f.k].join(", "):(snap.oldAttrs[f.k]||"");if(nv!==ov)diffs.push(f.l+": "+(ov||"—")+" → "+(nv||"—"));});
     modal(`<h3 style="margin-top:0">📋 Summary — ${esc(p.name)}</h3>
       <table><tr><td>Slug</td><td><b>${esc(p.slug)}</b></td></tr><tr><td>Category</td><td>${esc(p.category)}</td></tr>
       <tr><td>Status</td><td>${esc(p.status)}</td></tr><tr><td>Featured</td><td>${p.featured?"Yes ⭐":"No"}</td></tr>
