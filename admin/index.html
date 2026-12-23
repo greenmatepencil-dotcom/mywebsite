@@ -162,7 +162,9 @@ let publishedSnap={}, editorOrig=null, autosaveTimer=null;
 let subtab="pencil", priceSel=0;
 const RUPEE=n=>"₹"+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
 (function(){const m=location.hash.match(/tok=([^&]+)/);if(m){localStorage.setItem("gm_tok",decodeURIComponent(m[1]));token=decodeURIComponent(m[1]);history.replaceState(null,"",location.pathname);}})();
-if(window.GMNative){document.getElementById("tokWrap").style.display="none";document.getElementById("loginBox").style.display="none";}
+const nativeHasToken=!!(window.GMNative&&GMNative.hasToken&&GMNative.hasToken());
+if(nativeHasToken){document.getElementById("tokWrap").style.display="none";document.getElementById("loginBox").style.display="none";}
+else if(window.GMNative){document.getElementById("loginBox").classList.remove("hide");}
 const $=id=>document.getElementById(id);
 window.addEventListener("error",e=>{try{msg("JS Error: "+e.message);}catch(_){}});
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"item";
@@ -276,7 +278,11 @@ $("subtabs").addEventListener("click",e=>{const b=e.target.closest("[data-sub]")
 
 async function load(){
   try{
-    if(!token && !window.GMNative){ $("loginBox").classList.remove("hide"); return; }
+    if(window.GMNative&&GMNative.setToken){
+      const typ=($("tok").value||"").replace(/\s+/g,"");
+      if(typ)GMNative.setToken(typ);
+    }
+    if(!token && !nativeHasToken && !(window.GMNative&&GMNative.hasToken&&GMNative.hasToken())){ $("loginBox").classList.remove("hide"); return; }
     $("app").classList.remove("hide");
     $("loadBox").classList.remove("hide"); $("loadText").textContent="Loading products…";
     $("loginBox").classList.add("hide");
@@ -300,7 +306,7 @@ async function loadInner(){
   publishedSnap={}; data.products.forEach(p=>publishedSnap[p.slug]=JSON.stringify(p));
   if(draft){try{data=JSON.parse(draft);msg("Local draft load aanadhu. Publish kudutha live aagum.");}catch(e){}}
   localStorage.setItem("gm_cache",JSON.stringify({data,sha,ts:Date.now()}));
-  $("who").textContent="● Connected"; $("loginBox").classList.add("hide"); $("app").classList.remove("hide"); $("tokWrap").style.display=window.GMNative?"none":"";
+  $("who").textContent="● Connected"; $("loginBox").classList.add("hide"); $("app").classList.remove("hide"); $("tokWrap").style.display=(window.GMNative&&GMNative.hasToken&&GMNative.hasToken())?"none":"";
   renderSubtabs(); renderList(); renderPrices(); applyRoute();
 }
 function firstPhoto(p){return (p.photos&&p.photos[0]&&p.photos[0].file)||"";}
@@ -775,5 +781,6 @@ async function pollStatus(){
   }
   msg("Workflow status theriyala — 2 mins-la live check pannunga.");
 }
-if(token){$("tok").value=token;load();}
+if(token){$("tok").value=token;}
+if(token||nativeHasToken)load();
 </script></body></html>
