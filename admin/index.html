@@ -197,7 +197,10 @@ const SCHEMA={
   {k:"artwork",l:"Artwork format",t:"chips",o:["CDR","PDF","AI","PNG"]},
   {k:"leadTime",l:"Lead time",t:"text",def:"3–10 days"},
   {k:"gst",l:"GST note",t:"text",def:"Pencils: no GST. Packaging/courier extra."},
-  {k:"moq",l:"MOQ",t:"text"},...LOGISTICS],
+  {k:"moq",l:"MOQ",t:"text"},
+  {k:"pricePlain",l:"Plain price",t:"text"},{k:"seedPrice",l:"Seed option price",t:"text"},
+  {k:"length",l:"Length",t:"text"},{k:"stickerSize",l:"Sticker / print size",t:"text"},
+  {k:"bulkSlabs",l:"Bulk discount slabs",t:"text"},{k:"courier",l:"Courier charges",t:"text"},...LOGISTICS],
  pen:[
   {k:"body",l:"Paper body & cap",t:"select",o:YESNO,def:"Yes"},
   {k:"degradable",l:"Degradable",t:"select",o:["About 90% degradable"],def:"About 90% degradable"},
@@ -210,7 +213,11 @@ const SCHEMA={
   {k:"artwork",l:"Artwork format",t:"chips",o:["CDR","PDF","AI","PNG"]},
   {k:"leadTime",l:"Lead time",t:"text",def:"3–10 days"},
   {k:"gst",l:"GST note",t:"text"},
-  {k:"moq",l:"MOQ",t:"text"},...LOGISTICS],
+  {k:"moq",l:"MOQ",t:"text"},
+  {k:"refillTip",l:"Refill tip",t:"text"},{k:"length",l:"Length",t:"text"},{k:"thickness",l:"Thickness",t:"text"},
+  {k:"paperGsm",l:"Paper GSM",t:"text"},
+  {k:"pricePlain",l:"Plain price",t:"text"},{k:"priceLogo",l:"Logo print price",t:"text"},{k:"seedPrice",l:"Seed option price",t:"text"},
+  {k:"bulkSlabs",l:"Bulk discount slabs",t:"text"},{k:"courier",l:"Courier charges",t:"text"},...LOGISTICS],
  machine:[
   {k:"motorHp",l:"Motor HP",t:"text"},
   {k:"power",l:"Power input / Voltage",t:"text",def:"220V (1 Phase)"},
@@ -219,7 +226,8 @@ const SCHEMA={
   {k:"size",l:"Machine size (LxWxH)",t:"text"},
   {k:"drive",l:"Drive / Maintenance",t:"text"},
   {k:"warranty",l:"Warranty / Support",t:"text"},
-  {k:"spares",l:"Spare parts",t:"text"},...LOGISTICS],
+  {k:"spares",l:"Spare parts",t:"text"},
+  {k:"operators",l:"Operators required",t:"text"},{k:"capacity",l:"Production capacity",t:"text"},...LOGISTICS],
  packaging:[
   {k:"gsm",l:"GSM",t:"text",def:"260 to 320 GSM"},
   {k:"board",l:"Board type",t:"select",o:["Recycled grey board"],def:"Recycled grey board"},
@@ -229,7 +237,8 @@ const SCHEMA={
   {k:"boxSizes",l:"Box sizes available",t:"text",def:"10-pencil & 10-seed-pencil boxes"},
   {k:"leadTime",l:"Lead time",t:"text",def:"3–10 days"},
   {k:"gst",l:"GST note",t:"text"},
-  {k:"moq",l:"MOQ",t:"text"},...LOGISTICS],
+  {k:"moq",l:"MOQ",t:"text"},
+  {k:"pricePlain",l:"Plain price",t:"text"},{k:"bulkSlabs",l:"Bulk discount slabs",t:"text"},{k:"courier",l:"Courier charges",t:"text"},...LOGISTICS],
  notebooks:[]
 };
 function seedBlockHTML(p){
