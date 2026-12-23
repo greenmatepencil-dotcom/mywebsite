@@ -10,6 +10,8 @@ header h1{font-size:18px;margin:0}
 main{max-width:1120px;margin:0 auto;padding:14px}
 button{cursor:pointer;border:1px solid #14532d;background:#fff;color:#14532d;border-radius:999px;padding:8px 14px;font-weight:700;box-shadow:0 2px 0 rgba(20,83,45,.22);font-size:14px}
 button:active{transform:translateY(1px)}
+.hbtn{width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;color:#14532d}
+.hbtn .ic{width:19px;height:19px}
 button.primary{background:linear-gradient(135deg,#16a34a,#059669);color:#fff;border-color:#059669}
 button.pop{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;border-color:#f59e0b}
 button.danger{background:#fff;color:#dc2626;border-color:#fca5a5}
@@ -83,8 +85,9 @@ details.sec .secbody{padding:4px 16px 16px}
 </style></head><body>
 <header><img src="../images/LOGO%20greenmate.png" alt="GreenMate" style="height:32px;width:auto;border-radius:8px;background:#fff;padding:2px"><h1>GreenMate Admin</h1><span id="who" style="color:#bbf7d0;font-size:13px"></span><span style="flex:1"></span>
 <span id="tokWrap"><input id="tok" type="password" placeholder="GitHub token" style="max-width:300px"><button id="loginBtn">Login</button></span>
-<button id="refreshBtn" title="Refresh" aria-label="Refresh"><svg class="ic" viewBox="0 0 24 24"><path d="M17.65 6.35A8 8 0 1 0 19.73 14h-2.08A6 6 0 1 1 12 6a5.94 5.94 0 0 1 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button>
-<button id="logoutBtn" class="hide">Logout</button></header>
+<button id="exportBtn" class="hbtn" title="CSV export" aria-label="CSV export"><svg class="ic" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg></button>
+<button id="importBtn" class="hbtn" title="CSV import" aria-label="CSV import"><svg class="ic" viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4v6zM5 18h14v2H5v-2z"/></svg></button>
+<input id="importFile" type="file" accept=".csv,text/csv" class="hide"></header>
 <main>
 <div id="loginBox" class="card">
 <h3>Login</h3><p class="muted">GitHub fine-grained token: repo <b>greenmatepencil-dotcom/mywebsite</b>, Contents Read+Write.</p>
@@ -99,14 +102,14 @@ details.sec .secbody{padding:4px 16px 16px}
   </div>
   <div class="actionrow">
     <button id="tabPrice" class="tab2"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12V4a2 2 0 0 1 2-2h8l10 10-10 10L2 12zm5-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg> Price Fix</button>
-    <button id="historyBtn" class="tab2"><svg class="ic" viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l4 4 4-4H6a7 7 0 1 1 7 7c-1.9 0-3.6-.8-4.9-2l-1.4 1.4A9 9 0 1 0 13 3zm-1 5v5l4.2 2.5.8-1.3-3.5-2.1V8H12z"/></svg> History</button>
     <span style="flex:1"></span>
+    <button id="historyBtn" class="tab2"><svg class="ic" viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l4 4 4-4H6a7 7 0 1 1 7 7c-1.9 0-3.6-.8-4.9-2l-1.4 1.4A9 9 0 1 0 13 3zm-1 5v5l4.2 2.5.8-1.3-3.5-2.1V8H12z"/></svg> History</button>
     <button id="publishBtn" class="pop"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2s5 3 5 10l2 2v3l-4-1-3 4-3-4-4 1v-3l2-2C7 5 12 2 12 2zm0 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg> Publish</button>
   </div>
 
   <section id="paneProducts">
     <div class="subtabs" id="subtabs"></div>
-    <div class="searchrow"><input id="search" placeholder="Search product..."><button id="addBtn" class="primary">+ Add product</button><button id="exportBtn" title="Download CSV backup">⬇ CSV</button><button id="importBtn" title="Import CSV">⬆ CSV</button><input id="importFile" type="file" accept=".csv,text/csv" class="hide"></div>
+    <div class="searchrow"><input id="search" placeholder="Search product..."><button id="addBtn" class="primary">+ Add product</button></div>
     <div id="notebooksBox" class="card hide" style="text-align:center;padding:36px">
       <div style="font-size:34px">📓</div><h3>Notebooks — Coming Soon</h3><p class="muted">Options later add pannuvom. Pencil / Pen / Machine / Packaging use pannunga.</p>
     </div>
@@ -148,7 +151,7 @@ let publishedSnap={}, editorOrig=null, autosaveTimer=null;
 let subtab="pencil", priceSel=0;
 const RUPEE=n=>"₹"+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
 (function(){const m=location.hash.match(/tok=([^&]+)/);if(m){localStorage.setItem("gm_tok",decodeURIComponent(m[1]));token=decodeURIComponent(m[1]);history.replaceState(null,"",location.pathname);}})();
-if(window.GMNative){document.getElementById("tokWrap").style.display="none";document.getElementById("loginBox").style.display="none";document.getElementById("logoutBtn").textContent="Exit";}
+if(window.GMNative){document.getElementById("tokWrap").style.display="none";document.getElementById("loginBox").style.display="none";}
 const $=id=>document.getElementById(id);
 window.addEventListener("error",e=>{try{msg("JS Error: "+e.message);}catch(_){}});
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"item";
@@ -277,7 +280,7 @@ async function loadInner(){
   publishedSnap={}; data.products.forEach(p=>publishedSnap[p.slug]=JSON.stringify(p));
   if(draft){try{data=JSON.parse(draft);msg("Local draft load aanadhu. Publish kudutha live aagum.");}catch(e){}}
   localStorage.setItem("gm_cache",JSON.stringify({data,sha,ts:Date.now()}));
-  $("who").textContent="● Connected"; $("loginBox").classList.add("hide"); $("app").classList.remove("hide"); $("logoutBtn").classList.remove("hide"); $("tokWrap").style.display=window.GMNative?"none":"";
+  $("who").textContent="● Connected"; $("loginBox").classList.add("hide"); $("app").classList.remove("hide"); $("tokWrap").style.display=window.GMNative?"none":"";
   renderSubtabs(); renderList(); renderPrices(); applyRoute();
 }
 function firstPhoto(p){return (p.photos&&p.photos[0]&&p.photos[0].file)||"";}
@@ -544,8 +547,13 @@ $("list").addEventListener("click",e=>{
 $("addBtn").onclick=()=>{data.products.push({slug:"new-product",name:"New product",category:subtab==="notebooks"?"pencil":subtab,status:"draft",featured:false,order:99,description:"",features:[],specs:[],video:"",tagline:"",photos:[],attrs:{},price:""});renderList();openEditor(data.products.length-1);};
 $("search").oninput=renderList;
 $("loginBtn").onclick=load; $("login2").onclick=load;
-function refreshApp(){ location.href=location.pathname+"?r="+Date.now(); }
-$("refreshBtn").onclick=refreshApp;
+function refreshApp(){
+  const t=document.createElement("div");
+  t.textContent="Refreshing…";
+  t.style.cssText="position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#14532d;color:#fff;padding:8px 18px;border-radius:999px;z-index:99;font-weight:700";
+  document.body.appendChild(t);
+  setTimeout(()=>{ location.href=location.pathname+"?r="+Date.now(); },350);
+}
 // pull-to-refresh (scroll top-la irundhu keela drag)
 let _ptY=null;
 document.addEventListener("touchstart",e=>{ if(window.scrollY<=0) _ptY=e.touches[0].clientY; },{passive:true});
@@ -605,10 +613,7 @@ $("historyBtn").onclick=async()=>{
 /* Offline retry */
 let retryPublish=false;
 window.addEventListener("online",()=>{ if(retryPublish){ retryPublish=false; msg("Online! Publish retry panren…"); $("publishBtn").click(); } });
-$("logoutBtn").onclick=()=>{
-  if(window.GMNative&&GMNative.exitApp){GMNative.exitApp();return;}
-  localStorage.removeItem("gm_tok");localStorage.removeItem("gm_draft");location.reload();
-};
+
 
 /* tabs + anchor routing (#products/pencil, #price) */
 function showProducts(){ $("tabPrice").classList.remove("on2"); $("paneProducts").classList.remove("hide"); $("panePrice").classList.add("hide"); }
