@@ -179,7 +179,12 @@ async function ghDo(method,url,body){
     let hint=r.status===401?"Token thappu / expire. Pudhu token create pannunga.":r.status===403?"Permission illa. Contents: Read+Write, repo=mywebsite venum.":r.status===404?"Repo/file kedayaadhu.":"";
     throw new Error("GitHub "+r.status+" "+hint+" "+(r.body||"").slice(0,200));
   }
-  const resp=await fetch(url,{method,body:body?JSON.stringify(body):undefined,headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json"}});
+  let resp,lastErr=null;
+  for(let attempt=0;attempt<3;attempt++){
+    try{ resp=await fetch(url,{method,mode:"cors",credentials:"omit",body:body?JSON.stringify(body):undefined,headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json"}}); lastErr=null; break; }
+    catch(e){ lastErr=e; if(attempt<2)await new Promise(r=>setTimeout(r,800*(attempt+1))); }
+  }
+  if(lastErr)throw lastErr;
   if(!resp.ok){let hint=resp.status===401?"Token thappu / expire. Pudhu token create pannunga.":resp.status===403?"Permission illa. Contents: Read+Write, repo=mywebsite venum.":resp.status===404?"Repo/file kedayaadhu.":"";throw new Error("GitHub "+resp.status+" "+hint+" "+(await resp.text()).slice(0,200));}
   return resp.json();
 }
@@ -294,6 +299,11 @@ async function load(){
   }catch(e){
     $("loadText").textContent="Load fail";
     msg("❌ Login fail: "+e.message);
+    if(/NetworkError|Failed to fetch/i.test(String(e.message||""))){
+      const hasCache=!!localStorage.getItem("gm_cache")&&!!data;
+      msg("❌ Network fail (api.github.com reach aagala). "+(hasCache?"Cached products kaatren — Retry panni fresh load pannunga.":"Chrome browser-la try pannunga, illa Firefox Tracking Protection OFF pannunga."));
+      if(hasCache){$("loadBox").classList.add("hide");}
+    }
     if(/401|403/.test(String(e.message))){
       $("loginBox").classList.remove("hide"); $("loginBox").style.display="";
       $("tokWrap").style.display="";
@@ -311,7 +321,12 @@ async function loadInner(){
   const r=await gh(DATA+"?ref="+BRANCH+"&t="+Date.now()); sha=r.sha; data=JSON.parse(b64d(r.content));
   data.products.forEach(p=>{if(p.price==null)p.price="";p.attrs=p.attrs||{};});
   publishedSnap={}; data.products.forEach(p=>publishedSnap[p.slug]=JSON.stringify(p));
-  if(draft){try{data=JSON.parse(draft);msg("Local draft load aanadhu. Publish kudutha live aagum.");}catch(e){}}
+  if(draft){try{
+    const freshBySlug={}; data.products.forEach(p=>freshBySlug[p.slug]=p);
+    const dData=JSON.parse(draft);
+    dData.products.forEach(dp=>{const f=freshBySlug[dp.slug];if(f){if(!dp.seoTitle&&f.seoTitle)dp.seoTitle=f.seoTitle;if(!dp.seoDesc&&f.seoDesc)dp.seoDesc=f.seoDesc;dp.attrs=dp.attrs||{};Object.entries(f.attrs||{}).forEach(([k,v])=>{if(!(k in dp.attrs))dp.attrs[k]=v;});dp.attrLabels=f.attrLabels||dp.attrLabels;}});
+    data=dData;msg("Local draft load aanadhu. Publish kudutha live aagum.");
+  }catch(e){}}
   localStorage.setItem("gm_cache",JSON.stringify({data,sha,ts:Date.now()}));
   $("who").textContent="● Connected"; $("loginBox").classList.add("hide"); $("app").classList.remove("hide");
   renderSubtabs(); renderList(); renderPrices(); applyRoute();
