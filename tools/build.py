@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Generate products/machinery/home sections + catalog PDF from data/products.json.
+Run: python3 tools/build.py   (idempotent; safe to re-run)"""
+import json, re, html, os, sys
+from datetime import date
+from urllib.parse import quote
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+data = json.load(open(os.path.join(ROOT, "data/products.json"), encoding="utf-8"))
+items = [p for p in data["products"] if p.get("status") == "published"]
+items.sort(key=lambda p: (p.get("category",""), p.get("order", 99)))
+WA = data["site"]["whatsapp"]; BASE = data["site"]["baseUrl"]
+esc = html.escape
+
+def wa_link(name):
+    msg = f"Hello GreenMate Pencils, I want to order: {name}.\nPlease share the details."
+    return f"https://wa.me/{WA}?text={quote(msg)}"
+
+def gallery(p):
+    ph = p.get("photos") or []
+    if not ph: return ""
+    main = ph[0]["file"]; name = esc(p["name"])
+    thumbs = "".join(
+        f'<button type="button" aria-label="Show photo {i+1} of {name}"><img src="{esc(x["file"])}" alt="{esc(x.get("caption", p["name"]))}" loading="lazy"></button>'
+        for i, x in enumerate(ph))
+    return (f'<div class="gal"><div class="mainph"><img src="{esc(main)}" alt="{name} by GreenMate Pencils, Sivakasi" loading="lazy"></div>'
+            f'<div class="thumbs">{thumbs}</div></div>')
+
+def product_card(p):
+    feats = "".join(f"<li>{esc(f)}</li>" for f in p.get("features", []))
+    ul = f'<ul class="specs">{feats}</ul>' if feats else ""
+    return (f'<article class="prod" id="{esc(p["slug"])}">{gallery(p)}<div class="pt">'
+            f'<h3>{esc(p["name"])}</h3><p>{esc(p.get("description",""))}</p>{ul}'
+            f'<p class="btns"><a class="btn btn-green" href="{wa_link(p["name"])}">Order now</a>'
+            f'<a class="btn btn-ghost" href="contact.html?product={quote(p["name"])}#enquiry">Send enquiry</a>'
+            f'<a class="btn btn-ghost" href="tel:+{WA}">Call</a></p>'
+            f'<p class="note">Send us your order details on WhatsApp or call. Small orders welcome. Confirm custom-print quantity with us.</p>'
+            f'</div></article>')
+
+CATS = [("pencil", "Paper pencils", "pencils", ""), ("pen", "Paper pens", "pens", ' class="alt"'),
+        ("packaging", "Packaging", "packaging", "")]
+def products_block():
+    out = []
+    for cat, title, sid, cls in CATS:
+        ps = [p for p in items if p["category"] == cat]
+        if not ps: continue
+        out.append(f'<section id="{sid}"{cls}><div class="wrap"><h2>{title}</h2>' +
+                   "\n".join(product_card(p) for p in ps) + "</div></section>")
+    others = [p for p in items if p["category"] not in {c[0] for c in CATS} and p["category"] != "machine"]
+    if others:
+        out.append('<section id="other"><div class="wrap"><h2>More products</h2>' +
+                   "\n".join(product_card(p) for p in others) + "</div></section>")
+    return "\n".join(out)
+
+def machine_card(p):
+    ph = (p.get("photos") or [{}])[0]
+    img = f'<img src="{esc(ph.get("file",""))}" alt="{esc(p["name"])}" onerror="this.style.display=\'none\'">' if ph.get("file") else ""
+    tag = f'<span class="spec-tag">{esc(p["tagline"])}</span>' if p.get("tagline") else ""
+    vid = (f'<div class="machine-video-box"><button class="video inline-video" data-yt="{esc(p["video"])}" '
+           f'aria-label="Play {esc(p["name"])} video"><span class="play"></span><small>Watch Machine Demo</small></button></div>') if p.get("video") else ""
+    specs = "".join(f'<div class="spec-item"><span class="spec-label">{esc(s["label"])}</span><span class="spec-val">{esc(s["value"])}</span></div>'
+                    for s in p.get("specs", []))
+    return (f'<div class="prod" id="{esc(p["slug"])}"><div class="mainph">{img}<span>{esc(p["name"])}</span></div>'
+            f'<div class="pt">{tag}<h3>{esc(p["name"])}</h3><p>{esc(p.get("description",""))}</p>{vid}'
+            f'<div class="spec-grid">{specs}</div>'
+            f'<p class="btns"><a class="btn btn-green" href="contact.html?product={quote(p["name"])}#enquiry">Send enquiry</a>'
+            f'<a class="btn btn-ghost" href="{wa_link(p["name"])}">WhatsApp</a></p></div></div>')
+
+def machines_block():
+    ms = [p for p in items if p["category"] == "machine"]
+    return "\n".join(machine_card(p) for p in ms)
+
+def rail_block():
+    out = []
+    for p in items:
+        if not p.get("featured"): continue
+        ph = (p.get("photos") or [{}])[0].get("file", "")
+        page = "machinery.html" if p["category"] == "machine" else "products.html"
+        out.append(f'<a class="pi" href="{page}#{esc(p["slug"])}"><span class="pimg"><img src="{esc(ph)}" alt="{esc(p["name"])} by GreenMate Pencils" width="320" height="240" loading="lazy" onerror="this.remove()"></span><span class="pn">{esc(p["name"])}</span></a>')
+    return "\n".join(out)
+
+def replace_between(text, start, end, new):
+    pat = re.escape(start) + r".*?" + re.escape(end)
+    if not re.search(pat, text, re.S):
+        print(f"WARN marker missing: {start}", file=sys.stderr); return text
+    return re.sub(pat, lambda m: start + "\n" + new + "\n" + end, text, count=1, flags=re.S)
+
+def patch(path, fn):
+    fp = os.path.join(ROOT, path); t = open(fp, encoding="utf-8").read(); t2 = fn(t)
+    if t2 != t: open(fp, "w", encoding="utf-8").write(t2); print("updated", path)
+
+patch("products.html", lambda t: replace_between(t, "<!--PRODUCTS:START-->", "<!--PRODUCTS:END-->", products_block()))
+patch("machinery.html", lambda t: replace_between(t, "<!--MACHINES:START-->", "<!--MACHINES:END-->", machines_block()))
+patch("index.html", lambda t: replace_between(t, "<!--RAIL:START-->", "<!--RAIL:END-->", rail_block()))
+for _sp in ["src/pages/products.html", "src/pages/machinery.html", "src/pages/index.html"]:
+    if os.path.exists(os.path.join(ROOT, _sp)):
+        if "products" in _sp: patch(_sp, lambda t: replace_between(t, "<!--PRODUCTS:START-->", "<!--PRODUCTS:END-->", products_block()))
+        elif "machinery" in _sp: patch(_sp, lambda t: replace_between(t, "<!--MACHINES:START-->", "<!--MACHINES:END-->", machines_block()))
+        else: patch(_sp, lambda t: replace_between(t, "<!--RAIL:START-->", "<!--RAIL:END-->", rail_block()))
+
+# Refresh JSON-LD image URLs in landing pages (old -> new paths)
+OLD2NEW = {}
+for p in data["products"]:
+    for ph in p.get("photos", []):
+        pass
+# explicit legacy mapping for pages not generated by this script
+BASES = [
+ ("paper-pencil-1", "images/products/paper-pencil/paper-pencil-full-shot-01"),
+ ("newspaper-pencil-1", "images/products/newspaper-pencil/newspaper-pencil-full-shot-01"),
+ ("seed-pencil-1", "images/products/seed-pencil/seed-pencil-full-shot-01"),
+ ("sticker-pencil-1", "images/products/sticker-pencil/sticker-pencil-full-shot-01"),
+ ("paper-pen-1", "images/products/paper-pen/paper-pen-full-shot-01"),
+ ("seed-paper-pen-1", "images/products/seed-paper-pen/seed-paper-pen-full-shot-01"),
+ ("pencil-packaging-box-1", "images/products/pencil-packaging-box/pencil-packaging-box-full-shot-01"),
+ ("rolling-machine", "images/machinery/rolling-machine/rolling-machine-full-shot-01"),
+ ("dual-end-cutting", "images/machinery/cutting-machine/cutting-machine-full-shot-01"),
+ ("polishing-machine", "images/machinery/polishing-machine/polishing-machine-full-shot-01"),
+ ("paper-pen-machine", "images/machinery/paper-pen-machine/paper-pen-machine-full-shot-01"),
+ ("paper-pencil-2", "images/products/paper-pencil/paper-pencil-full-shot-02"),
+ ("paper-pencil-3", "images/products/paper-pencil/paper-pencil-full-shot-03"),
+ ("seed-pencil-3", "images/products/seed-pencil/seed-pencil-full-shot-02"),
+]
+LEGACY = {}
+for old, new in BASES:
+    LEGACY[f"images/{old}.jpg"] = f"{new}.jpg"
+    LEGACY[f"images/{old}.webp"] = f"{new}.webp"
+    LEGACY[f"images/{old}-og.jpg"] = f"{new}-og.jpg"
+def legacy_fix(t):
+    for a, b in LEGACY.items(): t = t.replace(a, b)
+    return t
+import glob as _glob
+for f in sorted(os.path.basename(p) for p in _glob.glob(os.path.join(ROOT, "*.html"))):
+    patch(f, legacy_fix)
+
+# Regenerate ItemList JSON-LD on products.html
+def fix_ld(t):
+    ps = [p for p in items if p["category"] != "machine"]
+    els = []
+    for i, p in enumerate(ps, 1):
+        img = (p.get("photos") or [{}])[0].get("file", "")
+        desc = p.get("description", "") + " " + " ".join(p.get("features", []))
+        els.append({"@type": "ListItem", "position": i, "item": {"@type": "Product", "name": p["name"],
+                    "description": desc, "image": f"{BASE}/{img}", "brand": {"@type": "Brand", "name": "GreenMate Pencils"}}})
+    ld = json.dumps({"@context": "https://schema.org", "@type": "ItemList", "itemListElement": els}, ensure_ascii=False)
+    return re.sub(r'(<script type="application/ld\+json">).*?(</script>)', lambda m: m.group(1) + ld + m.group(2), t, count=1, flags=re.S)
+patch("products.html", lambda t: fix_ld(legacy_fix(t)))
+
+# ---- Catalog PDF ----
+def build_pdf():
+    try:
+        from reportlab.lib.pagesizes import A4
+        from reportlab.lib.units import mm
+        from reportlab.lib.styles import getSampleStyleSheet
+        from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Image as RLImage, Table, TableStyle, PageBreak
+        from reportlab.lib import colors
+    except ImportError:
+        print("reportlab not installed — skipping PDF (workflow installs it)"); return
+    try:
+        import qrcode
+    except ImportError:
+        qrcode = None
+    out = os.path.join(ROOT, "penandpencil.pdf")
+    styles = getSampleStyleSheet()
+    doc = SimpleDocTemplate(out, pagesize=A4, topMargin=15*mm, bottomMargin=15*mm, leftMargin=15*mm, rightMargin=15*mm,
+                            title="GreenMate Pencils — Catalog", author="GreenMate Pencils, Sivakasi")
+    today = date.today().isoformat()
+    def footer(c, d):
+        c.saveState(); c.setFont("Helvetica", 8); c.setFillColor(colors.grey)
+        c.drawString(15*mm, 10*mm, f"GreenMate Pencils, Sivakasi  |  Updated: {today}  |  www.greenmatepencil.in")
+        c.drawRightString(A4[0]-15*mm, 10*mm, f"Page {d.page}"); c.restoreState()
+    story = [Paragraph("GreenMate Pencils — Product Catalog", styles["Title"]),
+             Paragraph(f"Sivakasi, Tamil Nadu  |  WhatsApp +91 99943 93711  |  Updated: {today}", styles["Normal"]), Spacer(1, 6*mm)]
+    ordered = sorted(items, key=lambda p: (0 if p["category"] != "machine" else 1, p["category"], p.get("order", 99)))
+    for p in ordered:
+        story.append(Paragraph(esc(p["name"]), styles["Heading1"]))
+        story.append(Paragraph(esc(p.get("description", "")), styles["Normal"])); story.append(Spacer(1, 3*mm))
+        cells = []
+        for ph in (p.get("photos") or [])[:4]:
+            fp = os.path.join(ROOT, ph["file"])
+            if os.path.exists(fp):
+                try: cells.append(RLImage(fp, width=80*mm, height=80*mm))
+                except Exception: pass
+        if cells:
+            while len(cells) % 2: cells.append("")
+            rows = [cells[i:i+2] for i in range(0, len(cells), 2)]
+            tbl = Table(rows, colWidths=[85*mm, 85*mm]); tbl.setStyle(TableStyle([("VALIGN", (0,0), (-1,-1), "TOP")]))
+            story.append(tbl); story.append(Spacer(1, 3*mm))
+        if p.get("features"):
+            story.append(Paragraph("<br/>".join("• " + esc(f) for f in p["features"]), styles["Normal"]))
+        if p.get("specs"):
+            rows = [[Paragraph(f"<b>{esc(s['label'])}</b>", styles["Normal"]), Paragraph(esc(s["value"]), styles["Normal"])] for s in p["specs"]]
+            tbl = Table(rows, colWidths=[55*mm, 110*mm]); tbl.setStyle(TableStyle([("GRID", (0,0), (-1,-1), 0.4, colors.lightgrey)]))
+            story.append(tbl)
+        page = "machinery.html" if p["category"] == "machine" else "products.html"
+        url = f"{BASE}/{page}#{p['slug']}"
+        story.append(Spacer(1, 3*mm)); story.append(Paragraph(f"Details: {url}", styles["Normal"]))
+        if qrcode:
+            import io
+            buf = io.BytesIO(); qrcode.make(url).save(buf, format="PNG"); buf.seek(0)
+            story.append(Spacer(1, 2*mm)); story.append(RLImage(buf, width=28*mm, height=28*mm))
+        story.append(PageBreak())
+    doc.build(story, onFirstPage=footer, onLaterPages=footer)
+    print("built penandpencil.pdf")
+
+build_pdf()
+print("OK", len(items), "published items")
