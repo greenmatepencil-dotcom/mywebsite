@@ -3148,3 +3148,16 @@ footer .copy {
 @media (prefers-reduced-motion: reduce) {
   .pi:hover .pimg img, .mainph:hover img { transform: none; }
 }
+
+/* Bulk slab table: full-width block below terms grid, compact variant */
+.bulk-slabs { margin-top: 18px; }
+.bulk-slab-wrap { margin: 0; overflow-x: visible; }
+.bulk-slab-table { min-width: 0; }
+.bulk-slab-table caption { white-space: normal; }
+@media (max-width: 900px) {
+  .opts, .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .opts, .flow { grid-template-columns: minmax(0, 1fr); }
+  .bulk-slab-table th, .bulk-slab-table td { padding: 11px 12px; }
+}

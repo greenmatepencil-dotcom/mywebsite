@@ -235,7 +235,7 @@ def render_slab_table(product):
         '<p class="note">Slab is based on the combined pencil and pen quantity in one order; packaging is excluded. '
         "Prices below are discounted from the From price at the same percentage and remain exclusive of GST. "
         'For more than 10,000 pcs, <a href="/bulk-orders.html">request a bulk quote</a>.</p>'
-        '<div class="price-table-wrap"><table class="price-table">'
+        '<div class="price-table-wrap bulk-slab-wrap"><table class="price-table bulk-slab-table">'
         "<caption>Bulk discount slabs for pencils and pens (combined quantity).</caption>"
         '<thead><tr><th scope="col">Combined quantity</th><th scope="col">Discount</th>'
         '<th scope="col">From price after discount</th></tr></thead>'
@@ -615,7 +615,7 @@ def render_bulk_slab_summary():
     )
     rows += "<tr><td>Above 10,000</td><td>Bulk quote</td></tr>"
     return (
-        '<div class="price-table-wrap"><table class="price-table">'
+        '<div class="price-table-wrap bulk-slab-wrap"><table class="price-table bulk-slab-table">'
         "<caption>Bulk discount slabs for pencils and pens (combined quantity).</caption>"
         '<thead><tr><th scope="col">Combined quantity</th>'
         '<th scope="col">Discount</th></tr></thead>'
