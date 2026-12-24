@@ -33,3 +33,10 @@ jobs:
           accountId: 8e5ea2896da824ba4eb9882a5b5c0387
           wranglerVersion: "4.174.0"
           command: deploy
+      - name: Purge Cloudflare cache
+        continue-on-error: true
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          ZID=$(curl -s -H "Authorization: Bearer $CF_TOKEN" "https://api.cloudflare.com/client/v4/zones?name=greenmatepencil.in" | python3 -c "import sys,json;print(json.load(sys.stdin)['result'][0]['id'])")
+          curl -s -X POST -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" "https://api.cloudflare.com/client/v4/zones/$ZID/purge_cache" -d '{"purge_everything":true}' | head -c 200; echo
