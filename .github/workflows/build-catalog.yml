@@ -1,15 +1,9 @@
 name: Build site & catalog
 on:
-  workflow_dispatch:  # disabled auto-build (rollback)
-  _push_disabled:
-    branches: [main]
-    paths:
-      - "data/products.json"
-      - "images/products/**"
-      - "images/machinery/**"
-      - "tools/build.py"
+  workflow_dispatch:
+
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
