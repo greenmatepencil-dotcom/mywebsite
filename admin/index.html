@@ -112,7 +112,7 @@ details.sec .secbody{padding:4px 16px 16px}
   <section id="paneProducts">
     <div id="listView">
       <div class="subtabs" id="subtabs"></div>
-      <div class="searchrow"><input id="search" placeholder="Search product..."><button id="addBtn" class="primary">+ Add product</button></div>
+      <div class="searchrow"><input id="search" placeholder="Search product..."><button id="addBtn" class="primary">+ Add product</button><button id="ghBackupBtn" title="Backup CSV ku GitHub (private repo)">☁ GitHub Backup</button></div>
       <div id="notebooksBox" class="card hide" style="text-align:center;padding:36px">
         <div style="font-size:34px">📓</div><h3>Notebooks — Coming Soon</h3><p class="muted">Options later add pannuvom. Pencil / Pen / Machine / Packaging use pannunga.</p>
       </div>
@@ -631,6 +631,16 @@ function toCSV(){
   return lines.join("\n");
 }
 $("exportBtn").onclick=()=>{const b=new Blob([toCSV()],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="greenmate-products-"+new Date().toISOString().slice(0,10)+".csv";a.click();};
+$("ghBackupBtn").onclick=async()=>{
+  try{
+    const now=new Date(); const pad=n=>String(n).padStart(2,"0");
+    const fname="backups/products-"+now.toISOString().slice(0,10)+"-"+pad(now.getHours())+pad(now.getMinutes())+".csv";
+    const api="https://api.github.com/repos/greenmatepencil-dotcom/greenmate-admin-app/contents/"+fname;
+    let existingSha=null; try{existingSha=(await ghAbs(api+"?ref=main")).sha;}catch(e){}
+    await ghAbs(api,{method:"PUT",body:{message:"CSV backup "+fname,branch:"main",content:b64e(toCSV()),...(existingSha?{sha:existingSha}:{})}});
+    msg("☁ GitHub backup saved: greenmate-admin-app/"+fname);
+  }catch(e){msg("GitHub backup fail: "+e.message);}
+};
 function parseCSV(t){const rows=[];let i=0,row=[],f="",inQ=false;while(i<t.length){const c=t[i];if(inQ){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else inQ=false;}else f+=c;}else{if(c==='"')inQ=true;else if(c===','){row.push(f);f="";}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f="";}else f+=c;}i++;}if(f||row.length){row.push(f);rows.push(row);}return rows;}
 $("importBtn").onclick=()=>$("importFile").click();
 $("importFile").onchange=async e=>{
