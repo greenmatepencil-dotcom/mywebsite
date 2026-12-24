@@ -153,6 +153,17 @@ def regenerate_pages():
             if _norm(m.group(3)) == _norm(newval): return m.group(0)  # unchanged -> keep original markup (links etc.)
             return "<details" + m.group(1) + "><summary>" + m.group(2) + "</summary><p>" + esc(newval) + "</p></details>"
         t = re.sub(r"<details([^>]*)>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>", repl, t, flags=re.S | re.I)
+        # SEO meta from products.json
+        if p.get("seoTitle"):
+            t, _n = re.subn(r"<title>.*?</title>", "<title>" + esc(p["seoTitle"]) + "</title>", t, count=1, flags=re.S | re.I)
+        if p.get("seoDesc"):
+            def _md(m):
+                tag = m.group(0)
+                if 'property="og:description"' in tag or "og:description" in tag:
+                    return re.sub(r'content="[^"]*"', 'content="' + esc(p["seoDesc"]).replace('"', "&quot;") + '"', tag)
+                return tag
+            t = re.sub(r'<meta name="description"[^>]*>', _md, t, count=1, flags=re.I)
+            t = re.sub(r'<meta property="og:description"[^>]*>', _md, t, count=1, flags=re.I)
         if t != orig:
             open(fp, "w", encoding="utf-8").write(t); changed += 1
     if changed: print("regenerated", changed, "individual pages")
