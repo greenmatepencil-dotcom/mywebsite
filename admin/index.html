@@ -382,7 +382,7 @@ function renderList(){
     <span class="pill" style="background:${STC[p.status]||"#64748b"}">${esc(p.status)}</span><span class="pill" style="background:${CATC[p.category]||"#16a34a"}">${esc(p.category)}</span>${p.price?`<span class="pill" style="background:#dc2626">${RUPEE(p.price)}</span>`:""}${publishedSnap[p.slug]===undefined?'<span class="pill" style="background:#0ea5e9">new</span>':(publishedSnap[p.slug]!==JSON.stringify(p)?'<span class="pill" style="background:#f59e0b">✏️ edited</span>':'')}
     <p style="font-size:13px;margin:8px 0 0">${esc(p.description||"")}</p>
     <span class="muted">${(p.features||[]).length} features · ${(p.photos||[]).length} photos</span>
-    <div class="tbtns"><button data-a="edit" data-i="${i}">${IC.edit} Edit</button><button data-a="link" data-i="${i}">${IC.link}</button><button data-a="dup" data-i="${i}">${IC.copy}</button><button data-a="up" data-i="${i}">${IC.up}</button><button data-a="dn" data-i="${i}">${IC.dn}</button><button data-a="del" data-i="${i}" class="danger">${IC.trash}</button></div></div>`;
+    <div class="tbtns"><button data-a="edit" data-i="${i}">${IC.edit} Edit</button><button data-a="link" data-i="${i}">${IC.link}</button><button data-a="dup" data-i="${i}">${IC.copy}</button><button data-a="lock" data-i="${i}">🔒</button></div></div>`;
     tb.appendChild(d);
   });
   if(!tb.children.length&&subtab!=="notebooks")tb.innerHTML='<p class="muted">Indha tab-la products illa.</p>';
@@ -577,8 +577,27 @@ function queueAutosave(){
     }catch(e){}
   },1500);
 }
+const PRICE_KEYS=new Set(["pricePlain","priceLogo","seedPrice"]);
+function applyStrictRule(p){
+  const isNew=!publishedSnap[p.slug];
+  if(isNew)return;
+  const ed=$("editor");
+  const banner=document.createElement("div");
+  banner.style.cssText="background:#fef3c7;border:1.5px solid #f59e0b;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:700;font-size:13px";
+  banner.innerHTML="🔒 Existing product — <b>rate mattum</b> edit pannalam. Vera changes approval card varum.";
+  ed.prepend(banner);
+  ed.querySelectorAll("input,select,textarea").forEach(el=>{
+    const isPrice=PRICE_KEYS.has((el.id||"").replace(/^a_/,""));
+    if(!isPrice)el.disabled=true;
+  });
+  ed.querySelectorAll(".chips .chip").forEach(c=>{c.style.pointerEvents="none";c.style.opacity=".65";});
+  const st=$("seedToggle"); if(st){st.style.pointerEvents="none";st.style.opacity=".65";}
+  const fp=$("e_files"); if(fp)fp.disabled=true;
+  ed.querySelectorAll("[data-ph]").forEach(b=>{b.disabled=true;});
+}
 function bindEditor(){
   const p=data.products[cur];
+  applyStrictRule(p);
   $("editor").oninput=queueAutosave;
   $("editor").querySelectorAll("details.sec").forEach(s=>s.addEventListener("toggle",()=>{if(s.open)$("editor").querySelectorAll("details.sec").forEach(o=>{if(o!==s)o.open=false;});}));
   $("editor").querySelectorAll(".pcap").forEach(inp=>inp.addEventListener("change",()=>{p.photos[+inp.dataset.i].caption=inp.value;queueAutosave();}));
@@ -635,6 +654,14 @@ function bindEditor(){
     $("m_pclose").onclick=closeModal;
   };
 }
+function showApproval(p){
+  modal(`<h3 style="margin-top:0">🔒 Approval venum</h3>
+  <p><b>${esc(p.name)}</b> — website order / cosmetic maathram (reorder, delete, rename, spec edit) strict rule padi **admin app-la allowed illa**.</p>
+  <p class="muted">Rate change + new product add mattum dhaan app-la mudiyum. Indha change venum-na approval request anuppunga.</p>
+  <div class="row" style="margin-top:12px"><button id="m_req" class="primary auto">${IC.check} Request Approval</button><button id="m_no" class="auto">${IC.x} Cancel</button></div>`);
+  $("m_no").onclick=closeModal;
+  $("m_req").onclick=()=>{closeModal();msg("🔒 Approval request recorded: "+p.name+" — change venum na developer kitta sollunga.");notifyPhone("Approval requested",p.name+" change request");};
+}
 function confirmDelete(p,i){
   modal(`<h3 style="margin-top:0">⚠️ Warning</h3><p><b>${esc(p.name)}</b> delete panava?<br><span class="muted">Product + ${(p.photos||[]).length} photos ellaame repo-la irundhu pogum. Publish pannina dhaan website-layum pogum.</span></p>
   <div class="row" style="margin-top:12px"><button id="m_del" class="danger auto">${IC.trash} Yes, Delete</button><button id="m_cancel" class="primary auto">Cancel</button></div>`);
@@ -649,9 +676,7 @@ $("list").addEventListener("click",e=>{
   if(a==="link"){const page=p.category==="machine"?"machinery.html":"products.html";const url="https://www.greenmatepencil.in/"+page+"#"+p.slug;
     if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>msg("Link copy: "+url)).catch(()=>prompt("Link:",url));else prompt("Link:",url);}
   if(a==="dup"){const c=JSON.parse(JSON.stringify(p));c.name=p.name+" copy";c.slug=p.slug+"-copy";c.photos=[];c.attrs={};data.products.splice(i+1,0,c);renderList();}
-  if(a==="del")confirmDelete(p,i);
-  if(a==="up"&&i>0){[data.products[i-1],data.products[i]]=[data.products[i],data.products[i-1]];renderList();}
-  if(a==="dn"&&i<data.products.length-1){[data.products[i+1],data.products[i]]=[data.products[i],data.products[i+1]];renderList();}
+  if(a==="lock")showApproval(p);
 });
 $("addBtn").onclick=()=>{data.products.push({slug:"new-product",name:"New product",category:subtab==="notebooks"?"pencil":subtab,status:"draft",featured:false,order:99,description:"",features:[],specs:[],video:"",tagline:"",photos:[],attrs:{},price:""});renderList();openEditor(data.products.length-1);};
 $("search").oninput=renderList;
