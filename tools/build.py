@@ -22,6 +22,7 @@ if _errs:
 items = [p for p in data["products"] if p.get("status") == "published"]
 items.sort(key=lambda p: (p.get("category",""), p.get("order", 99)))
 WA = data["site"]["whatsapp"]; BASE = data["site"]["baseUrl"]
+_site_cat = json.load(open(os.path.join(ROOT, "src/config/products.json"), encoding="utf-8"))
 esc = html.escape
 
 def wa_link(name):
@@ -176,7 +177,7 @@ def rail_block():
                 f'<div class="qv-info"><p>{esc(p.get("description",""))}</p><p class="product-price">From <strong>{price}</strong> onwards</p><p class="product-moq">MOQ 150 pcs per design</p>'
                 f'<div class="btns"><a class="btn btn-green btn-sm" href="/products/{esc(p["slug"])}.html">Details</a></div></div></div></dialog>')
     prods = [by[s] for s in ORDER if s in by]
-    return "\n".join([_tile(p) for p in prods] + [_tile(p, True) for p in prods] + ['<div class="quickviews">' + "\n".join(_dialog(p) for p in prods) + '</div>'])
+    return "\n".join([f'<div class="rail" id="rail" tabindex="0" aria-label="Our products">'] + [_tile(p) for p in prods] + [_tile(p, True) for p in prods] + ['</div>', '<div class="quickviews">' + "\n".join(_dialog(p) for p in prods) + '</div>'])
 
 PAGE_MAP = {
  "products/paper-pencil.html": "paper-pencil", "products/newspaper-pencil.html": "newspaper-pencil",
@@ -309,16 +310,58 @@ for f in sorted(os.path.basename(p) for p in _glob.glob(os.path.join(ROOT, "*.ht
     patch(f, legacy_fix)
 
 # Regenerate ItemList JSON-LD on products.html
+# Mirrors scripts/build.py render_item_list_jsonld: product order, url, brand and offers.
+def _schema_money(value):
+    return f"{value:.2f}"
+
+def _priced_values(product):
+    return [row["price"] for row in product["price_rows"] if row["price"] is not None]
+
+def _offer_json(product):
+    values = _priced_values(product)
+    return {
+        "@type": "AggregateOffer",
+        "priceCurrency": _site_cat["currency"],
+        "lowPrice": _schema_money(min(values)),
+        "highPrice": _schema_money(max(values)),
+        "offerCount": len(values),
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "seller": {
+            "@type": "Organization",
+            "@id": f"{BASE}/#business",
+            "name": "GreenMate Pencils",
+            "url": f"{BASE}/",
+        },
+        "valueAddedTaxIncluded": False,
+        "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": _site_cat["moq"],
+            "unitText": "pcs per design",
+        },
+        "url": f"{BASE}/products/{product['slug']}.html",
+    }
+
 def fix_ld(t):
-    ps = [p for p in items if p["category"] != "machine"]
     els = []
-    for i, p in enumerate(ps, 1):
-        img = (p.get("photos") or [{}])[0].get("file", "")
-        desc = p.get("description", "") + " " + " ".join(p.get("features", []))
-        els.append({"@type": "ListItem", "position": i, "item": {"@type": "Product", "name": p["name"],
-                    "description": desc, "image": f"{BASE}/{img}", "brand": {"@type": "Brand", "name": "GreenMate Pencils"}}})
-    ld = json.dumps({"@context": "https://schema.org", "@type": "ItemList", "itemListElement": els}, ensure_ascii=False)
-    return re.sub(r'(<script type="application/ld\+json">).*?(</script>)', lambda m: m.group(1) + ld + m.group(2), t, count=1, flags=re.S)
+    for position, product in enumerate(_site_cat["products"], 1):
+        main = product["images"][0]
+        els.append({
+            "@type": "ListItem",
+            "position": position,
+            "item": {
+                "@type": "Product",
+                "name": product["name"],
+                "description": product["summary"],
+                "image": f"{BASE}/{main['src']}",
+                "url": f"{BASE}/products/{product['slug']}.html",
+                "brand": {"@type": "Brand", "name": "GreenMate Pencils"},
+                "offers": _offer_json(product),
+            },
+        })
+    data = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": els}
+    ld = f'<script type="application/ld+json">\n{json.dumps(data, ensure_ascii=False, indent=2)}\n</script>'
+    return re.sub(r'(<script type="application/ld\+json">).*?(</script>)', lambda m: ld, t, count=1, flags=re.S)
 patch("products.html", lambda t: fix_ld(legacy_fix(t)))
 
 # ---- Catalog PDF ----
