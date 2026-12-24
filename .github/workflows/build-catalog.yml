@@ -1,7 +1,13 @@
 name: Build site & catalog
 on:
   workflow_dispatch:
-
+  push:
+    branches: [main]
+    paths:
+      - "data/products.json"
+      - "images/products/**"
+      - "images/machinery/**"
+      - "tools/build.py"
 permissions:
   contents: write
 jobs:
