@@ -404,9 +404,52 @@ async function compress(file){
   c.getContext("2d").drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
   return new Promise(res=>c.toBlob(b=>res(b),"image/jpeg",0.85));
 }
+function cropRotate(file){
+  return new Promise(resolve=>{
+    const url=URL.createObjectURL(file); const img=new Image();
+    img.onload=()=>{
+      let rot=0, aspect=0; // 0 orig, 1 = 1:1, 1.78 = 16:9, 1.33 = 4:3
+      const draw=()=>{
+        const c=document.createElement("canvas"); const r=rot*Math.PI/180;
+        const swap=rot%180!==0;
+        c.width=swap?img.naturalHeight:img.naturalWidth; c.height=swap?img.naturalWidth:img.naturalHeight;
+        const ctx=c.getContext("2d"); ctx.translate(c.width/2,c.height/2); ctx.rotate(r); ctx.drawImage(img,-img.naturalWidth/2,-img.naturalHeight/2);
+        let out=c;
+        if(aspect>0){
+          const w=c.width,h=c.height,a=w/h; let cw=w,ch=h;
+          if(a>aspect){cw=h*aspect;}else{ch=w/aspect;}
+          out=document.createElement("canvas"); out.width=Math.round(cw); out.height=Math.round(ch);
+          out.getContext("2d").drawImage(c,(w-cw)/2,(h-ch)/2,cw,ch,0,0,out.width,out.height);
+        }
+        // downscale to max 1200
+        const max=1200, sc=Math.min(1,max/Math.max(out.width,out.height));
+        if(sc<1){const f=document.createElement("canvas");f.width=Math.round(out.width*sc);f.height=Math.round(out.height*sc);f.getContext("2d").drawImage(out,0,0,f.width,f.height);out=f;}
+        return out;
+      };
+      const render=()=>{
+        const pv=draw();
+        modal(`<h3 style="margin-top:0">${IC.photo} Crop / Rotate</h3>
+          <img id="cropImg" src="${pv.toDataURL("image/jpeg",0.85)}" style="width:100%;max-height:52vh;object-fit:contain;background:#111;border-radius:12px">
+          <div class="row" style="margin-top:10px">
+            <button id="cL" class="auto">↺ Left</button><button id="cR" class="auto">↻ Right</button>
+            <button data-aspect="0" class="auto cA primary">Original</button><button data-aspect="1" class="auto cA">1:1</button><button data-aspect="1.78" class="auto cA">16:9</button><button data-aspect="1.33" class="auto cA">4:3</button>
+          </div>
+          <div class="row" style="margin-top:12px"><button id="cOk" class="primary auto">${IC.check} Use photo</button><button id="cSkip" class="auto">Skip (original)</button></div>`);
+        $("cL").onclick=()=>{rot=(rot+270)%360;render();};
+        $("cR").onclick=()=>{rot=(rot+90)%360;render();};
+        document.querySelectorAll(".cA").forEach(b=>b.onclick=()=>{aspect=parseFloat(b.dataset.aspect);document.querySelectorAll(".cA").forEach(x=>x.classList.remove("primary"));b.classList.add("primary");render();});
+        $("cOk").onclick=()=>{closeModal();URL.revokeObjectURL(url);draw().toBlob(b=>resolve(b),"image/jpeg",0.85);};
+        $("cSkip").onclick=()=>{closeModal();URL.revokeObjectURL(url);resolve(file);};
+      };
+      render();
+    };
+    img.onerror=()=>resolve(file);
+    img.src=url;
+  });
+}
 async function addPhotos(p,files,type){
   for(const f of files){
-    const blob=await compress(f); const name=nextName(p,type,"jpg");
+    const blob=await cropRotate(f); const name=nextName(p,type,"jpg");
     newFiles[name]={buf:await blob.arrayBuffer()}; p.photos=p.photos||[];
     p.photos.push({file:name,type:type,caption:p.name+" — "+type.replace(/-/g," "),_new:true});
   }
