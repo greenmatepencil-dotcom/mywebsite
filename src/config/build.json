@@ -116,12 +116,6 @@
       "cta": "contact.html#enquiry",
       "footer_gap": "\n"
     },
-    "schools.html": {
-      "prefix": "",
-      "active": "products",
-      "cta": "contact.html#enquiry",
-      "footer_gap": "\n"
-    },
     "contact.html": {
       "prefix": "",
       "active": "contact",

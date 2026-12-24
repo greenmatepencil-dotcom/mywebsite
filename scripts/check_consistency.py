@@ -227,7 +227,7 @@ for product in PRODUCTS:
 home = (ROOT / "index.html").read_text(encoding="utf-8")
 for product in PRODUCTS:
     href = f'products/{product["slug"]}.html'
-    check("index.html", f'href="{href}"' in home,
+    check("index.html", (f'href="{href}"' in home or f'href="/{href}"' in home) and f'data-quickview="qv-{product["slug"]}"' in home,
           f"home product rail is missing {href}")
 
 # ---------------------------------------------------------------------------
