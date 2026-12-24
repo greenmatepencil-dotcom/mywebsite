@@ -85,7 +85,9 @@ details.sec .secbody{padding:4px 16px 16px}
 .phfallback{display:none;align-items:center;justify-content:center;background:#e8f3e8;color:#94a3b8;font-size:22px;border-radius:8px;width:72px;height:54px}
 .phfallback.big{width:100%;height:150px;border-radius:0}
 </style></head><body>
-<header><img src="../images/LOGO%20greenmate.png" alt="GreenMate" style="height:32px;width:auto;border-radius:8px;background:#fff;padding:2px"><h1>GreenMate Admin</h1><span id="who" style="color:#bbf7d0;font-size:13px"></span><span style="flex:1"></span>
+<header><img src="../images/LOGO%20greenmate.png" alt="GreenMate" style="height:32px;width:auto;border-radius:8px;background:#fff;padding:2px"><h1>GreenMate Admin</h1><span id="who" style="color:#bbf7d0;font-size:13px"></span>
+<button id="ghBackupBtn" class="hbtn" title="GitHub backup (CSV)" aria-label="GitHub backup"><svg class="ic" viewBox="0 0 24 24"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14a6 6 0 0 0 6 6h13a5 5 0 0 0 .35-9.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg></button>
+<span style="flex:1"></span>
 <span id="tokWrap" style="display:inline-flex;gap:6px;align-items:center"><input id="tok" type="password" placeholder="GitHub token" style="max-width:260px"><button id="loginBtn" class="hbtn" title="Login" aria-label="Login"><svg class="ic" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></button></span>
 <button id="historyBtn" class="hbtn" title="Publish history" aria-label="Publish history"><svg class="ic" viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l4 4 4-4H6a7 7 0 1 1 7 7c-1.9 0-3.6-.8-4.9-2l-1.4 1.4A9 9 0 1 0 13 3zm-1 5v5l4.2 2.5.8-1.3-3.5-2.1V8H12z"/></svg></button>
 <button id="exportBtn" class="hbtn" title="CSV export" aria-label="CSV export"><svg class="ic" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg></button>
@@ -112,7 +114,7 @@ details.sec .secbody{padding:4px 16px 16px}
   <section id="paneProducts">
     <div id="listView">
       <div class="subtabs" id="subtabs"></div>
-      <div class="searchrow"><input id="search" placeholder="Search product..."><button id="addBtn" class="primary">+ Add product</button><button id="ghBackupBtn" title="Backup CSV ku GitHub (private repo)">☁ GitHub Backup</button></div>
+      <div class="searchrow"><input id="search" placeholder="Search product..."><button id="addBtn" class="primary">+ Add product</button></div>
       <div id="notebooksBox" class="card hide" style="text-align:center;padding:36px">
         <div style="font-size:34px">📓</div><h3>Notebooks — Coming Soon</h3><p class="muted">Options later add pannuvom. Pencil / Pen / Machine / Packaging use pannunga.</p>
       </div>
