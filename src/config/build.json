@@ -112,7 +112,7 @@
     },
     "bulk-orders.html": {
       "prefix": "",
-      "active": "products",
+      "active": "wholesale",
       "cta": "contact.html#enquiry",
       "footer_gap": "\n"
     },

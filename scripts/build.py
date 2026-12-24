@@ -774,6 +774,11 @@ def product_tokens(product):
         "PRODUCT_PRICE_ROWS": render_price_rows(product),
         "PRODUCT_SLABS": render_slab_table(product),
         "PRODUCT_GUIDES": render_related_guides(product),
+        "PRODUCT_WHOLESALE_GUIDE": (
+            '<p class="bulk-note"><a href="/guides/wholesale-paper-pencils-buying-guide.html">Buying in bulk? See the wholesale buying guide \u2192</a></p>'
+            if product["slug"] in {"paper-pencil", "newspaper-pencil", "seed-pencil", "sticker-pencil", "paper-pen", "seed-paper-pen"}
+            else ""
+        ),
         "PRODUCT_PROCESS": render_process_steps(product),
         "PRODUCT_SPECS": render_specs(product),
         "PRODUCT_DETAILS": render_details(product),
@@ -815,6 +820,95 @@ def contact_tokens():
     }
 
 
+# --- Products listing (admin data/products.json, Dec-21 card/quickview pattern) ---
+try:
+    ADMIN_CATALOGUE = json.loads((ROOT / "data" / "products.json").read_text(encoding="utf-8"))
+    ADMIN_PRODUCTS = [p for p in ADMIN_CATALOGUE["products"] if p.get("status") == "published" and p.get("category") != "machine"]
+    ADMIN_PRODUCTS.sort(key=lambda p: (p.get("category", ""), p.get("order", 99)))
+    ADMIN_WA = ADMIN_CATALOGUE.get("site", {}).get("whatsapp", "919994393711")
+except Exception:
+    ADMIN_PRODUCTS = []
+    ADMIN_WA = "919994393711"
+ADMIN_ORDER_NOTE = "* Bulk rates apply above 1,000 pcs. Confirm quantity, printing and delivery city for an exact quotation."
+ADMIN_CAT_LABEL = {"pencil": "Pencil", "pen": "Pen", "packaging": "Packaging"}
+
+
+ADMIN_PHOTO_FALLBACK = {"paper-pencil": "images/paper-pencil-1.webp?v=3", "newspaper-pencil": "images/newspaper-pencil-1.jpg", "seed-pencil": "images/seed-pencil-1.webp?v=2", "sticker-pencil": "images/sticker-pencil-1.webp?v=3", "paper-pen": "images/paper-pen-1.webp?v=3", "seed-paper-pen": "images/seed-paper-pen-1.webp?v=2", "pencil-packaging-box": "images/pencil-packaging-box-1.webp?v=3"}
+
+
+def admin_photo(p):
+    ph = ((p.get("photos") or [{}])[0].get("file", ""))
+    if ph and (ROOT / ph.split("?")[0]).exists():
+        return ph
+    return ADMIN_PHOTO_FALLBACK.get(p.get("slug", ""), ph)
+
+def admin_money(v):
+    try:
+        return f"\u20b9{float(v):,.2f}"
+    except Exception:
+        return ""
+
+
+def admin_wa_link(name):
+    msg = f"Hello GreenMate Pencils, I want to order: {name}.\nPlease share the details."
+    return f"https://wa.me/{ADMIN_WA}?text={quote(msg, safe='')}"
+
+
+def render_admin_product_card(p):
+    ph = admin_photo(p)
+    detail = f"products/{p['slug']}.html"
+    badge = f'<span class="product-badge">{esc(p["tagline"])}</span>' if p.get("tagline") else ""
+    return (
+        f'<article class="product-card" id="{esc(p["slug"])}" data-product-slug="{esc(p["slug"])}" data-product-price="{esc(p.get("price", ""))}">'
+        f'<a class="product-card-media" href="{detail}" aria-label="View {esc(p["name"])} details"><img src="{esc(ph)}" alt="{esc(p["name"])} by GreenMate Pencils" width="480" height="360" loading="lazy">{badge}</a>'
+        f'<div class="product-card-body"><p class="product-kicker">{esc(ADMIN_CAT_LABEL.get(p.get("category", ""), p.get("category", "")))}</p>'
+        f'<h3><a href="{detail}">{esc(p["name"])}</a></h3><p class="product-summary">{esc(p.get("description", ""))}</p>'
+        f'<p class="product-price">From <strong>{admin_money(p.get("price"))}</strong> <span class="price-onwards">onwards</span></p>'
+        f'<p class="product-moq">MOQ 150 pcs per design</p>'
+        f'<div class="product-card-actions"><a class="btn btn-green btn-sm" href="{detail}">View details</a>'
+        f'<button class="btn btn-ghost btn-sm" type="button" data-quickview="qv-{esc(p["slug"])}" aria-haspopup="dialog" aria-controls="qv-{esc(p["slug"])}">Quick view</button></div></div></article>'
+    )
+
+
+def render_admin_quickview(p):
+    ph = admin_photo(p)
+    detail = f"products/{p['slug']}.html"
+    specs_items = "".join(f"<li>{esc(f)}</li>" for f in (p.get("features") or [])[:4])
+    specs = f'<ul class="specs">{specs_items}</ul>' if specs_items else ""
+    guide = f'<a class="btn btn-ghost btn-sm" href="{SEED_GUIDE_URL}" data-gm="seed_guide_click" data-product="{esc(p["name"])}">See planting guide \u2192</a>' if p["slug"] in SEED_GUIDE_SLUGS else ""
+    return (
+        f'<dialog class="quickview" id="qv-{esc(p["slug"])}" aria-labelledby="qv-{esc(p["slug"])}-title">'
+        f'<div class="qv-head"><div><p class="product-kicker">{esc(ADMIN_CAT_LABEL.get(p.get("category", ""), p.get("category", "")))}</p><h3 id="qv-{esc(p["slug"])}-title">{esc(p["name"])}</h3></div>'
+        f'<button class="qv-close" type="button" data-close aria-label="Close quick view">&times;</button></div>'
+        f'<div class="qv-body"><div class="qv-media"><img src="{esc(ph)}" alt="{esc(p["name"])}" width="480" height="360"></div>'
+        f'<div class="qv-info"><p class="product-price">From <strong>{admin_money(p.get("price"))}</strong> <span class="price-onwards">onwards</span></p>'
+        f'<p class="product-moq">MOQ 150 pcs per design</p>{specs}<p class="order-note">{ADMIN_ORDER_NOTE}</p>'
+        f'<div class="btns"><a class="btn btn-green btn-sm" href="{detail}">View full details</a>'
+        f'<a class="btn btn-ghost btn-sm" href="{admin_wa_link(p["name"])}">Ask on WhatsApp</a>{guide}</div></div></div></dialog>'
+    )
+
+
+def render_products_block():
+    cats = [("pencil", "Paper pencils", "pencils", ""), ("pen", "Paper pens", "pens", ' class="alt"'),
+            ("packaging", "Packaging", "packaging", "")]
+    out = []
+    listed = []
+    for cat, title, sid, cls in cats:
+        ps = [p for p in ADMIN_PRODUCTS if p.get("category") == cat]
+        if not ps:
+            continue
+        listed += ps
+        cards = "\n".join(render_admin_product_card(p) for p in ps)
+        out.append(f'<section id="{sid}"{cls}><div class="wrap"><h2>{title}</h2><div class="product-grid">{cards}</div></div></section>')
+    others = [p for p in ADMIN_PRODUCTS if p.get("category") not in {c[0] for c in cats}]
+    if others:
+        listed += others
+        cards = "\n".join(render_admin_product_card(p) for p in others)
+        out.append(f'<section id="other"><div class="wrap"><h2>More products</h2><div class="product-grid">{cards}</div></div></section>')
+    dialogs = '<div class="quickviews">' + "\n".join(render_admin_quickview(p) for p in listed) + "</div>"
+    return "\n".join(out) + "\n" + dialogs
+
+
 def catalogue_tokens():
     return {
         "PRODUCT_ITEMLIST_JSONLD": render_item_list_jsonld(),
@@ -823,6 +917,7 @@ def catalogue_tokens():
         "PRODUCT_GRID_PACKAGING": render_product_grid("packaging"),
         "PRODUCT_DIALOGS": '<div class="quickviews">' + "".join(render_quickview(product) for product in PRODUCTS) + "</div>",
         "BULK_FAB": render_bulk_fab(""),
+        "PRODUCTS_BLOCK": render_products_block(),
     }
 
 
@@ -838,6 +933,7 @@ def render(text, page_cfg, page):
         "CUR_HOME": "",
         "CUR_PRODUCTS": "",
         "CUR_MACHINERY": "",
+        "CUR_WHOLESALE": "",
         "CUR_EXPORT": "",
         "CUR_GUIDES": "",
         "CUR_CONTACT": "",

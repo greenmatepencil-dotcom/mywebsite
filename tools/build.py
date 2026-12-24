@@ -60,65 +60,123 @@ def attr_items(p):
         if val.strip(): out.append(f"{lab}: {val}")
     return out
 
+FALLBACK_PHOTOS = {"paper-pencil": "images/paper-pencil-1.webp?v=3", "newspaper-pencil": "images/newspaper-pencil-1.jpg", "seed-pencil": "images/seed-pencil-1.webp?v=2", "sticker-pencil": "images/sticker-pencil-1.webp?v=3", "paper-pen": "images/paper-pen-1.webp?v=3", "seed-paper-pen": "images/seed-paper-pen-1.webp?v=2", "pencil-packaging-box": "images/pencil-packaging-box-1.webp?v=3"}
+
+
+def _photo(p):
+    ph = ((p.get("photos") or [{}])[0].get("file", ""))
+    if ph and os.path.exists(ph.split("?")[0]):
+        return ph
+    return FALLBACK_PHOTOS.get(p.get("slug", ""), ph)
+
+SEED_GUIDE_SLUGS = {"seed-pencil", "seed-paper-pen"}
+SEED_GUIDE_URL = "/guides/how-to-plant-a-seed-pencil.html"
+ORDER_NOTE_TEXT = "* Bulk rates apply above 1,000 pcs. Confirm quantity, printing and delivery city for an exact quotation."
+CAT_LABEL = {"pencil": "Pencil", "pen": "Pen", "packaging": "Packaging"}
+
+def _money(v):
+    try: return f"\u20b9{float(v):,.2f}"
+    except Exception: return ""
+
 def product_card(p):
-    feats = "".join(f"<li>{esc(f)}</li>" for f in p.get("features", []) + attr_items(p))
-    ul = f'<ul class="specs">{feats}</ul>' if feats else ""
-    price = ""
-    if p.get("price") not in (None, ""):
-        try: price = f'<p class="price"><b>₹{float(p["price"]):,.2f}</b></p>'
-        except Exception: pass
-    return (f'<article class="prod" id="{esc(p["slug"])}">{gallery(p)}<div class="pt">'
-            f'<h3>{esc(p["name"])}</h3><p>{esc(p.get("description",""))}</p>{price}{ul}'
-            f'<p class="btns"><a class="btn btn-green" href="{wa_link(p["name"])}">Order now</a>'
-            f'<a class="btn btn-ghost" href="contact.html?product={quote(p["name"])}#enquiry">Send enquiry</a>'
-            f'<a class="btn btn-ghost" href="tel:+{WA}">Call</a></p>'
-            f'<p class="note">Send us your order details on WhatsApp or call. Small orders welcome. Confirm custom-print quantity with us.</p>'
-            f'</div></article>')
+    ph = _photo(p)
+    detail = f"products/{p['slug']}.html"
+    badge = f'<span class="product-badge">{esc(p["tagline"])}</span>' if p.get("tagline") else ""
+    return (f'<article class="product-card" id="{esc(p["slug"])}" data-product-slug="{esc(p["slug"])}" data-product-price="{esc(p.get("price",""))}">'
+            f'<a class="product-card-media" href="{detail}" aria-label="View {esc(p["name"])} details"><img src="{esc(ph)}" alt="{esc(p["name"])} by GreenMate Pencils" width="480" height="360" loading="lazy">{badge}</a>'
+            f'<div class="product-card-body"><p class="product-kicker">{esc(CAT_LABEL.get(p.get("category",""), p.get("category","")))}</p>'
+            f'<h3><a href="{detail}">{esc(p["name"])}</a></h3><p class="product-summary">{esc(p.get("description",""))}</p>'
+            f'<p class="product-price">From <strong>{_money(p.get("price"))}</strong> <span class="price-onwards">onwards</span></p>'
+            f'<p class="product-moq">MOQ 150 pcs per design</p>'
+            f'<div class="product-card-actions"><a class="btn btn-green btn-sm" href="{detail}">View details</a>'
+            f'<button class="btn btn-ghost btn-sm" type="button" data-quickview="qv-{esc(p["slug"])}" aria-haspopup="dialog" aria-controls="qv-{esc(p["slug"])}">Quick view</button></div></div></article>')
+
+def product_quickview(p):
+    ph = _photo(p)
+    detail = f"products/{p['slug']}.html"
+    specs_items = "".join(f"<li>{esc(f)}</li>" for f in (p.get("features") or [])[:4])
+    specs = f'<ul class="specs">{specs_items}</ul>' if specs_items else ""
+    guide = f'<a class="btn btn-ghost btn-sm" href="{SEED_GUIDE_URL}" data-gm="seed_guide_click" data-product="{esc(p["name"])}">See planting guide \u2192</a>' if p["slug"] in SEED_GUIDE_SLUGS else ""
+    return (f'<dialog class="quickview" id="qv-{esc(p["slug"])}" aria-labelledby="qv-{esc(p["slug"])}-title">'
+            f'<div class="qv-head"><div><p class="product-kicker">{esc(CAT_LABEL.get(p.get("category",""), p.get("category","")))}</p><h3 id="qv-{esc(p["slug"])}-title">{esc(p["name"])}</h3></div>'
+            f'<button class="qv-close" type="button" data-close aria-label="Close quick view">&times;</button></div>'
+            f'<div class="qv-body"><div class="qv-media"><img src="{esc(ph)}" alt="{esc(p["name"])}" width="480" height="360"></div>'
+            f'<div class="qv-info"><p class="product-price">From <strong>{_money(p.get("price"))}</strong> <span class="price-onwards">onwards</span></p>'
+            f'<p class="product-moq">MOQ 150 pcs per design</p>{specs}<p class="order-note">{ORDER_NOTE_TEXT}</p>'
+            f'<div class="btns"><a class="btn btn-green btn-sm" href="{detail}">View full details</a>'
+            f'<a class="btn btn-ghost btn-sm" href="{wa_link(p["name"])}">Ask on WhatsApp</a>{guide}</div></div></div></dialog>')
 
 CATS = [("pencil", "Paper pencils", "pencils", ""), ("pen", "Paper pens", "pens", ' class="alt"'),
         ("packaging", "Packaging", "packaging", "")]
 def products_block():
     out = []
+    listed = []
     for cat, title, sid, cls in CATS:
         ps = [p for p in items if p["category"] == cat]
         if not ps: continue
-        out.append(f'<section id="{sid}"{cls}><div class="wrap"><h2>{title}</h2>' +
-                   "\n".join(product_card(p) for p in ps) + "</div></section>")
+        listed += ps
+        cards = "\n".join(product_card(p) for p in ps)
+        out.append(f'<section id="{sid}"{cls}><div class="wrap"><h2>{title}</h2><div class="product-grid">{cards}</div></div></section>')
     others = [p for p in items if p["category"] not in {c[0] for c in CATS} and p["category"] != "machine"]
     if others:
-        out.append('<section id="other"><div class="wrap"><h2>More products</h2>' +
-                   "\n".join(product_card(p) for p in others) + "</div></section>")
-    return "\n".join(out)
+        listed += others
+        cards = "\n".join(product_card(p) for p in others)
+        out.append(f'<section id="other"><div class="wrap"><h2>More products</h2><div class="product-grid">{cards}</div></div></section>')
+    dialogs = '<div class="quickviews">' + "\n".join(product_quickview(p) for p in listed) + "</div>"
+    return "\n".join(out) + "\n" + dialogs
 
+def _indian(s):
+    if len(s) <= 3: return s
+    parts = [s[-3:]]; s = s[:-3]
+    while s:
+        parts.append(s[-2:]); s = s[:-2]
+    return ",".join(reversed(parts))
+DETAIL = {"rolling-machine": "paper-pencil-rolling-machine", "cutting-machine": "dual-end-cutting-machine", "polishing-machine": "pencil-polishing-machine", "paper-pen-machine": "paper-pen-making-machine"}
 def machine_card(p):
     ph = (p.get("photos") or [{}])[0]
     img = f'<img src="{esc(ph.get("file",""))}" alt="{esc(p["name"])}" onerror="this.style.display=\'none\'">' if ph.get("file") else ""
-    tag = f'<span class="spec-tag">{esc(p["tagline"])}</span>' if p.get("tagline") else ""
-    vid = (f'<div class="machine-video-box"><button class="video inline-video" data-yt="{esc(p["video"])}" '
-           f'aria-label="Play {esc(p["name"])} video"><span class="play"></span><small>Watch Machine Demo</small></button></div>') if p.get("video") else ""
-    specs = "".join(f'<div class="spec-item"><span class="spec-label">{esc(s["label"])}</span><span class="spec-val">{esc(s["value"])}</span></div>'
-                    for s in p.get("specs", []))
-    for _a in attr_items(p):
-        _l, _, _v = _a.partition(": ")
-        specs += f'<div class="spec-item"><span class="spec-label">{esc(_l)}</span><span class="spec-val">{esc(_v)}</span></div>'
-    return (f'<div class="prod" id="{esc(p["slug"])}"><div class="mainph">{img}<span>{esc(p["name"])}</span></div>'
-            f'<div class="pt">{tag}<h3>{esc(p["name"])}</h3><p>{esc(p.get("description",""))}</p>{vid}'
-            f'<div class="spec-grid">{specs}</div>'
-            f'<p class="btns"><a class="btn btn-green" href="contact.html?product={quote(p["name"])}#enquiry">Send enquiry</a>'
-            f'<a class="btn btn-ghost" href="{wa_link(p["name"])}">WhatsApp</a></p></div></div>')
+    url = f"/machinery/{DETAIL.get(p['slug'], p['slug'])}.html"
+    try:
+        _v = int(float(p['price'])); _s = str(_v)
+        price = "₹" + (_s if _v < 1000 else _s[:-3][::-1].replace("(.{2})", r"\1,") if False else _indian(_s))
+    except Exception: price = str(p.get("price", ""))
+    speed = ""
+    for s in p.get("specs", []):
+        if "speed" in s.get("label", "").lower() or "production" in s.get("label", "").lower(): speed = s.get("value", ""); break
+    if not speed:
+        for _k in ("speed", "capacity"):
+            if (p.get("attrs") or {}).get(_k): speed = str(p["attrs"][_k]); break
+    gist = " · ".join(x for x in [price, speed] if x)
+    return (f'<div class="prod media-first" id="{esc(p["slug"])}"><div class="pt"><h3><a href="{url}">{esc(p["name"])}</a></h3>'
+            f'<p class="gist">{esc(gist)}</p><div class="btns" style="margin-top:16px"><a class="btn btn-green" href="{url}">View details</a></div></div>'
+            f'<figure class="media-fig"><a href="{url}">{img}</a><figcaption>{esc(p["name"])} &middot; <a href="{url}">View full specs &amp; video demo</a></figcaption></figure></div>')
 
 def machines_block():
     ms = [p for p in items if p["category"] == "machine"]
     return "\n".join(machine_card(p) for p in ms)
 
 def rail_block():
-    out = []
-    for p in items:
-        if not p.get("featured"): continue
+    ORDER = ["paper-pencil", "newspaper-pencil", "seed-pencil", "sticker-pencil", "paper-pen", "seed-paper-pen", "pencil-packaging-box"]
+    by = {p["slug"]: p for p in items}
+    def _tile(p, dup=False):
         ph = (p.get("photos") or [{}])[0].get("file", "")
-        page = "machinery.html" if p["category"] == "machine" else "products.html"
-        out.append(f'<a class="pi" href="{page}#{esc(p["slug"])}"><span class="pimg"><img src="{esc(ph)}" alt="{esc(p["name"])} by GreenMate Pencils" width="320" height="240" loading="lazy" onerror="this.remove()"></span><span class="pn">{esc(p["name"])}</span></a>')
-    return "\n".join(out)
+        attrs = ' aria-hidden="true" tabindex="-1"' if dup else ""
+        try: price = f"₹{float(p['price']):,.2f}"
+        except Exception: price = ""
+        return (f'<button type="button" class="pi" data-quickview="qv-{esc(p["slug"])}" aria-haspopup="dialog" aria-controls="qv-{esc(p["slug"])}"{attrs}>'
+                f'<span class="pimg"><img src="{esc(ph)}" alt="{esc(p["name"])} by GreenMate Pencils" width="320" height="240" loading="lazy" onerror="this.remove()"></span>'
+                f'<span class="pn">{esc(p["name"])}</span><span class="pi-meta">From {price}/pc &middot; MOQ 150</span></button>')
+    def _dialog(p):
+        ph = (p.get("photos") or [{}])[0].get("file", "")
+        try: price = f"₹{float(p['price']):,.2f}"
+        except Exception: price = ""
+        return (f'<dialog class="quickview" id="qv-{esc(p["slug"])}" aria-labelledby="qv-{esc(p["slug"])}-title"><div class="qv-head">'
+                f'<div><h3 id="qv-{esc(p["slug"])}-title">{esc(p["name"])}</h3></div><button class="qv-close" type="button" data-close aria-label="Close quick view">&times;</button></div>'
+                f'<div class="qv-body"><div class="qv-media"><img src="{esc(ph)}" alt="{esc(p["name"])}" width="480" height="360"></div>'
+                f'<div class="qv-info"><p>{esc(p.get("description",""))}</p><p class="product-price">From <strong>{price}</strong> onwards</p><p class="product-moq">MOQ 150 pcs per design</p>'
+                f'<div class="btns"><a class="btn btn-green btn-sm" href="/products/{esc(p["slug"])}.html">Details</a></div></div></div></dialog>')
+    prods = [by[s] for s in ORDER if s in by]
+    return "\n".join([_tile(p) for p in prods] + [_tile(p, True) for p in prods] + ['<div class="quickviews">' + "\n".join(_dialog(p) for p in prods) + '</div>'])
 
 PAGE_MAP = {
  "products/paper-pencil.html": "paper-pencil", "products/newspaper-pencil.html": "newspaper-pencil",
@@ -153,6 +211,9 @@ def regenerate_pages():
             if _norm(m.group(3)) == _norm(newval): return m.group(0)  # unchanged -> keep original markup (links etc.)
             return "<details" + m.group(1) + "><summary>" + m.group(2) + "</summary><p>" + esc(newval) + "</p></details>"
         t = re.sub(r"<details([^>]*)>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>", repl, t, flags=re.S | re.I)
+        if slug in {"paper-pencil", "newspaper-pencil", "seed-pencil", "sticker-pencil", "paper-pen", "seed-paper-pen"} and "Buying in bulk? See the wholesale buying guide" not in t:
+            _link = '<p class="bulk-note"><a href="/guides/wholesale-paper-pencils-buying-guide.html">Buying in bulk? See the wholesale buying guide \u2192</a></p>'
+            t = t.replace('<p class="note">*', _link + '<p class="note">*', 1) if '<p class="note">*' in t else t
         # SEO meta from products.json
         if p.get("seoTitle"):
             t, _n = re.subn(r"<title>.*?</title>", "<title>" + esc(p["seoTitle"]) + "</title>", t, count=1, flags=re.S | re.I)
