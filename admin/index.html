@@ -192,7 +192,7 @@ async function ghDo(method,url,body){
   return resp.json();
 }
 const gh=(p,o)=>ghDo((o&&o.method)||"GET",API+p,o&&o.body?JSON.parse(o.body):null);
-const ghAbs=(u,o)=>ghDo((o&&o.method)||"GET",u,o&&o.body?JSON.parse(o.body):null);
+const ghAbs=(u,o)=>ghDo((o&&o.method)||"GET",u,(o&&o.body)?(typeof o.body==="string"?JSON.parse(o.body):o.body):null);
 const b64e=s=>btoa(unescape(encodeURIComponent(s))), b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,""))));
 function bufB64(buf){let s="";const b=new Uint8Array(buf);for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s);}
 
