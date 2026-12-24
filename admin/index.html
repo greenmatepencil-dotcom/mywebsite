@@ -793,6 +793,14 @@ $("publishBtn").onclick=async()=>{
     await gh(DATA,{method:"PUT",body:JSON.stringify({message:"Admin: publish products",branch:BRANCH,content:b64e(JSON.stringify(data,null,2)+"\n"),sha})});
     newFiles={};delPaths.clear();localStorage.removeItem("gm_draft");
     msg("✅ Published! Website update aagudhu… status check panren…");
+    // auto CSV backup to private repo (best-effort, publish-a fail pannaadhu)
+    try{
+      const now=new Date(); const pad=n=>String(n).padStart(2,"0");
+      const fname="backups/products-"+now.toISOString().slice(0,10)+"-"+pad(now.getHours())+pad(now.getMinutes())+".csv";
+      const api="https://api.github.com/repos/greenmatepencil-dotcom/greenmate-admin-app/contents/"+fname;
+      await ghAbs(api,{method:"PUT",body:{message:"Auto CSV backup after publish",branch:"main",content:b64e(toCSV())}});
+      notifyPhone("CSV backup saved","Auto backup GitHub-la save aayiduchu");
+    }catch(e){ notifyPhone("CSV backup fail",String(e.message||"")); }
     await load(); pollStatus();
   }catch(e){
     const m=String(e.message||"");
