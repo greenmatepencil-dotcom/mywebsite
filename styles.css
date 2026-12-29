@@ -3270,3 +3270,18 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .pi { flex-basis: min(172px, 64vw); }
   footer { padding-top: 22px; }
 }
+
+/* Shrink-on-scroll mobile header v71 */
+@media (max-width: 768px) {
+  header .nav, header .logo, header .logo-mark, .nav nav a, .nav > a.nav-cta { transition: padding .2s ease, font-size .2s ease, min-height .2s ease, width .2s ease, height .2s ease; }
+  header.scrolled .nav { padding: 4px 0 2px; }
+  header.scrolled .logo { font-size: .92rem; }
+  header.scrolled .logo-mark { width: 22px; height: 22px; }
+  header.scrolled .nav nav a { min-height: 30px; padding: 3px 9px; font-size: .78rem; }
+  header.scrolled .nav > a.nav-cta { min-height: 30px; padding: 5px 11px; font-size: .76rem; }
+  html { scroll-padding-top: 104px; }
+  .hero h1 { font-size: clamp(1.5rem, 6.8vw, 2.05rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  header .nav, header .logo, header .logo-mark, .nav nav a, .nav > a.nav-cta { transition: none; }
+}
