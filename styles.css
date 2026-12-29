@@ -3198,3 +3198,31 @@ nav a.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0
   nav a.nav-cta { transition: none; }
   .backtop { transition: none; }
 }
+
+/* Mobile-friendly pass v68 */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.bulk-slab-table th, .bulk-slab-table td { overflow-wrap: normal; word-break: normal; hyphens: none; }
+@media (max-width: 768px) {
+  nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  nav a.nav-cta { font-size: .88rem; padding: 8px 14px; }
+  input, select, textarea { font-size: 16px; }
+  .btn { min-height: 44px; }
+  .footer-nav a { display: inline-flex; align-items: center; min-height: 40px; }
+  .follow-links a { min-width: 40px; min-height: 40px; display: inline-grid; place-items: center; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  .bulk-slab-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .bulk-slab-table { min-width: 460px; }
+  .price-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .grid, .product-grid, .related-grid, .steps, .why, .opts, .flow, .review-grid, .process-grid, .spec-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  h1 { font-size: clamp(1.55rem, 7vw, 2.1rem); }
+  h2 { font-size: clamp(1.3rem, 5.5vw, 1.7rem); }
+  .hero h1 { font-size: clamp(1.7rem, 8vw, 2.4rem); }
+  .backtop { width: 38px; height: 38px; font-size: 1.1rem; bottom: 96px; right: 12px; }
+  .qv-body { grid-template-columns: minmax(0, 1fr); }
+  .rail { padding: 4px 16px 12px; }
+  .pi { flex-basis: min(210px, 72vw); }
+}
