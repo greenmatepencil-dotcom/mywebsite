@@ -3333,3 +3333,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (max-width: 768px) {
   html.mcta-hide .mcta { transform: translateY(112%) !important; }
 }
+
+/* Compact card images v74 (mobile only, all card types site-wide) */
+@media (max-width: 768px) {
+  .product-card-media, .pimg { aspect-ratio: 16 / 10; }
+  .product-card-media img, .pimg img { object-position: center 65%; }
+  .mainph { aspect-ratio: 16 / 10; }
+  .hero-photo { aspect-ratio: 16 / 9; }
+  .process-card img { aspect-ratio: 16 / 10; }
+  .product-card h3 { font-size: 1.05rem; }
+}
