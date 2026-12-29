@@ -3310,3 +3310,23 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .spec-item { padding: 10px 12px; }
   .qv-close { width: 40px; height: 40px; }
 }
+
+/* Auto-hide bottom bar + sticky form actions v73 (mobile only) */
+@media (max-width: 768px) {
+  .mcta { transition: transform .25s ease; padding: 5px 10px calc(5px + env(safe-area-inset-bottom, 0px)); }
+  .mcta.bar-hide { transform: translateY(112%); }
+  .mcta a { min-height: 34px; font-size: .8rem; }
+  body { padding-bottom: 48px; }
+  .backtop { bottom: 56px; }
+  form .btns {
+    position: sticky; bottom: 50px; z-index: 40;
+    background: var(--paper); padding: 8px 0; margin-top: 6px;
+  }
+  .price-table-wrap, .bulk-slab-wrap, .guide-table-wrap {
+    box-shadow: inset -20px 0 14px -14px rgba(20,40,28,.28), var(--shadow-sm);
+  }
+  .hero-visual { max-width: 340px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mcta { transition: none; }
+}
