@@ -3226,3 +3226,27 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .rail { padding: 4px 16px 12px; }
   .pi { flex-basis: min(210px, 72vw); }
 }
+
+/* Mobile nav v69: CTA in logo row, links scroll below */
+.nav > a.nav-cta {
+  background: var(--forest); color: #fff; font-weight: 700; font-size: .92rem;
+  padding: 9px 18px; border-radius: 50px; text-decoration: none; white-space: nowrap;
+  box-shadow: 0 8px 18px -10px rgba(27,67,50,.7); flex: 0 0 auto;
+}
+.nav > a.nav-cta:hover { background: #123528; color: #fff; }
+@media (max-width: 768px) {
+  html { scroll-padding-top: 124px; }
+  .nav { justify-content: flex-start; flex-wrap: wrap; }
+  .nav .logo { order: 1; flex: 1 1 auto; min-width: 0; }
+  .nav > a.nav-cta { order: 2; font-size: .82rem; font-weight: 700; padding: 8px 14px; min-height: 38px; display: inline-flex; align-items: center; }
+  .nav nav { order: 3; width: 100%; }
+  .product-card-actions { flex-wrap: nowrap; }
+  .product-card-actions .btn { flex: 1 1 0; min-width: 0; text-align: center; }
+  .backtop { bottom: 84px; right: 10px; opacity: .92; }
+  .price-table th, .price-table td { overflow-wrap: normal; word-break: normal; }
+}
+@media (min-width: 769px) {
+  .nav { flex-wrap: wrap; }
+  .nav nav { flex: 1 1 auto; }
+  .nav > a.nav-cta { order: 3; margin-left: auto; }
+}
