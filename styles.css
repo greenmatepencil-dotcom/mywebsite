@@ -3457,3 +3457,13 @@ nav a[aria-current] { background: var(--forest); color: #fff; opacity: 1; font-w
   .nav nav { justify-content: space-between; }
   .nav nav a { font-size: .98rem; padding: 9px 18px; min-height: 40px; display: inline-flex; align-items: center; }
 }
+
+/* Full-stretch menu v84: no gaps, equal-width items (tablet+desktop) */
+@media (min-width: 769px) {
+  .nav nav { gap: 0; justify-content: flex-start; }
+  .nav nav a { flex: 1 1 0; min-width: 0; text-align: center; justify-content: center; }
+}
+@media (min-width: 769px) and (max-width: 979px) {
+  .nav nav a { font-size: .88rem; padding: 8px 6px; }
+  .nav > a.nav-cta { font-size: .85rem; padding: 8px 13px; }
+}
