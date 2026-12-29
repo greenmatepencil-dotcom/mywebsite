@@ -3380,3 +3380,15 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .band .btns .btn { flex: 1 1 42%; text-align: center; }
   .mainph > span { font-size: .78rem; padding: 5px 9px; }
 }
+
+/* Fit-to-content tables v77 (mobile only, site-wide) */
+@media (max-width: 768px) {
+  .price-table { min-width: 0; table-layout: auto; font-size: .88rem; }
+  .price-table caption { font-size: .8rem; padding: 10px 12px 0; }
+  .price-table th, .price-table td { padding: 9px 10px; }
+  .price-table thead th { font-size: .72rem; }
+  .bulk-slab-table { min-width: 0; font-size: .88rem; }
+  .guide-table { min-width: 0; font-size: .86rem; }
+  .guide-table th, .guide-table td { padding: 9px 10px; }
+  .hours td { padding: 8px 0; font-size: .92rem; }
+}
