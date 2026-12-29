@@ -3330,3 +3330,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .mcta { transition: none; }
 }
+@media (max-width: 768px) {
+  html.mcta-hide .mcta { transform: translateY(112%) !important; }
+}
