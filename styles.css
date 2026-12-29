@@ -3343,3 +3343,21 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .process-card img { aspect-ratio: 16 / 10; }
   .product-card h3 { font-size: 1.05rem; }
 }
+
+/* Detail page revamp v75 (mobile only, products + machinery) */
+@media (max-width: 768px) {
+  .product-hero { padding: 18px 0 26px; }
+  .product-hero h1 { font-size: clamp(1.45rem, 6vw, 1.9rem); line-height: 1.18; }
+  .product-hero .product-summary { font-size: 1rem; margin-bottom: 1rem; }
+  .breadcrumbs { font-size: .8rem; margin-bottom: 10px; }
+  .product-intro .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .product-intro .btns .btn { min-height: 44px; padding: 10px 8px; font-size: .9rem; }
+  .product-intro .btns .btn:last-child { grid-column: 1 / -1; }
+  .price-panel { padding: 14px 16px; margin-bottom: 14px; }
+  .thumbs button { width: 60px; height: 46px; }
+  .thumbs { margin-top: 8px; gap: 8px; }
+  .product-content h2 { font-size: clamp(1.25rem, 5.2vw, 1.6rem); }
+  .spec-item { font-size: .92rem; }
+  .hero .btns { gap: 8px; }
+  .hero .btns .btn { min-height: 44px; }
+}
