@@ -3285,3 +3285,28 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) {
   header .nav, header .logo, header .logo-mark, .nav nav a, .nav > a.nav-cta { transition: none; }
 }
+
+/* Mobile revamp v72 (mobile only - desktop untouched) */
+@media (max-width: 768px) {
+  section { padding: 20px 0; }
+  .hero { padding-top: 18px; }
+  .hero p { font-size: 1rem; margin: .7rem 0 1rem; }
+  .eyebrow { font-size: .75rem; letter-spacing: .06em; }
+  h2 { font-size: clamp(1.25rem, 5.2vw, 1.6rem); }
+  .lead { font-size: .98rem; }
+  .product-card-body { padding: 12px 14px 13px; }
+  .product-summary { font-size: .9rem; }
+  .quickview, .bulk-order {
+    width: calc(100% - 16px); max-height: 92dvh; margin: auto 8px 8px;
+    border-radius: 18px;
+  }
+  .quickview[open], .bulk-order[open] { animation: qv-in .22s ease-out; }
+  input, select, textarea { min-height: 48px; }
+  textarea { min-height: 96px; }
+  label { font-size: .92rem; }
+  .price-table-wrap, .bulk-slab-wrap, .guide-table-wrap { scrollbar-width: thin; }
+  footer .wrap { gap: 14px; }
+  footer .copy { font-size: .8rem; }
+  .spec-item { padding: 10px 12px; }
+  .qv-close { width: 40px; height: 40px; }
+}
