@@ -3433,3 +3433,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .wa { z-index: 65; }
   .nav > a.nav-cta { min-height: 38px; display: inline-flex; align-items: center; font-size: .9rem; padding: 8px 16px; }
 }
+
+/* Tablet nav single row v81 (769-979px: logo + scrollable nav + CTA) */
+@media (min-width: 769px) and (max-width: 979px) {
+  .nav { flex-wrap: nowrap; }
+  .nav .logo { width: auto; flex: 0 0 auto; order: 1; }
+  .nav nav { order: 2; width: auto; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .nav nav::-webkit-scrollbar { display: none; }
+  .nav > a.nav-cta { order: 3; flex: 0 0 auto; margin-left: 12px; }
+}
