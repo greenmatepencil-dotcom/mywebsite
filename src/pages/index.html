@@ -364,6 +364,8 @@ var r=document.getElementById('rail');
 var autoPausedUntil=0;
 function navRail(dir){if(!r)return;autoPausedUntil=Date.now()+6000;r.scrollBy({left:dir*Math.max(240,Math.round(r.clientWidth*0.8)),behavior:'smooth'});trackGM('product_rail_nav',{direction:dir>0?'next':'prev'});}
 var nb=document.getElementById('next'),pb=document.getElementById('prev');
+(function(){if(!r)return;var bar=document.createElement('div');bar.className='rail-progress';bar.setAttribute('aria-hidden','true');var fill=document.createElement('div');fill.className='rail-progress-fill';bar.appendChild(fill);r.parentNode.insertBefore(bar,r.nextSibling);function upd(){var max=r.scrollWidth-r.clientWidth;fill.style.width=(max>0?(r.scrollLeft/max*100):100)+'%';}r.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();})();
+
 if(nb)nb.onclick=function(){navRail(1)};
 if(pb)pb.onclick=function(){navRail(-1)};
 document.querySelectorAll('[data-quickview]').forEach(function(btn){btn.addEventListener('click',function(){var d=document.getElementById(btn.getAttribute('data-quickview'));if(d&&typeof d.showModal==='function')d.showModal();});});
