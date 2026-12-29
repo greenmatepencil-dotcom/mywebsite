@@ -3450,3 +3450,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .nav nav { order: 2; flex: 1 1 auto; width: auto; min-width: 0; }
   .nav > a.nav-cta { order: 3; flex: 0 0 auto; margin-left: auto; }
 }
+
+/* Menu stretch + selected dark v83 */
+nav a[aria-current] { background: var(--forest); color: #fff; opacity: 1; font-weight: 700; }
+@media (min-width: 769px) {
+  .nav nav { justify-content: space-between; }
+  .nav nav a { font-size: .98rem; padding: 9px 18px; min-height: 40px; display: inline-flex; align-items: center; }
+}
