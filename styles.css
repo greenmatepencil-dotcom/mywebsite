@@ -3442,3 +3442,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .nav nav::-webkit-scrollbar { display: none; }
   .nav > a.nav-cta { order: 3; flex: 0 0 auto; margin-left: 12px; }
 }
+
+/* Two-row header v82: company name row1, menu row2 (tablet+desktop) */
+@media (min-width: 769px) {
+  .nav { flex-wrap: wrap; }
+  .nav .logo { order: 1; flex: 0 0 100%; width: 100%; }
+  .nav nav { order: 2; flex: 1 1 auto; width: auto; min-width: 0; }
+  .nav > a.nav-cta { order: 3; flex: 0 0 auto; margin-left: auto; }
+}
