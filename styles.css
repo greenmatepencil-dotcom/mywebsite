@@ -3416,3 +3416,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .spec-item { padding: 9px 11px; }
   .bulk-check { gap: 8px; }
 }
+
+/* Desktop fixes v79 */
+.product-card-media img, .pimg img { object-position: center 65%; }
+@media (min-width: 769px) {
+  .bulk-fab { left: 16px; right: auto; bottom: 16px; min-height: 42px; font-size: .9rem; }
+}
+@media (min-width: 980px) {
+  .nav nav { width: auto; flex: 1 1 auto; }
+  .nav > a.nav-cta { margin-left: 16px; }
+}
