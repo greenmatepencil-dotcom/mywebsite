@@ -3489,3 +3489,9 @@ nav a[aria-current] { background: var(--forest); color: #fff; opacity: 1; font-w
 @media (prefers-reduced-motion: reduce) {
   .pencil-draw, .pencil-smudge { stroke-dasharray: none !important; }
 }
+
+/* Slim uniform pencil v89 (no stretch bend) */
+.pencil-icon { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; transform-origin: 0 0; }
+@media (prefers-reduced-motion: reduce) { .pencil-icon { display: none; } }
+.pencil-icon { width: 104px; height: 25px; transform-origin: 104px 12.5px; }
+@media (max-width: 768px) { .pencil-icon { width: 76px; height: 18px; transform-origin: 76px 9px; } }
