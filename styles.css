@@ -3520,3 +3520,11 @@ nav a[aria-current] { background: var(--forest); color: #fff; opacity: 1; font-w
 @media (max-width: 768px) {
   .pencil-track svg.pencil-icon { width: 56px; height: 13px; }
 }
+
+/* Eraser on scroll-up v100 */
+.pencil-icon, .eraser-icon { transition: opacity .18s ease; }
+.eraser-icon { position: absolute; left: 0; top: 0; width: 58px; height: 25px; opacity: 0; pointer-events: none; overflow: visible; }
+.pencil-wrap.erasing .pencil-icon { opacity: 0; }
+.pencil-wrap.erasing .eraser-icon { opacity: 1; }
+@media (max-width: 768px) { .eraser-icon { width: 44px; height: 19px; } }
+@media (prefers-reduced-motion: reduce) { .pencil-icon, .eraser-icon { transition: none; } }
