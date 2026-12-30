@@ -534,7 +534,7 @@ BULK_SCRIPT = """
   }
 
   open.addEventListener('click',function(){
-    if(typeof dialog.showModal==='function'){dialog.showModal();}
+    if(typeof dialog.showModal==='function'){try{dialog.showModal();}catch(e){dialog.setAttribute('open','');}}else{dialog.setAttribute('open','');}
     else{dialog.setAttribute('open','');}
     open.setAttribute('aria-expanded','true');
   });
@@ -544,11 +544,11 @@ BULK_SCRIPT = """
   });
 
   dialog.addEventListener('click',function(event){
-    if(event.target===dialog){dialog.close();}
+    if(event.target===dialog){if(dialog.close)dialog.close();else dialog.removeAttribute('open');}
   });
 
   dialog.querySelectorAll('[data-bulk-close]').forEach(function(button){
-    button.addEventListener('click',function(){dialog.close();});
+    button.addEventListener('click',function(){if(dialog.close)dialog.close();else dialog.removeAttribute('open');});
   });
 
   dialog.querySelectorAll('[data-bulk-product-toggle]').forEach(function(toggle){

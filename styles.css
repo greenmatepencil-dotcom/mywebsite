@@ -3471,7 +3471,6 @@ nav a[aria-current] { background: var(--forest); color: #fff; opacity: 1; font-w
 /* Curved pencil scroll v85 */
 .pencil-track { position: fixed; top: 14vh; height: 72vh; width: 60px; right: 6px; z-index: 40; pointer-events: none; }
 .pencil-track svg { width: 100%; height: 100%; overflow: visible; }
-.pencil-faint { fill: none; stroke: var(--line); stroke-width: 3; stroke-linecap: round; }
 .pencil-draw { fill: none; stroke: #d97706; stroke-width: 3.5; stroke-linecap: round; }
 @media (max-width: 768px) {
   .pencil-track { right: auto; left: 1px; width: 34px; opacity: .8; }
@@ -3533,4 +3532,18 @@ nav a[aria-current] { background: var(--forest); color: #fff; opacity: 1; font-w
 .pencil-track svg.eraser-icon { width: 58px; height: 25px; }
 @media (max-width: 768px) {
   .pencil-track svg.eraser-icon { width: 44px; height: 19px; }
+}
+
+/* iOS compatibility + cleanup v103 */
+body { -webkit-tap-highlight-color: transparent; }
+button, a, input, select, textarea { touch-action: manipulation; }
+.quickview::backdrop, .bulk-order::backdrop { -webkit-backdrop-filter: blur(3px); }
+dialog[open] { position: fixed; inset: 0; margin: auto; z-index: 200; }
+select {
+  -webkit-appearance: none; appearance: none; padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231b4332' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+}
+@media (max-width: 768px) {
+  .quickview, .bulk-order { max-height: 92vh; max-height: 92dvh; }
 }

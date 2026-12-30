@@ -76,15 +76,15 @@
 document.querySelectorAll('[data-quickview]').forEach(function(btn){
   btn.addEventListener('click',function(){
     var dialog=document.getElementById(btn.getAttribute('data-quickview'));
-    if(dialog&&typeof dialog.showModal==='function'){dialog.showModal();}
+    if(dialog){if(typeof dialog.showModal==='function'){try{dialog.showModal();}catch(e){dialog.setAttribute('open','');}}else{dialog.setAttribute('open','');}}
   });
 });
 document.querySelectorAll('dialog.quickview').forEach(function(dialog){
   dialog.addEventListener('click',function(event){
-    if(event.target===dialog){dialog.close();}
+    if(event.target===dialog){if(dialog.close)dialog.close();else dialog.removeAttribute('open');}
   });
   dialog.querySelectorAll('[data-close]').forEach(function(btn){
-    btn.addEventListener('click',function(){dialog.close();});
+    btn.addEventListener('click',function(){if(dialog.close)dialog.close();else dialog.removeAttribute('open');});
   });
 });
 </script>
