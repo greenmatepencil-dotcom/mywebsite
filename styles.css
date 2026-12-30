@@ -3502,3 +3502,11 @@ nav a[aria-current] { background: var(--forest); color: #fff; opacity: 1; font-w
   .pencil-icon { width: 56px; height: 13px; transform-origin: 56px 6.5px; }
   .pencil-track { left: 2px; }
 }
+
+/* Pencil wrap position fix v93: tip exactly on line */
+.pencil-wrap { position: absolute; inset: 0; transform-origin: 0 0; pointer-events: none; }
+.pencil-icon { left: 0; top: 0; margin-left: -84px; margin-top: -10px; transform-origin: 0 0; }
+@media (max-width: 768px) {
+  .pencil-icon { margin-left: -56px; margin-top: -6.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .pencil-wrap { display: none; } }
