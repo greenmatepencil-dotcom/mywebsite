@@ -3510,3 +3510,6 @@ nav a[aria-current] { background: var(--forest); color: #fff; opacity: 1; font-w
   .pencil-icon { margin-left: -56px; margin-top: -6.5px; }
 }
 @media (prefers-reduced-motion: reduce) { .pencil-wrap { display: none; } }
+
+/* Pencil left/top positioning v95 (no transform-origin ambiguity) */
+.pencil-icon { margin-left: 0; margin-top: 0; }
