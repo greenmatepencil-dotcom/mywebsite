@@ -3495,3 +3495,10 @@ nav a[aria-current] { background: var(--forest); color: #fff; opacity: 1; font-w
 @media (prefers-reduced-motion: reduce) { .pencil-icon { display: none; } }
 .pencil-icon { width: 104px; height: 25px; transform-origin: 104px 12.5px; }
 @media (max-width: 768px) { .pencil-icon { width: 76px; height: 18px; transform-origin: 76px 9px; } }
+
+/* Pencil edge-fit v92: smaller so body stays near line */
+.pencil-icon { width: 84px; height: 20px; transform-origin: 84px 10px; }
+@media (max-width: 768px) {
+  .pencil-icon { width: 56px; height: 13px; transform-origin: 56px 6.5px; }
+  .pencil-track { left: 2px; }
+}
