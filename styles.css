@@ -3480,3 +3480,12 @@ nav a[aria-current] { background: var(--forest); color: #fff; opacity: 1; font-w
   #pencilTip { display: none; }
   .pencil-draw { stroke-dasharray: none !important; }
 }
+
+/* Pencil texture v87: black patchy draw, undrawn invisible */
+.pencil-track { right: 14px; }
+.pencil-draw { stroke: #26221e; stroke-width: 2.8; opacity: .92; }
+.pencil-smudge { fill: none; stroke: #8a8378; stroke-width: 5.5; opacity: .30; stroke-linecap: round; }
+@media (max-width: 768px) { .pencil-track { right: auto; left: 4px; } }
+@media (prefers-reduced-motion: reduce) {
+  .pencil-draw, .pencil-smudge { stroke-dasharray: none !important; }
+}
