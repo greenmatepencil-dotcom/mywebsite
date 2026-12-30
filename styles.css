@@ -3555,3 +3555,8 @@ select {
   .pencil-track { left: 0; width: 26px; }
   .pencil-icon { width: 44px; height: 11px; transform-origin: 44px 5.5px; }
 }
+
+/* Desktop pencil track clear of scrollbar v106 */
+@media (min-width: 769px) {
+  .pencil-track { right: 18px; }
+}
