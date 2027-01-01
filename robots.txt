@@ -1,3 +1,4 @@
+# AI summary: https://www.greenmatepencil.in/llms.txt
 User-agent: *
 Allow: /
 
